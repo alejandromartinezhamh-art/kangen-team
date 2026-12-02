@@ -35,6 +35,8 @@ const REFERENCIAS = [
   'estrategia/perfil-y-100-dias.md',
   'contenido/README.md',
   'contenido/formatos.md',
+  'contenido/mapa-formatos/README.md',
+  'contenido/mapa-formatos/taxonomia.json',
   'contenido/ganchos.md',
   'contenido/aprendizajes-equipo.md',
   'contenido/carruseles/README.md',

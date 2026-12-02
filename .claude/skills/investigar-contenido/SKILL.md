@@ -30,13 +30,19 @@ sola llamada (hasta 10).
 
 Presupuesto orientativo: unos 300-400 créditos por ronda semanal.
 
+**Una vez al mes (el primer lunes)**, la ronda es el **mapa de formatos** (`mapa-formatos`): las mismas fuentes, pero
+mirando cuentas enteras para ver qué estructuras y planos funcionan y dónde hay huecos. Los demás lunes, lo de abajo.
+
 **La regla para saber si algo funciona**: no basta con muchas visualizaciones (una cuenta grande siempre las tiene).
-Cuenta lo que **se sale de su cuenta**:
+Cuenta lo que **se sale de su cuenta** (la columna **Veces su mediana** del Radar):
 - Visualizaciones de **más de 1 vez sus seguidores** (`viewsRatePerFollowers` > 100) en cuentas de menos de 100 mil, o
   de 3 veces la media de sus últimos vídeos si la conoces.
 - Y además alguna de estas: **compartidos** de más del 1 % de las visualizaciones, **comentarios** de más del 1 %, o el
   mismo formato funcionando dos veces (en la misma cuenta o en otras).
 - Un anuncio que lleva **meses activo**.
+- Lo que se ha pagado no cuenta como orgánico: si una publicación se promocionó o es una colaboración de marca (lo dice
+  el texto, o tiene muchas visualizaciones y menos del 2 % de interacción), apúntalo, pero su señal es la de un anuncio.
+- Pocos vídeos engañan: un solo vídeo es una pista; el mismo formato funcionando en varias cuentas, un patrón.
 
 Lo aprendido en la primera ronda (31 de octubre de 2026):
 - Palabras sueltas como «sueldo» traen política, fútbol y humor: busca frases que diría nuestro cliente ideal.
@@ -100,12 +106,19 @@ Si no pasa alguna pero tiene algo que aprender (por ejemplo, funciona por motivo
 
 ## Qué apuntar (una fila por referencia en el Radar)
 - **Referencia**: título corto · **Enlace** · **Red** · **Formato** · **Cuenta**.
+- **Estructura** y **Plano**: las dos mitades del formato (`contenido/formatos.md`). Si no estás segura de una, mira el
+  vídeo antes de apuntarla.
+- **Veces su mediana**: visualizaciones / mediana de sus últimas publicaciones (o / seguidores si no se conoce; dilo en
+  Señal). Vacío si no hay visualizaciones (carruseles).
 - **Señal**: los números (visualizaciones frente a seguidores, compartidos, comentarios, meses activo) y la fecha.
 - **Por qué funciona**: gancho literal (en su idioma y traducido), estructura (tramos y duración), emoción, plano, texto en pantalla.
 - **Idea adaptada**: cómo lo haría la persona con su historia y su voz, en español, en 2-3 frases, cumpliendo las normas.
 - **Pilar**, **Para** (persona o «Todo el equipo»), **Estado** = Nueva.
 
 Entre 5 y 10 referencias por semana es suficiente; mejor pocas y bien explicadas.
+
+Si alguien trae un vídeo, una captura o una idea de formato para saber si funcionaría, es la **consulta rápida** de
+`mapa-formatos`: se clasifica, se mira su casilla en el último mapa y se dice cómo hacerlo.
 
 ## Nunca
 - Proponer copiar el vídeo, el texto o la música de otra persona.

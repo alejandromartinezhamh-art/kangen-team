@@ -178,6 +178,7 @@ instrucciones en `.claude/skills/`. El publicador es un programa (no IA): más f
 | Agente | Cuándo | Qué hace | Entrega |
 |---|---|---|---|
 | **Investigador** | Semanal y a demanda | Busca contenido que ya funciona en el tema (Reels, TikToks, Shorts, anuncios activos desde hace meses en la biblioteca de anuncios de Meta) y explica por qué funciona. Adapta la estructura, nunca copia. | Notion → Radar |
+| **Mapa de formatos** | Primer lunes de cada mes | Cruza la estructura y el plano de lo que más se sale de su cuenta en el nicho: lo más lleno, lo que más da, los huecos y tres formatos para probar (`contenido/mapa-formatos/`). | Página del mapa + Radar |
 | **Estratega de perfil** | Una vez por persona | La idea de su perfil, su presentación, lo fijado y las destacadas de cada red, y sus 100 primeras piezas ordenadas por fases (`perfil-y-100-dias.md`). | Documento de estrategia + Notion → Calendario (Día y Fase) |
 | **Estratega** | Lunes | Plan de la semana por persona: pilares, formatos, ganchos, a partir del radar y de lo aprendido. | Notion → Calendario (estado Guion) |
 | **Guionista** | Por pieza | Guion con gancho de 3 s, texto por red, código y llamada a la acción. Con la voz y la historia de cada persona. | Ficha de la pieza |
@@ -222,7 +223,8 @@ cuenta publicitaria y página verificadas.
 - Cada pieza con código → lead con origen → estado en el CRM: **qué contenido trae a quién**.
 - Analista diario → `equipo/<persona>/contenido/aprendizajes.md` (lo suyo) y `contenido/aprendizajes-equipo.md` (lo que
   vale para todos).
-- Revisión mensual (30 min): pesos de los pilares, formatos, horarios, presupuesto. Se actualiza esta estrategia.
+- Revisión mensual (30 min): pesos de los pilares, formatos (con el mapa de formatos del mes y los formatos héroe de
+  cada persona), horarios, presupuesto. Se actualiza esta estrategia.
 
 ---
 

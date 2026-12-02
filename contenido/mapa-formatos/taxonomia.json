@@ -1,0 +1,39 @@
+{
+  "_nota": "Fuente única de las estructuras (filas) y los planos (columnas) del mapa de formatos. La leen scripts/mapa-formatos.mjs y los agentes; contenido/formatos.md las explica con ejemplos. Para añadir una, se añade aquí y en formatos.md en la misma tarea. 'sandcastles' es la etiqueta equivalente de Sandcastles (si algún día se usa) y sirve para traducir lo que encontremos en inglés.",
+  "estructuras": [
+    { "clave": "historia", "nombre": "Mi historia", "que": "Un antes, lo que lo rompió y dónde estoy hoy", "sandcastles": ["heros_journey", "about_me_origin_story"] },
+    { "clave": "me-di-cuenta", "nombre": "El momento en que me di cuenta", "que": "Una escena concreta y lo que entendí en ella", "sandcastles": ["personal_learning_epiphany"] },
+    { "clave": "lista", "nombre": "Lista", "que": "N cosas, contadas una a una", "sandcastles": ["listicle"] },
+    { "clave": "error", "nombre": "El error que yo cometía", "que": "Lo que hacía mal (yo, no el otro) y lo que hago ahora", "sandcastles": ["common_trap_mistake"] },
+    { "clave": "a-vs-b", "nombre": "Antes y ahora · A o B", "que": "Dos maneras de vivir o de decidir, una al lado de la otra", "sandcastles": ["a_vs_b_comparison"] },
+    { "clave": "niveles", "nombre": "Niveles", "que": "Nivel 1, 2, 3…: cada uno un paso más allá del anterior", "sandcastles": ["levels"] },
+    { "clave": "pregunta", "nombre": "Una duda y su respuesta", "que": "Una pregunta real (o un comentario) y su respuesta", "sandcastles": ["q_and_a", "reaction"] },
+    { "clave": "explicacion", "nombre": "Lo explico por partes", "que": "Desmonta una idea paso a paso", "sandcastles": ["breakdown_explainer", "problem_solution"] },
+    { "clave": "caso", "nombre": "El caso de otra persona", "que": "Lo que vivió alguien (con su permiso) y por qué importa", "sandcastles": ["case_study", "interview_clips"] },
+    { "clave": "escenario", "nombre": "Imagina que… · el dilema", "que": "Pone al espectador en una situación y le hace elegir", "sandcastles": ["scenario_hypothetical"] },
+    { "clave": "dia-real", "nombre": "Un día real", "que": "Su día, de la mañana a la noche, con el proyecto dentro", "sandcastles": ["day_in_the_life"] },
+    { "clave": "reto", "nombre": "Día N · la serie", "que": "Un episodio de algo que continúa («día 12 de…»)", "sandcastles": ["challenge", "episodic_series_social_show", "personal_update"] },
+    { "clave": "frase", "nombre": "Una sola frase", "que": "Una frase que su persona ideal piensa y no dice, y nada más", "sandcastles": ["yap"] }
+  ],
+  "planos": [
+    { "clave": "a-camara", "nombre": "A cámara en casa", "grupo": "Hablando", "que": "Ella hablando a cámara en un sitio de su casa", "sandcastles": ["office_room_yap", "whiteboard"] },
+    { "clave": "coche", "nombre": "En el coche", "grupo": "Hablando", "que": "A cámara desde el asiento del coche, aparcado", "sandcastles": ["car_yap"] },
+    { "clave": "caminando", "nombre": "Caminando", "grupo": "Hablando", "que": "Hablando mientras camina por la calle o el campo", "sandcastles": ["vlog_interactive", "vlog_hybrid"] },
+    { "clave": "cortes", "nombre": "A cámara con cortes", "grupo": "Hablando", "que": "Habla a cámara y entran planos de su día o capturas a pantalla completa", "sandcastles": ["full_screen_hybrid"] },
+    { "clave": "pantalla-verde", "nombre": "Delante de una captura", "grupo": "Hablando", "que": "Ella delante de una nota, un comentario o una foto que se queda de fondo", "sandcastles": ["notes_article_greenscreen", "visual_greenscreen", "reaction"] },
+    { "clave": "pantalla-partida", "nombre": "Pantalla partida", "grupo": "Hablando", "que": "Arriba una cosa y abajo otra (ella y lo que cuenta, o dos versiones de ella)", "sandcastles": ["split_screen", "comparison_clone"] },
+    { "clave": "conversacion", "nombre": "Conversación", "grupo": "Hablando", "que": "Un trozo de una charla con otra persona del equipo", "sandcastles": ["podcast_clips"] },
+    { "clave": "voz-en-off", "nombre": "Voz en off sobre su día", "grupo": "Sin hablar a cámara", "que": "Su voz contando algo sobre planos de su día", "sandcastles": ["vlog_reflective", "vlog_pov", "faceless_visual_explainer"] },
+    { "clave": "clip-frase", "nombre": "Clip con una frase", "grupo": "Sin hablar a cámara", "que": "5-15 s de un plano real con una frase en pantalla, sin voz", "sandcastles": ["vlog_music", "vlog_timelapse"] },
+    { "clave": "animado", "nombre": "Texto animado", "grupo": "Sin hablar a cámara", "que": "Textos en movimiento sobre sus fotos, sin grabar", "sandcastles": ["faceless_animation", "faceless_text_conversation"] },
+    { "clave": "carrusel", "nombre": "Carrusel", "grupo": "Imágenes", "que": "Varias imágenes que se pasan con el dedo", "sandcastles": [] },
+    { "clave": "imagen", "nombre": "Imagen", "grupo": "Imágenes", "que": "Una sola imagen", "sandcastles": [] }
+  ],
+  "imposibles": [
+    ["dia-real", "pantalla-partida"], ["dia-real", "pantalla-verde"], ["dia-real", "conversacion"], ["dia-real", "imagen"],
+    ["frase", "conversacion"], ["frase", "cortes"], ["frase", "pantalla-partida"],
+    ["niveles", "imagen"], ["lista", "imagen"], ["historia", "imagen"], ["explicacion", "imagen"], ["caso", "imagen"],
+    ["pregunta", "clip-frase"], ["explicacion", "clip-frase"], ["niveles", "clip-frase"], ["lista", "clip-frase"]
+  ],
+  "_imposibles": "Combinaciones que no caben: nunca son hueco. Una imagen sola no tiene sitio para una lista ni una historia; un clip de 5-15 s con una frase no explica nada por partes."
+}

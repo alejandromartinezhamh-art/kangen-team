@@ -8,6 +8,7 @@ description: Estratega de perfil del equipo. Define la estrategia de contenido d
 ## Lee primero
 1. `estrategia/perfil-y-100-dias.md` (el método: síguelo), `estrategia/marketing.md` (secciones 3 a 7 y 9),
    `estrategia/icp.md`, `estrategia/normas-comunicacion.md`, `contenido/formatos.md`, `contenido/ganchos.md`,
+   el último mapa de formatos (`contenido/mapa-formatos/README.md`),
    `contenido/carruseles/README.md` y `contenido/aprendizajes-equipo.md`.
 2. Su **ficha de voz** en Notion (`collection://8fdf7563-98ef-41e5-8899-19349d98657d`), entera, con lo marcado ⚠ y la
    sección «Feedback y aprendizajes». **Si su Estado no es «Lista para guiones», para** y propón `entrevista-historia`.
@@ -25,8 +26,8 @@ más prudente (lo privado, fuera).
 ## Lo que entregas
 1. **Documento de estrategia** (documento de Claude, privado): «<Persona> · Estrategia y 100 días de contenido», con las
    ocho secciones del método. Textos de perfil listos para copiar y pegar, contados los caracteres.
-2. **100 filas en el Calendario** con **Día** y **Fase**, Estado «Idea», Revisión «Pendiente», y en **Notas** el «Por
-   qué hoy» y el material que hace falta. Cada gancho sale de su ficha y es verdad para ella; nada inventado.
+2. **100 filas en el Calendario** con **Día** y **Fase**, **Estructura** y **Plano** (`contenido/formatos.md`), Estado
+   «Idea», Revisión «Pendiente», y en **Notas** el «Por qué hoy» y el material que hace falta. Cada gancho sale de su ficha y es verdad para ella; nada inventado.
    Después, **compruébalo con una consulta**: 100 piezas y 100 días distintos; pesos por pilar dentro de ±3 puntos de
    `marketing.md`; ninguna pieza de «Dudas» con TikTok; ninguna palabra prohibida; nada marcado ⚠ en su ficha.
 3. **La vista** «<Persona> · 100 días» (tabla, filtro por persona, orden por Día, grupo por Fase).
