@@ -16,8 +16,8 @@ propietario de la organización y las demás son miembros.
 | Documentos de Claude (ideas, carruseles, diseño) | Todo | Los que se le compartan con **Compartir**, para editar o comentar |
 | GitHub y Vercel | Todo | **Nada**. Así nadie puede cambiar el código, ni ellas ni su Claude |
 
-El agente `investigar-contenido` no va en el paquete: necesita herramientas que solo están en las sesiones con el
-repositorio, así que la investigación de los lunes se sigue haciendo desde aquí.
+Los agentes `investigar-contenido` y `mapa-formatos` no van en el paquete: necesitan herramientas que solo están en las
+sesiones con el repositorio, así que la investigación de los lunes y el mapa de formatos se siguen haciendo desde aquí.
 
 ## Subir o actualizar los agentes
 

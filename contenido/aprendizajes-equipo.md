@@ -52,6 +52,22 @@ Formato de cada entrada: fecha · qué hemos visto · con qué datos o de quién
   palabras de la primera línea del titular (debajo pisa la línea de arriba y parece tachado; ahí, subrayado); la hoja
   de libreta, con letra grande y alta, para que no deje media imagen vacía; los largos varían de verdad (de 3 a 8).
 
+- 2026-12-02 · Alejandro trae el Format Finder de Kallaway («me encanta cómo hace los vídeos, el formato y todo») ·
+  propuesta de Alejandro · Cambiamos: un formato son dos mitades, la **estructura** (cómo se ordenan las palabras) y el
+  **plano** (cómo se graba); cada pieza y cada referencia las lleva en Notion; una vez al mes, el **mapa de formatos**
+  del nicho con sus huecos y tres formatos para probar (`mapa-formatos`); cada persona prueba 2-3 combinaciones por
+  semana hasta que el analista corona sus 1-2 **formatos héroe**, y desde entonces al menos la mitad de sus piezas van
+  en ellos (`contenido/formatos.md`). Todo vídeo se mide contra su propia cuenta (veces su mediana), y lo pagado no
+  cuenta como orgánico.
+
+- 2026-12-02 · Primer mapa de formatos (19 ganadores de 9 cuentas) · datos · El clip con una frase y el carrusel son
+  lo que más cuentas del nicho comparten, y nadie cuenta su historia en clips con frases: lo probamos primero con quien
+  aún no habla a cámara (CT-4 de Gemma). Mapa: `contenido/mapa-formatos/README.md`.
+- 2026-12-02 · En el primer vídeo de textos sobre fotos, el rótulo caía encima de la cabeza (las fotos se encuadran con
+  la cara a un tercio de altura, justo donde va el rótulo) · revisión de Claude · `npm run video` coloca ahora cada
+  rótulo debajo o encima de la cara, y avisa si no cabe. Una foto con gafas de sol o mirando abajo puede no detectarse:
+  se mira el fotograma y, si el texto la pisa, se cambia la foto.
+
 ## Hipótesis de partida (sin datos todavía)
 - Los vídeos de historia personal y de dudas frecuentes traerán más leads cualificados que los de estilo de vida.
 - Los ganchos con una escena concreta («un domingo por la tarde…») retendrán más que los genéricos.

@@ -16,7 +16,9 @@ clips y sus fotos, con el gancho arriba y los subtítulos siguiendo la voz palab
   voz, `npm run video` alarga cada clip con texto lo que haga falta; con voz, avisa si un rótulo no da tiempo.
 - **Cada clip se mira entero** antes de usarlo (`--planos`, abajo): el plano enseña lo que dice su texto. Fuera los que
   apuntan al suelo, los pies, el techo, los movidos, los oscuros y los que sacan caras de otras personas.
-- **Las fotos se recortan alrededor de la cara**, para que no se corte ni al acercarse despacio.
+- **Las fotos se recortan alrededor de la cara**, para que no se corte ni al acercarse despacio, y **el rótulo nunca va
+  encima de una cara**: `npm run video` lo baja o lo sube según dónde esté y avisa si no cabe. Si el detector no ve la
+  cara (gafas de sol, de perfil, mirando abajo), mira el fotograma y cambia la foto si el texto la pisa.
 - Música: la de la biblioteca de cada red, puesta al publicar, o una libre de derechos en `"musica"`.
 - La carpeta de trabajo va **fuera del repositorio** (es público): ni voces, ni clips, ni fotos aquí.
 

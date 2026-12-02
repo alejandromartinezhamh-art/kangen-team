@@ -26,9 +26,13 @@ Si en el Calendario hay piezas suyas con **Día** (las crea `estrategia-100-dias
 1. Toma las 7 siguientes por **Día** que sigan en Estado «Idea» y ponles **Fecha** a partir de su día de salida.
 2. Ajústalas con lo aprendido: cambia el gancho o el formato si hace falta, nunca el hilo ni la fase. Si hay una pieza
    ganadora (20 % mejor en envíos por alcance, o trajo a alguien que pide hablar), rehazla en el hueco reservado.
-3. Escribe los guiones con `guion`. Las piezas del diario y los balances se escriben con una nota de voz suya de esa
+3. **Estructura y plano** de cada pieza (`contenido/formatos.md` → «Formatos héroe»): si aún no tiene formatos héroe,
+   2 o 3 de las 7 prueban combinaciones nuevas, empezando por «Prueba estos tres primero» del último mapa
+   (`contenido/mapa-formatos/README.md`) que ella pueda grabar; si ya los tiene (`equipo/<persona>/contenido/aprendizajes.md`),
+   al menos 4 de las 7 van en su formato héroe y como mucho 1 prueba. Ponlas en **Estructura** y **Plano**.
+4. Escribe los guiones con `guion`. Las piezas del diario y los balances se escriben con una nota de voz suya de esa
    semana: pídesela.
-4. Prepara la lista de grabación de ese lote (abajo).
+5. Prepara la lista de grabación de ese lote (abajo).
 
 Si no tiene plan y su ficha está «Lista para guiones», usa antes `estrategia-100-dias`. Lo que sigue es para una semana
 suelta, sin plan.
@@ -45,7 +49,8 @@ suelta, sin plan.
 
 ## Crear las piezas
 Para cada pieza, crea una fila en el Calendario con: **Pieza** (título corto), **Persona**, **Estado** = Guion,
-**Pilar**, **Formato**, **Redes**, **Etapa**, **Fecha**, **Gancho**, **Llamada a la acción**, **Revisión** = Pendiente.
+**Pilar**, **Formato**, **Estructura**, **Plano**, **Redes**, **Etapa**, **Fecha**, **Gancho**, **Llamada a la acción**,
+**Revisión** = Pendiente.
 Después escribe el guion en el cuerpo de la página siguiendo `guion` (incluye el enlace con el **Código** de la pieza).
 
 ## Para la sesión de grabación
@@ -53,4 +58,5 @@ Añade al final de la semana una lista de grabación ordenada por lugar y ropa (
 la primera pieza o como respuesta en el chat.
 
 ## Al terminar
-Resume en el chat: piezas creadas (código, título, fecha), por qué ese reparto, y qué necesitas de la persona.
+Resume en el chat: piezas creadas (código, título, fecha), por qué ese reparto, qué formatos se prueban esta semana, y
+qué necesitas de la persona.

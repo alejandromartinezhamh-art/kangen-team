@@ -177,7 +177,22 @@ function recorteFoto(m) {
   const y = Math.min(sobraY, Math.max(0, (c.t + c.b) / 2 - H * 0.36));
   const origen = `${(((c.l + c.r) / 2 - x) / W * 100).toFixed(1)}% ${(((c.t + c.b) / 2 - y) / H * 100).toFixed(1)}%`;
   if (c.r - c.l > W || c.b - c.t > H * 0.6) console.warn(`Aviso: en ${m.archivo} la cara es muy grande para el vídeo; mira la hoja.`);
-  return { x, y, origen };
+  // Dónde queda la cara en el vídeo (la foto se recorta a 1,25 veces y se muestra a tamaño de pantalla).
+  const cara = { t: c.t - y / 1.25, b: c.b - y / 1.25 };
+  return { x, y, origen, cara };
+}
+// El rótulo nunca encima de una cara: va en su sitio (660 px) si no la pisa; si no, debajo de la cara y, si no cabe,
+// encima. Fuera siempre de la zona de botones (250 px arriba y 420 abajo).
+function sitioDelTexto(m, cara) {
+  const lineas = Math.ceil((m.texto.replace(/\*/g, '').length * 104 * 0.52) / (ANCHO - 180));
+  const alto = lineas * 108;
+  const margen = 110; // la cara que detecta es de la frente a la barbilla: el pelo queda por encima
+  const pisa = (top) => top < cara.b + margen && top + alto > cara.t - margen;
+  if (!pisa(660)) return 660;
+  if (cara.b + margen + alto <= ALTO - 420) return Math.round(cara.b + margen);
+  if (cara.t - margen - alto >= 250) return Math.round(cara.t - margen - alto);
+  console.warn(`Aviso: en ${m.archivo} el texto no cabe sin tapar la cara; cambia la foto o acorta el texto.`);
+  return 660;
 }
 medios.forEach((m, i) => {
   const origen = path.join(carpeta, m.archivo);
@@ -193,8 +208,9 @@ medios.forEach((m, i) => {
     ffmpeg(['-ss', String(m.desde ?? 0), '-i', origen, '-t', String(m.dura + 0.2), '-vf', filtro.join(','), '-an', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(obra, m.src)]);
   } else {
     m.src = `medios/${numero}.jpg`;
-    const { x, y, origen: centro } = recorteFoto(m);
+    const { x, y, origen: centro, cara } = recorteFoto(m);
     m.origen = centro;
+    if (m.texto && cara) m.topTexto = sitioDelTexto(m, cara);
     ffmpeg(['-i', origen, '-vf', `scale=${ANCHO * 1.25}:${ALTO * 1.25}:force_original_aspect_ratio=increase,crop=${ANCHO * 1.25}:${ALTO * 1.25}:${Math.round(x)}:${Math.round(y)}`, '-q:v', '2', path.join(obra, m.src)]);
   }
 });
@@ -239,7 +255,7 @@ ${medios
   <div class="velo"></div>
 ${pieza.gancho ? `  <div id="gancho" class="clip texto gancho" data-start="0" data-duration="${durGancho}" data-track-index="1">${conEnfasis(pieza.gancho)}</div>` : ''}
 ${medios
-  .map((m, i) => (m.texto ? `  <div id="r${i}" class="clip texto rotulo" data-start="${m.inicio}" data-duration="${m.dura}" data-track-index="1">${conEnfasis(m.texto)}</div>` : ''))
+  .map((m, i) => (m.texto ? `  <div id="r${i}" class="clip texto rotulo"${m.topTexto && m.topTexto !== 660 ? ` style="top: ${m.topTexto}px"` : ''} data-start="${m.inicio}" data-duration="${m.dura}" data-track-index="1">${conEnfasis(m.texto)}</div>` : ''))
   .filter(Boolean)
   .join('\n')}
 ${cues

@@ -69,6 +69,11 @@ adapta a su mundo (su ritual, su expresión).
 - Las piezas del diario y los balances de los días 50 y 100 se escriben esa misma semana con una nota de voz suya.
 - Los días 87 y 94 quedan reservados para rehacer las piezas ganadoras.
 - Carruseles: `contenido/carruseles/README.md`. Formatos y ganchos: `contenido/formatos.md` y `contenido/ganchos.md`.
+- **Estructura y plano**: cada pieza lleva las dos mitades de su formato (`contenido/formatos.md`). Las series fijan el
+  plano casi siempre («Un día más» = Clip con una frase); la estructura varía. En las tres primeras semanas se prueban
+  2 o 3 combinaciones por semana (las del último mapa de formatos, `contenido/mapa-formatos/README.md`); después, el
+  analista corona sus **1 o 2 formatos héroe** y al menos la mitad de las piezas van en ellos. El tema y el hilo de
+  cada día no cambian.
 
 ## 5. Historias, comentarios y mensajes
 
@@ -103,7 +108,7 @@ Las publicaciones traen gente; las conversaciones la convierten. Quince minutos 
 - **Documento de estrategia** (documento de Claude, privado): «<Persona> · Estrategia y 100 días de contenido», con ocho
   secciones: la estrategia en una página, su perfil red por red, el hilo, el ritmo, los 100 posts por semanas, historias
   y mensajes, medición y anuncios, y qué hace falta de la persona.
-- **Calendario de Notion**: una fila por pieza con **Día** (1-100), **Fase**, Pieza, Persona, Pilar, Formato, Redes,
+- **Calendario de Notion**: una fila por pieza con **Día** (1-100), **Fase**, Pieza, Persona, Pilar, Formato, Estructura, Plano, Redes,
   Etapa, Gancho, Llamada a la acción y Notas («Por qué hoy» y el material que hace falta). Estado «Idea». Vista
   «<Persona> · 100 días»: tabla filtrada por persona, ordenada por Día y agrupada por Fase. La **Fecha** se pone al
   fijar el día de salida.

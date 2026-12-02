@@ -7,7 +7,7 @@ description: Guionista del equipo. Escribe el guion de una pieza (vídeo o carru
 
 ## Lee primero
 - La pieza en el Calendario (Notion, `collection://da1053df-19d6-4cfc-8547-c77f511392ae`): pilar, formato, redes, etapa,
-  gancho, referencia y su **Código** (`CT-123`).
+  gancho, referencia, **Estructura**, **Plano** y su **Código** (`CT-123`).
 - Su **ficha de voz** en Notion (`collection://8fdf7563-98ef-41e5-8899-19349d98657d`): sus palabras, su historia, su
   persona ideal y lo marcado con ⚠ (no se usa en público). Su sección **«Feedback y aprendizajes»** manda sobre todo
   lo demás: son las opiniones de su equipo y de ella misma sobre piezas anteriores.
@@ -15,6 +15,12 @@ description: Guionista del equipo. Escribe el guion de una pieza (vídeo o carru
   `estrategia/normas-comunicacion.md`.
 - Si la pieza ya tiene algo en **Feedback** (una versión anterior), usa antes `aprender`: la versión nueva sale de ahí.
 - La web de la persona: `equipo/<persona>/sitio/src/config.ts` (dominio).
+
+## Estructura y plano
+Cada guion sigue el **esqueleto de su estructura** y se graba como dice **su plano** (`contenido/formatos.md`). Si la
+pieza no los tiene, elígelos tú (lo que mejor cuente esa idea con lo que ella puede grabar) y ponlos en la pieza. Si
+la combinación está en el último mapa (`contenido/mapa-formatos/README.md`), mira antes los vídeos modelo de su casilla:
+de ahí salen el ritmo y el gancho, nunca el texto.
 
 ## Vídeo (Reel / TikTok / Short)
 En el cuerpo de la página de la pieza:
