@@ -6,14 +6,26 @@ tres formatos para probar. Qué es cada estructura y cada plano: `contenido/form
 
 ## Último mapa
 
-Todavía no se ha hecho el primero. Va el lunes 7 de diciembre de 2026, con la investigación de la semana.
-Cuando esté: fecha, enlace del artifact (siempre el mismo), la frase de arriba y las tres elecciones.
+**2 de diciembre de 2026** · <https://claude.ai/artifact/SpV3R15rAqgEsd3cuK7YxR> (se vuelve a publicar en esta misma
+dirección cada mes) · 12 cuentas de Instagram, 228 publicaciones revisadas, 19 ganadoras de 9 cuentas · unos 530 créditos.
+
+- Lo que más se repite, *Lo explico por partes · Pantalla partida* (3 vídeos, ×20,6), es el sello de una sola cuenta
+  (@sofi.pasos). Lo que más cuentas comparten: el **carrusel** (8 ganadores de 5 cuentas) y el **clip con una frase**
+  (5 de 3 cuentas).
+- Prueba estos tres primero: **Una sola frase · Clip con una frase** (el más fácil) · **Lo explico por partes ·
+  Pantalla partida** (para quien ya habla a cámara) · **Mi historia · Clip con una frase** (la apuesta: es un hueco y
+  sirve a quien aún no habla a cámara). El CT-4 de Gemma ya está hecho así.
+- Pocos datos: es una pista, no una conclusión (por eso `--probado 3`). Fuera del mapa: 11 publicaciones pagadas o
+  colaboraciones, 6 de lujo, dinero o producto y 1 de viaje como resultado.
+- Lo que no da Firecrawl: la búsqueda por frases de Oriane casi no tiene cuentas de nuestro nicho en español (de 6
+  búsquedas, 2 útiles). Las cuentas salen mejor del Radar y de una búsqueda web (`site:instagram.com "sin dejar tu
+  trabajo"`), y las publicaciones de `influencers-club` (12 por llamada; dos páginas por cuenta).
 
 ## Cómo se hace
 
 ```bash
 npm run mapa-formatos -- <carpeta>/videos.json <carpeta>/mapa.html [--elecciones <carpeta>/elecciones.json] \
-  [--fecha "7 dic 2026"] [--creditos 640] [--probado 5] [--min-veces 3]
+  [--fecha "7 dic 2026"] [--creditos 640] [--revisados 228] [--probado 5] [--min-veces 3]
 ```
 
 - `<carpeta>` va **fuera del repositorio** (la carpeta temporal de la sesión): los datos son de otras cuentas.

@@ -1,5 +1,5 @@
 // Mapa de formatos: npm run mapa-formatos -- <videos.json> [mapa.html] [--elecciones elecciones.json] [--probado 5]
-//   [--min-veces 3] [--fecha "2 dic 2026"] [--creditos 0]
+//   [--min-veces 3] [--fecha "2 dic 2026"] [--creditos 0] [--revisados 228]
 // Filas = estructuras (cómo se ordenan las palabras), columnas = planos (cómo se graba y se monta), según
 // contenido/mapa-formatos/taxonomia.json. Calor = suma de min(veces su mediana, 50) de los vídeos ganadores de cada
 // casilla; la etiqueta es la mediana. Hueco = casilla vacía cuyas dos mitades sí funcionan en nuestro nicho. Pasos y
@@ -21,6 +21,8 @@ const PROBADO = Number(opcion('probado', 5));
 const MIN_VECES = Number(opcion('min-veces', 3));
 const fecha = opcion('fecha', new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }));
 const creditos = opcion('creditos', null);
+// Publicaciones revisadas en total (si en videos.json solo van los ganadores clasificados).
+const revisados = opcion('revisados', null);
 const [rutaDatos, rutaSalida = 'mapa-formatos.html'] = args;
 if (!rutaDatos) {
   console.error('Uso: npm run mapa-formatos -- <videos.json> [mapa.html] [--elecciones elecciones.json]');
@@ -59,7 +61,7 @@ const mediana = (xs) => {
 const ganadores = videos.filter((v) => v.veces >= MIN_VECES);
 const dentro = ganadores.filter((v) => v.nicho === 'dentro');
 const alLado = ganadores.filter((v) => v.nicho === 'al-lado');
-const bajoUmbral = videos.length - ganadores.length;
+const bajoUmbral = (revisados ? Number(revisados) : videos.length) - ganadores.length;
 
 const casilla = (lista, e, p) => lista.filter((v) => v.estructura === e && v.plano === p);
 const celdas = {};
@@ -310,7 +312,7 @@ ${eleccionesHtml}
 
 <section aria-labelledby="t-metodo" class="metodo">
   <h2 id="t-metodo" style="color:var(--tinta)">Cómo se ha hecho</h2>
-  <p>Cuenta como ganador un vídeo con al menos ${veces(MIN_VECES)} las visualizaciones de la mediana de su cuenta (o de sus seguidores, si no se conoce la mediana). ${bajoUmbral} vídeo${bajoUmbral === 1 ? '' : 's'} de los datos no llegan y no están en el mapa. Fuera también los anuncios pagados y las colaboraciones de marca (muchas visualizaciones y menos del 2 % de interacción).</p>
+  <p>Cuenta como ganador un vídeo con al menos ${veces(MIN_VECES)} las visualizaciones de la mediana de su cuenta (o de sus seguidores, si no se conoce la mediana). ${bajoUmbral} publicaci${bajoUmbral === 1 ? 'ón' : 'ones'} de las revisadas no llegan, se pagaron o no cumplen nuestras normas, y no están en el mapa. Fuera también los anuncios pagados y las colaboraciones de marca (muchas visualizaciones y menos del 2 % de interacción).</p>
   <p>Calor = suma de las veces de cada ganador, con un tope de ×50 por vídeo para que un solo bombazo no pinte una casilla. Hueco = casilla vacía cuya estructura y cuyo plano tienen al menos ${PROBADO} ganadores en el nicho; se ordenan por la mediana de las dos mitades, acercada a la del nicho cuando hay pocos vídeos.</p>
   <p>«Al lado» son vídeos de un tema vecino (mentalidad en general, otros creadores): no cuentan para el calor, sirven de ejemplo.${ausentesE.length || ausentesP.length ? ` Sin vídeos en estos datos: ${[...ausentesE, ...ausentesP].map((x) => esc(x.nombre)).join(', ')}.` : ''}</p>
   <p>Un mapa con menos de 15 vídeos por lado de una comparación es una pista, no una conclusión.</p>
