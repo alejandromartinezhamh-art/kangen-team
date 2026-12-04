@@ -110,8 +110,8 @@ Cualquier duda, me dices 😊
 <Nombre>, te he preparado tu kit de marca para tu Claude 🎨 Lleva tus colores, tus letras, tu logo, tus fotos y la plantilla de carruseles. Con él, todo lo que le pidas de diseño (un carrusel, una portada, una story, una presentación) ya sale con tu marca.
 
 1️⃣ Descárgalo de tu Drive (no lo abras, es un .zip): <enlace al zip>
-2️⃣ En el ordenador, entra en https://claude.ai/settings/capabilities, baja hasta *Skills* y pulsa *Subir skill*.
-3️⃣ Elige el archivo `marca-<nombre>.zip` que te has descargado y comprueba que queda activado.
+2️⃣ En el ordenador, en Claude: *Customize → Skills → + → Create skill → Upload a skill*.
+3️⃣ Elige el archivo `marca-<nombre>.zip` que te has descargado y comprueba que queda activado (si no, activa antes la ejecución de código en *Settings → Capabilities*).
 4️⃣ Pruébalo: «hazme una portada para mi próximo carrusel con mi marca».
 
 Si algún día te lo actualizo, quita el anterior en ese mismo sitio y sube el nuevo 😉

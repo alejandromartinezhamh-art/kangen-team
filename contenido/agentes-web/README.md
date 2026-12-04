@@ -43,7 +43,8 @@ story, presentación, documento, Canva) sale con su marca sin explicarla.
    `design.md`, de los colores de `sitio/src/contenido.json` y de las fotos públicas de su web: nada privado.
 2. Súbelos a su Drive → `Landing Kangen <Persona>/08 Design` (sustituyendo los anteriores).
 3. Apunta en su pestaña de Pendientes del equipo que lo instale: descargar el zip y, en
-   <https://claude.ai/settings/capabilities> → Skills → **Subir skill**, elegirlo (si ya tenía uno, quitar antes el
+   Claude → Customize → Skills → + → Create skill → **Upload a skill**, elegirlo (antes, la ejecución de código activada
+   en <https://claude.ai/settings/capabilities>) (si ya tenía uno, quitar antes el
    anterior). Es personal: solo le aparece a ella.
 
 Se repite cada vez que cambie su `design.md`, sus colores o sus fotos de la web.
@@ -52,7 +53,7 @@ Se repite cada vez que cambie su `design.md`, sus colores o sus fotos de la web.
 
 1. Aceptar la invitación a la organización que le llega por email.
 2. Conectar **Notion** y **Google Drive** en Claude → Ajustes → Conectores. GitHub, no.
-3. Subir **su kit de marca** (zip de su Drive → `08 Design`) en Ajustes → Capacidades → Skills → Subir skill.
+3. Subir **su kit de marca** (zip de su Drive → `08 Design`) en Customize → Skills → + → Create skill → Upload a skill.
 4. Pedirle cosas a Claude como: «Prepara el guion de la pieza CT-1», «Te doy mi opinión del carrusel: la portada me
    gusta, el texto de la 3 es demasiado largo», «Hazme el plan de la semana», «Actualiza mi ficha con esto».
 

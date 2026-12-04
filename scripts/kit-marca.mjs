@@ -1,5 +1,5 @@
 // Kit de marca de una persona para su propio Claude: npm run kit-marca -- <persona>
-// Crea dist/kit-marca/marca-<persona>.zip (una skill que ella sube en claude.ai → Ajustes → Capacidades → Skills) y
+// Crea dist/kit-marca/marca-<persona>.zip (una skill que ella sube en claude.ai → Customize → Skills → Upload a skill) y
 // dist/kit-marca/marca-<persona>-hoja.png (la hoja de marca, para verla en Drive sin abrir el zip). Todo sale de su
 // design.md, de los colores de su web (sitio/src/contenido.json) y de lo que ya es público en sitio/public: aquí no hay
 // nada privado. Pasos: contenido/agentes-web/README.md → «Kit de marca de cada persona».
