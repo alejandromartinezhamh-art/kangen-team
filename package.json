@@ -14,6 +14,7 @@
     "carrusel-animado": "node scripts/carrusel-animado.mjs",
     "paquete-agentes": "node scripts/paquete-agentes.mjs",
     "plantillas-drive": "node scripts/plantillas-drive.mjs",
+    "kit-marca": "node scripts/kit-marca.mjs",
     "video": "node scripts/video.mjs",
     "estudio": "node scripts/estudio.mjs",
     "dev": "npm run dev --workspace",

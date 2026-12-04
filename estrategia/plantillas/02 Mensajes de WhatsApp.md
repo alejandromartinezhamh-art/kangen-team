@@ -85,7 +85,8 @@ Son lecciones cortas: míratelo con calma, a tu ritmo, y apunta todas tus dudas.
 
 1️⃣ Acepta la invitación del email que te ha llegado de Claude (mira en *Promociones* o en *Spam*).
 2️⃣ En Claude → *Ajustes → Conectores*, conecta *Notion* y *Google Drive* (GitHub no hace falta).
-3️⃣ Pídele cosas como: «prepara el guion de la pieza CT-1», «te doy mi opinión del carrusel: …» o «hazme el plan de la semana».
+3️⃣ Sube tu kit de marca (te lo explico en el mensaje *Tu kit de marca*).
+4️⃣ Pídele cosas como: «prepara el guion de la pieza CT-1», «te doy mi opinión del carrusel: …» o «hazme el plan de la semana».
 
 Todo lo que le digas que te gusta o no se queda guardado en tu ficha, y tus próximas publicaciones ya salen así 😉
 
@@ -103,3 +104,14 @@ Para llegar necesito cuatro cosas antes del <fecha límite>. En total es algo m�
 Lo tienes todo paso a paso aquí: <enlace a su documento «Empezamos: tu perfil y tu primera grabación»>
 
 Cualquier duda, me dices 😊
+
+## 12. Tu kit de marca (privado, cuando su kit está en su Drive → 08 Design)
+
+<Nombre>, te he preparado tu kit de marca para tu Claude 🎨 Lleva tus colores, tus letras, tu logo, tus fotos y la plantilla de carruseles. Con él, todo lo que le pidas de diseño (un carrusel, una portada, una story, una presentación) ya sale con tu marca.
+
+1️⃣ Descárgalo de tu Drive (no lo abras, es un .zip): <enlace al zip>
+2️⃣ En el ordenador, entra en https://claude.ai/settings/capabilities, baja hasta *Skills* y pulsa *Subir skill*.
+3️⃣ Elige el archivo `marca-<nombre>.zip` que te has descargado y comprueba que queda activado.
+4️⃣ Pruébalo: «hazme una portada para mi próximo carrusel con mi marca».
+
+Si algún día te lo actualizo, quita el anterior en ese mismo sitio y sube el nuevo 😉

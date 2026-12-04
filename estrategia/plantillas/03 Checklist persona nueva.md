@@ -25,6 +25,7 @@ Nombre: ______________________ Fecha de alta: ____________
 
 ## Web
 - [ ] `design.md` definido
+- [ ] Kit de marca (`npm run kit-marca -- <nombre>`) en su Drive → `08 Design` e instalado en su Claude
 - [ ] Fotos seleccionadas y optimizadas en `assets/`
 - [ ] Colores de su `design.md` en `sitio/src/index.css`, `contenido.json` (colores y email → colores) y `index.html` (theme-color)
 - [ ] Fotos `foto.jpg` y `foto-email.jpg` en `sitio/public/`
