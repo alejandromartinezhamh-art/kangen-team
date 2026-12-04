@@ -32,11 +32,29 @@ repositorio, así que la investigación de los lunes se sigue haciendo desde aqu
 Hay que repetirlo cada vez que cambie un agente (`.claude/skills/`) o un documento que citan. Quien lo cambie lo apunta
 en Pendientes del equipo, en la pestaña de Alejandro.
 
+## Kit de marca de cada persona
+
+Además de los agentes comunes, cada persona sube **su kit de marca** a su propio Claude: una skill personal
+(`marca-<persona>`) con sus colores, letras, logo (monograma), fotos de su web, la hoja de marca, la plantilla de
+carruseles con sus colores y las normas. Con ella, cualquier cosa visual que pida en su Claude (carrusel, portada,
+story, presentación, documento, Canva) sale con su marca sin explicarla.
+
+1. `npm run kit-marca -- <persona>` → `dist/kit-marca/marca-<persona>.zip` y `marca-<persona>-hoja.png`. Sale de su
+   `design.md`, de los colores de `sitio/src/contenido.json` y de las fotos públicas de su web: nada privado.
+2. Súbelos a su Drive → `Landing Kangen <Persona>/08 Design` (sustituyendo los anteriores).
+3. Apunta en su pestaña de Pendientes del equipo que lo instale: descargar el zip y, en
+   Claude → Customize → Skills → + → Create skill → **Upload a skill**, elegirlo (antes, la ejecución de código activada
+   en <https://claude.ai/settings/capabilities>) (si ya tenía uno, quitar antes el
+   anterior). Es personal: solo le aparece a ella.
+
+Se repite cada vez que cambie su `design.md`, sus colores o sus fotos de la web.
+
 ## Lo que hace cada persona (una vez)
 
 1. Aceptar la invitación a la organización que le llega por email.
 2. Conectar **Notion** y **Google Drive** en Claude → Ajustes → Conectores. GitHub, no.
-3. Pedirle cosas a Claude como: «Prepara el guion de la pieza CT-1», «Te doy mi opinión del carrusel: la portada me
+3. Subir **su kit de marca** (zip de su Drive → `08 Design`) en Customize → Skills → + → Create skill → Upload a skill.
+4. Pedirle cosas a Claude como: «Prepara el guion de la pieza CT-1», «Te doy mi opinión del carrusel: la portada me
    gusta, el texto de la 3 es demasiado largo», «Hazme el plan de la semana», «Actualiza mi ficha con esto».
 
 ## Lo que no se puede desde la web (y cómo se resuelve)
