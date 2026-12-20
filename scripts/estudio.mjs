@@ -117,12 +117,16 @@ function preparar(exportada, carpeta) {
 
   if (pieza.formato === 'video') {
     const v = pieza.video ?? {};
+    const pruebas = (v.ganchos ?? []).map((g) => String(g ?? '').trim()).filter(Boolean);
     const salida = {
       persona: ajustes.clave ?? pieza.persona,
+      ...(v.hablado?.asset ? { hablado: archivo(v.hablado.asset) } : {}),
       ...(v.gancho ? { gancho: v.gancho } : {}),
-      ...(v.voz?.asset ? { voz: archivo(v.voz.asset) } : {}),
+      ...(pruebas.length ? { ganchos: pruebas } : {}),
+      ...(v.voz?.asset && !v.hablado?.asset ? { voz: archivo(v.voz.asset) } : {}),
       medios: (v.medios ?? []).map((m) => ({
         archivo: archivo(m.asset),
+        ...(v.hablado?.asset ? { en: Number(m.en) || 0 } : {}),
         ...(m.desde ? { desde: m.desde } : {}),
         ...(m.segundos ? { segundos: m.segundos } : {}),
         ...(m.texto ? { texto: m.texto } : {}),
