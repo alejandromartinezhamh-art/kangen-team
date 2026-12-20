@@ -60,7 +60,7 @@ Formato de cada entrada: fecha · qué hemos visto · con qué datos o de quién
   al formulario se llena con los pasos siguientes (mira el webinar, hablamos, empiezas).
 - 2026-12-20 · Landing de Gemma, segunda ronda (también en el móvil) · opinión de Alejandro · Reglas para móvil y
   ordenador: sin cabecera ni líneas entre secciones ni etiquetas numeradas («01 —— …»); cada frase del titular en su
-  línea, con interlineado ~1; en el móvil, todo el primer bloque (etiqueta, titular, texto y botón) centrado; botones principales centrados y la flecha siempre pegada a la última palabra; poco espacio
+  línea, con interlineado ~1; en el móvil, todo centrado (titulares, textos, botones, tarjetas, opiniones y el bloque final; los campos del formulario, no); pie mínimo: un solo párrafo en letra pequeña con el aviso y los enlaces legales dentro, sin fila de enlaces aparte; botones principales centrados y la flecha siempre pegada a la última palabra; poco espacio
   entre secciones (~60 px arriba y abajo); los puntos numerados, con el número en color y el texto en negrita.
 
 ## Hipótesis de partida (sin datos todavía)
