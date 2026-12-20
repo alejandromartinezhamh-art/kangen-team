@@ -41,9 +41,10 @@ export default function Webinar() {
   const id = useIdLead();
   const hayVideo = Boolean(video);
   const [visto, setVisto] = useState(0);
-  // Sin vídeo todavía, el botón sale desde el principio; con vídeo, al llegar al porcentaje (o si ya lo vio antes).
+  // Su WhatsApp (número y botón) solo sale al ver el porcentaje del vídeo (o si ya lo vio antes en este móvil).
+  // Sin vídeo todavía no sale: el lead contesta al email.
   const [desbloqueado, setDesbloqueado] = useState(() => {
-    if (!hayVideo) return true;
+    if (!hayVideo) return false;
     try {
       return localStorage.getItem(CLAVE_VISTO) === '1';
     } catch {
@@ -134,14 +135,6 @@ export default function Webinar() {
                 <span>{t.boton}</span>
                 <span className="text-[11px] opacity-60">→</span>
               </a>
-            ) : !desbloqueado ? (
-              <div
-                className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-[36px] border border-dashed border-linea px-6 lg:min-h-[64px] lg:justify-between lg:gap-4 lg:px-7 text-[14px] font-bold uppercase leading-[1.15] text-secundario"
-                aria-disabled="true"
-              >
-                <span>{t.bloqueado}</span>
-                <span className="text-[11px]">{visto} %</span>
-              </div>
             ) : null}
             <p className="mt-5 text-[11px] font-medium uppercase leading-relaxed text-secundario [text-wrap:pretty] lg:mt-6">{t.aviso}</p>
           </div>

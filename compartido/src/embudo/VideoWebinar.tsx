@@ -112,6 +112,9 @@ function Archivo({ url, onProgreso }: { url: string; onProgreso?: Progreso }) {
       className={marco}
       src={url}
       controls
+      controlsList="nodownload"
+      disablePictureInPicture
+      onContextMenu={(e) => e.preventDefault()}
       playsInline
       preload="metadata"
       onTimeUpdate={(e) => marcar(e.currentTarget.currentTime, e.currentTarget.duration)}
