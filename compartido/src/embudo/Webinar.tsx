@@ -1,6 +1,6 @@
 import { PieLegal } from '../Legal';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import type { ConfigPersona } from '../tipos';
 import { useEmbudo } from './contexto';
 import VideoWebinar from './VideoWebinar';
@@ -79,7 +79,7 @@ export default function Webinar() {
   return (
     <>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-[18px] pt-[18px] text-xs font-bold uppercase sm:px-8">
-        <Link to="/" className="no-underline">{contenido.general.marca}</Link>
+        <a href="/" className="no-underline">{contenido.general.marca}</a>
         <span className="text-secundario">{t.barra}</span>
       </div>
 

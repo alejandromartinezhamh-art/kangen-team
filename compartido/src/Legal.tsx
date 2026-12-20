@@ -10,7 +10,7 @@ import type { ConfigPersona } from './tipos';
 function Pagina({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <main className="mx-auto max-w-3xl px-[18px] py-12 leading-relaxed sm:px-8 sm:py-16">
-      <Link to="/" className="text-sm underline opacity-70">← Volver</Link>
+      <a href="/" className="text-sm underline opacity-70">← Volver</a>
       <h1 className="mb-8 mt-6 text-3xl font-bold">{titulo}</h1>
       <div className="space-y-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_table]:w-full [&_td]:border-b [&_td]:border-[color:var(--form-borde,rgba(0,0,0,.1))] [&_td]:py-2 [&_td]:pr-3 [&_td]:align-top [&_th]:py-2 [&_th]:pr-3 [&_th]:text-left">
         {children}

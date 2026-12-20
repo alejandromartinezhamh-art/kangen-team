@@ -6,7 +6,7 @@
 | **Carpeta de Drive** | https://drive.google.com/drive/folders/1hf_YZ7pFez8MJbFQJZVnm1R2ucPW5t4U |
 | **Web publicada** | https://gemma-ona.vercel.app (editor: `/editar`) |
 | **Proyecto Vercel** | `gemma-ona` (Root Directory: `equipo/gemma/sitio`) |
-| **Landing del webinar** | https://gemma-ona-landing.vercel.app (proyecto `gemma-ona-landing`; HTML suelto que no está en el repositorio porque lleva sus datos legales: rutas y textos legales iguales que `compartido/src/Legal.tsx`) |
+| **Landing del webinar** | Portada oficial: https://gemma-ona.vercel.app (y `/l/instagram`). Se diseñó y publica en su propio proyecto, `gemma-ona-landing` (https://gemma-ona-landing.vercel.app): un HTML suelto que no está en el repositorio porque lleva su historia, sus fotos y sus datos legales. `sitio/middleware.js` la sirve en `/` y `/l/instagram` de su web; el formulario envía a `/api/lead` (persona `gemma`, origen `landing`) y lleva a `/webinar?l=<id>`. Para cambiarla, se vuelve a publicar `gemma-ona-landing` y se ve sola en su web |
 | **Email del proyecto** | bygemmaona@gmail.com (alias «Enviar como» del Gmail dueño de su hoja; `remitente` en `PERSONAS`) |
 | **Dominio** | PENDIENTE |
 
