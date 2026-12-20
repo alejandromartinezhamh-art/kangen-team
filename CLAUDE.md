@@ -160,7 +160,10 @@ Vídeos (`contenido/videos/README.md`):
 
 **Estudio de Gemma**: <https://claude.ai/artifact/ELC7c2bgMHTVcdu8GJ1sZy> (privado: solo Alejandro hasta que lo comparta).
 Publicado desde `dist/estudio-gemma.html` (`npm run estudio -- pagina dist/estudio-gemma.html --nombre Gemma`); desde
-otra sesión, se vuelve a publicar con el Artifact tool pasando su `url` (antes, `action: "read"`). Capacidades `db` y
+otra sesión, se vuelve a publicar con el Artifact tool pasando su `url` (antes, `action: "read"`). **Ojo**: desde el 20
+de noviembre la versión publicada sale de la rama de la PR 47 (`claude/wonderful-babbage-s7rgch`: fotos de Drive, voz
+clonada), que aún no está en `main`. Mientras no se fusione, se monta desde esa rama con los arreglos de `main` encima
+(el 20 de diciembre, el de Grammarly); montado desde `main`, el estudio pierde esas funciones. Capacidades `db` y
 `assets`. Su base de datos: `ajustes/persona` (nombre y colores), `fotos/<id>` (19 fotos con sus caras y 6 clips; no se
 han subido `playa-pareja` ni `glaciar` ni el clip de la caminata con caras de otras personas) y `piezas/<código>`
 (estado `borrador` → `listo` → `hecho`). Probado en Chromium con una base de datos simulada (escritorio y móvil), y la
@@ -197,24 +200,16 @@ fila de Gemma para el día 11 (el Código pasa de 11 = día 10 a 12 = día 12). 
 
 ### Tarea 1 · Estudio dentro de Claude — lo que falta
 
-1. **Pendientes del equipo** (<https://claude.ai/artifact/6TvDsNPr2Cz3mGE7Jf4SAS>, documento de Claude: leerlo antes de
-   tocarlo). Añadir, masticado como dice «Lista de pendientes»:
-   - Pestaña Alejandro: **Comparte tu estudio con Gemma** (2 min): abrir el estudio → Compartir → su cuenta de Claude
-     como **Editor** (así puede subir fotos y clips). **Revisa las piezas v2 en tu estudio** (15 min): cambiar lo que no
-     guste y pulsar «Listo» en cada una; primero las de la semana 1 (días 1, 2, 5 y 7). Y en la tarea que ya existe de
-     volver a subir los 6 agentes a la organización de Claude, cambiar la fecha a «16 de noviembre, 19:42» (zips
-     nuevos ya en Drive → «Agentes de Claude (para subir a la organización)»).
-   - Pestaña Gemma: **Graba tu café en casa y súbelo a tu estudio** (5 min): 2 o 3 clips de 5 a 8 s, en vertical, sin
-     suelo ni caras de otras personas; en el estudio, vídeo del día 2 → Planos → Cambiar → Subir fotos o clips.
-2. Cuando alguien lo use de verdad, mirar si algo falla en claude.ai (detector de caras, subida de voz, guardado) y
-   arreglarlo en `contenido/estudio/estudio.html`, volver a montar y publicar en la misma `url`.
+1. ~~Pendientes del equipo~~: hecho el 20 de diciembre (compartir el estudio con Gemma y revisar las v2, en la pestaña de
+   Alejandro; el café en casa, en la de Gemma).
+2. Alejandro lo usó el 17 y el 20 de noviembre (CT-2, CT-14 y CT-23): el guardado funciona, pero Grammarly metía sus
+   etiquetas en las imágenes. Arreglado el 20 de diciembre (se quitan al abrir y al guardar) y limpias esas tres piezas.
+   Sigue pendiente mirar el detector de caras y la subida de voz cuando los use alguien en claude.ai.
 
 ### Tarea 2 · Versión 2 de las piezas de Gemma — lo que falta
 
-1. **Notion** (Calendario, `collection://da1053df-19d6-4cfc-8547-c77f511392ae`): en cada pieza de la tabla, **Estilo
-   visual** (CT-2 Álbum, CT-8 Tipográfico, CT-10 Revista, CT-14 Documental, CT-16 Álbum, CT-21 Tipográfico, CT-23
-   Revista, CT-28 Documental, CT-6 Álbum, CT-12 Documental, CT-19 Tipográfico, CT-26 Revista) y en **Notas** «Versión 2
-   en el estudio de Gemma» con el enlace. El Estado sigue en Editado hasta que la aprueben.
+1. ~~Notion~~: hecho el 20 de diciembre (Estilo visual y «Versión 2 en el estudio de Gemma» en Notas; CT-23 va en Álbum
+   porque Alejandro lo cambió en el estudio). El Estado sigue en Editado hasta que la aprueben.
 2. **Generar lo aprobado** (en cada sesión, lo que esté en «Listo»): pasos en `contenido/estudio/README.md` → «Generar
    lo que está Listo». Subir los PNG a Drive → `Landing Kangen Gemma/05 Contenido redes/Editados/CT-<código> <título> (v2)`
    (el conector sube archivos de hasta unos 3 MB), poner esa carpeta en **Archivo** y en el estudio `estado: "hecho"`,

@@ -354,10 +354,20 @@ function guardar() {
 }
 
 // ================================================================ Cada imagen del carrusel
+// Las extensiones del navegador (Grammarly, LanguageTool…) meten sus etiquetas y atributos en los textos que se
+// editan y se guardarían con la pieza. Las imágenes no usan etiquetas con guion: todas las que lo llevan son suyas.
+const ATRIBUTOS_EXTENSION = /^data-(gramm|gr-|new-gr|enable-grammarly|lt-)/;
+function quitarExtensiones(raiz) {
+  for (const el of raiz.querySelectorAll('*')) {
+    if (el.localName.includes('-')) { el.remove(); continue; }
+    for (const a of [...el.attributes]) if (ATRIBUTOS_EXTENSION.test(a.name.toLowerCase())) el.removeAttribute(a.name);
+  }
+}
 function limpiarHtml(html) {
   const t = document.createElement('template');
   t.innerHTML = html || '<section class="slide"></section>';
   t.content.querySelectorAll('script, iframe, object, embed, link, meta, style, base, form, input, textarea, button').forEach((e) => e.remove());
+  quitarExtensiones(t.content);
   for (const el of t.content.querySelectorAll('*')) {
     for (const a of [...el.attributes]) {
       const n = a.name.toLowerCase();
@@ -400,6 +410,7 @@ function textoDe(sec) {
 function serializar(sec) {
   const c = sec.cloneNode(true);
   for (const e of c.querySelectorAll('[contenteditable]')) { e.removeAttribute('contenteditable'); e.removeAttribute('spellcheck'); e.removeAttribute('lang'); }
+  quitarExtensiones(c);
   for (const e of c.querySelectorAll('.ajustar')) e.style.removeProperty('font-size');
   for (const e of c.querySelectorAll('[style]')) if (!e.getAttribute('style').trim()) e.removeAttribute('style');
   return c.outerHTML;
@@ -412,6 +423,8 @@ function marcarEditables(sec) {
       el.contentEditable = 'true';
       el.spellcheck = true;
       el.lang = 'es';
+      // Que Grammarly no se enganche (el corrector del navegador ya subraya en español).
+      for (const a of ['data-gramm', 'data-gramm_editor', 'data-enable-grammarly']) el.setAttribute(a, 'false');
     }
   }
 }

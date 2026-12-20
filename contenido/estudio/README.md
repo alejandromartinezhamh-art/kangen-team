@@ -27,6 +27,10 @@ público: la página no lleva datos; las fotos, la voz y los textos viven en el 
 |---|---|
 | Gemma | <https://claude.ai/artifact/ELC7c2bgMHTVcdu8GJ1sZy> |
 
+Las extensiones del navegador que corrigen lo que escribes (Grammarly, LanguageTool…) meten sus propias etiquetas en los
+textos que se editan. El estudio las quita al abrir y al guardar cada imagen, y `npm run estudio -- preparar` también:
+las imágenes no usan ninguna etiqueta con guion, así que todas las que lo llevan son de una extensión.
+
 ## Crear el estudio de una persona nueva (Claude, en una sesión con el repositorio)
 
 1. `npm run estudio -- pagina dist/estudio-<persona>.html --nombre <Nombre>`.
