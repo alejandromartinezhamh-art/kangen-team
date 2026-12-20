@@ -71,6 +71,8 @@ export function Embudo({ persona, contenido, webPublicada = false, porcentajeWha
           <Route path="/l/:slug" element={<Landing landings={todas} />} />
           <Route path="/privacidad" element={<Privacidad persona={persona} />} />
           <Route path="/legal" element={<AvisoLegal persona={persona} />} />
+          {/* Las mismas rutas que las landings sueltas (aviso-legal.html, privacidad.html, cookies.html) */}
+          <Route path="/aviso-legal" element={<AvisoLegal persona={persona} />} />
           <Route path="/cookies" element={<Cookies />} />
           <Route
             path="/editar"

@@ -28,7 +28,8 @@ Nombre: ______________________ Fecha de alta: ____________
 - [ ] Fotos seleccionadas y optimizadas en `assets/`
 - [ ] Colores de su `design.md` en `sitio/src/index.css`, `contenido.json` (colores y email → colores) y `index.html` (theme-color)
 - [ ] Fotos `foto.jpg` y `foto-email.jpg` en `sitio/public/`
-- [ ] Textos en `contenido.json` (su nombre, su historia, «claro/clara»…) y datos legales en `config.ts`
+- [ ] Textos en `contenido.json` (su nombre, su historia, «claro/clara»…) y su email e Instagram en `config.ts`
+- [ ] Datos legales (titular, NIF, domicilio) en su proyecto de Vercel: `VITE_LEGAL_TITULAR`, `VITE_LEGAL_NIF`, `VITE_LEGAL_DOMICILIO` (nunca en el repositorio)
 - [ ] Revisada con las normas de comunicación (y `webPublicada` en `App.tsx` para publicar su web principal)
 - [ ] Primera versión enviada a la persona
 - [ ] Cambios aplicados y publicada
