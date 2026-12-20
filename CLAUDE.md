@@ -187,7 +187,7 @@ La versión 2 de cada una (todas sin caras cortadas ni tapadas según `npm run c
 | 12 | CT-12 | La frase · Antes pensaba que la estabilidad era lo más seguro | Imagen | Editado | Documental, mitad | Aprobación → generar → Drive |
 | 14 | CT-14 | ¿Qué estoy construyendo exactamente? | Carrusel | Editado | Documental, 8 | Aprobación → generar → Drive |
 | 16 | CT-16 | El techo: mi sueldo solo sube con el IPC | Carrusel | Editado (con imagen con movimiento) | Álbum, 3 | Aprobación → generar → Drive |
-| 17 | CT-17 | Lo que cuesta quedarse cinco años igual | Reel animado | Editado con la plantilla antigua: 12 textos no daba tiempo a leerlos | No va al estudio | Rehacerlo con `contenido/videos/plantilla-reel-animado.html` y `npm run carrusel-animado`, y entregarlo |
+| 17 | CT-17 | Lo que cuesta quedarse cinco años igual | Reel animado | Editado con la plantilla antigua: 12 textos no daba tiempo a leerlos | No va al estudio: v2 de 39 s con la plantilla nueva, en Drive → Editados y en **Archivo** (20 de diciembre) | Aprobación |
 | 19 | CT-19 | La frase · La mente nos fabrica miedos | Imagen | Editado | Tipográfico, chat | Aprobación → generar → Drive |
 | 21 | CT-21 | Dudas reales · ¿Y si tu pareja no lo ve? | Carrusel | Editado (usaba la foto con su pareja) | Tipográfico, 7, sin la foto de la pareja | Aprobación → generar → Drive |
 | 23 | CT-23 | Fui yo la que dejé que eso se normalizara | Carrusel | Editado | Revista, 7 | Aprobación → generar → Drive |
@@ -214,7 +214,8 @@ fila de Gemma para el día 11 (el Código pasa de 11 = día 10 a 12 = día 12). 
    lo que está Listo». Subir los PNG a Drive → `Landing Kangen Gemma/05 Contenido redes/Editados/CT-<código> <título> (v2)`
    (el conector sube archivos de hasta unos 3 MB), poner esa carpeta en **Archivo** y en el estudio `estado: "hecho"`,
    `drive` y `resultado`. Si el documento de estrategia de Gemma en Drive enlaza las versiones 1, cambiar los enlaces.
-3. **Día 17**: rehacer el Reel animado con la plantilla nueva (tabla de arriba).
+3. ~~Día 17~~: hecho el 20 de diciembre (v2 de 39 s con `contenido/videos/plantilla-reel-animado.html`, los mismos textos
+   y fotos; para el render hace falta `cdn.jsdelivr.net` en la red del entorno, ya añadido).
 4. **Día 2**: cuando lleguen sus clips del café en casa (tarea de Gemma de arriba).
 5. Si se quieren imágenes con movimiento en las v2 (las v1 de los días 1, 7 y 16 tenían), hacerlas con
    `npm run carrusel-animado` a partir de la imagen ya aprobada.
