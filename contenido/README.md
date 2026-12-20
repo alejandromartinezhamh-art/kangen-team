@@ -18,7 +18,7 @@ Cómo funciona el día a día de `estrategia/marketing.md`: dónde está cada co
 | Calendario, radar y anuncios (aprobar aquí) | Notion → ENAGIC KANGEN - AGUA → **CONTENIDO Y ANUNCIOS** |
 | Vídeos | Drive → `Landing Kangen <Persona>/05 Contenido redes/` → `Brutos`, `Editados`, `Publicados` |
 | Instrucciones de los agentes | `.claude/skills/<agente>/SKILL.md` |
-| El equipo en Claude (plan Team): accesos y paquete de agentes | `contenido/agentes-web/README.md` (`npm run paquete-agentes`) |
+| El equipo en Claude (cada una con su Claude Pro): accesos y paquete de agentes | `contenido/agentes-web/README.md` (`npm run paquete-agentes`) |
 
 ### Notion (para los agentes)
 
@@ -55,7 +55,8 @@ guardan aquí.
 2. **Sesión de grabación** (1 hora): la persona graba los guiones y sube los vídeos a `Brutos`.
 3. Editor → `revisar-normas` → la pieza queda **Para aprobar**.
 4. **La persona aprueba** en Notion (Estado → Aprobado). Nada se publica ni se gasta sin eso.
-5. Publicador y analista, cada día. **Domingo**: informe y aprendizajes.
+5. Publicador, cada día: cada vídeo sale con su versión A en el perfil y las B, C y D como **Reels de prueba**.
+   **Domingo**: la persona copia los números en la vista **Números por copiar** y `resultados` llena el tablero.
 
 ## Cada opinión mejora el sistema
 
@@ -84,11 +85,22 @@ la pieza en el Calendario. Cada vez, el agente `aprender`:
 | Aprendizaje | `.claude/skills/aprender` | Listo |
 | Editor (vídeos y carruseles) | `.claude/skills/editor-video` · Carruseles: `contenido/carruseles/` | Listo (solo en sesiones con el repositorio) |
 | Publicador | — | Fase 2: necesita las apps de Meta, YouTube y TikTok |
-| Analista | — | Fase 2: necesita las apps y la hoja de leads de cada persona |
+| Analista (resultados) | `.claude/skills/resultados` | Listo con los números copiados a mano; automático en la fase 2 (necesita las apps y la hoja de leads de cada persona) |
 | Anuncios | — | Fase 3: necesita la cuenta publicitaria y piezas que ya traigan leads cualificados |
 
 Para usarlos: en Claude Code, pide por ejemplo «prepara el plan de la semana de Alejandro» o «entrevístame para mi
 historia». El resto del equipo los usa desde su propio Claude, sin acceso al código: `contenido/agentes-web/README.md`. Las tareas programadas de los lunes y los domingos se activan cuando el piloto esté en marcha.
+
+## Resultados
+
+En el Calendario de Notion, dos vistas:
+- **Números por copiar**: las piezas publicadas sin números. Cada domingo la persona copia de Instagram (en la
+  publicación → Ver estadísticas) alcance, envíos, guardados, visitas al perfil, clics en el enlace y, en los vídeos,
+  el tiempo medio visto. Son 10 minutos.
+- **Resultados** (<https://app.notion.com/p/61f13be25c5c4c54b4a89dcabb15a473?v=43c57db8a618815093f7000c73f59f7a>): un
+  tablero con las Ganadoras, las Normales y las Flojas una al lado de la otra, cada una con su **Siguiente paso** y,
+  en los vídeos, su **Gancho ganador**. Lo llena `resultados` (método en `estrategia/perfil-y-100-dias.md`, sección 6)
+  y lo lee `plan-semanal` el lunes.
 
 ## Seguimiento de cada pieza
 

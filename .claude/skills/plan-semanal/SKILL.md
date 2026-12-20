@@ -18,14 +18,16 @@ description: Estratega del equipo. Prepara el plan de contenido de la semana de 
 4. Radar (Notion, `collection://ca35d60d-116e-4405-a39a-4c21cfc9c4d7`): referencias con Estado «Nueva» para esa persona
    o para todo el equipo. Si está vacío o es lunes, usa antes `investigar-contenido`.
 5. Calendario (Notion, `collection://da1053df-19d6-4cfc-8547-c77f511392ae`): lo de las últimas 2 semanas, para no repetir
-   temas ni ganchos.
+   temas ni ganchos, y el tablero **Resultados** (Ganadora, Normal, Floja, con su **Siguiente paso**).
 
 ## Si tiene plan de 100 días
 Si en el Calendario hay piezas suyas con **Día** (las crea `estrategia-100-dias`; el método está en
 `estrategia/perfil-y-100-dias.md`), **no inventes la semana**:
 1. Toma las 7 siguientes por **Día** que sigan en Estado «Idea» y ponles **Fecha** a partir de su día de salida.
 2. Ajústalas con lo aprendido: cambia el gancho o el formato si hace falta, nunca el hilo ni la fase. Si hay una pieza
-   ganadora (20 % mejor en envíos por alcance, o trajo a alguien que pide hablar), rehazla en el hueco reservado.
+   ganadora (**Resultado** = Ganadora, lo pone `resultados` cada domingo; si no se ha pasado, pásalo antes), rehazla en
+   el hueco reservado siguiendo su **Siguiente paso**. Las flojas dicen qué cambiar (gancho, arranque o formato) en las
+   piezas parecidas de la semana. Si un **Gancho ganador** no es la A, escribe los ganchos nuevos más parecidos a ese.
 3. Escribe los guiones con `guion`. Las piezas del diario y los balances se escriben con una nota de voz suya de esa
    semana: pídesela.
 4. Prepara la lista de grabación de ese lote (abajo).
