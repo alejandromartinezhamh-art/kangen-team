@@ -130,8 +130,12 @@ Todo está en `estrategia/marketing.md` (la estrategia) y `contenido/README.md` 
    Notion. Nada se publica sin su aprobación. Los carruseles salen de `contenido/carruseles/plantilla.html` con sus
    colores, en uno de sus cuatro estilos y con tantas imágenes como pida la idea, cada idea con su imagen (si no tiene
    la foto, una imagen de contexto hecha con IA, sin caras y con su sello) (`npm run carrusel`, que encuadra
-   las fotos según las caras; las imágenes con movimiento, con `npm run carrusel-animado`). Los vídeos sin hablar a cámara (su voz o textos sobre sus clips y fotos) se montan con
-   `npm run video` a partir de lo que sube a `Brutos` (`contenido/videos/README.md`). Los Reels animados (solo texto en
+   las fotos según las caras; las imágenes con movimiento, con `npm run carrusel-animado`). Los vídeos se montan con
+   `npm run video` a partir de lo que sube a `Brutos` (`contenido/videos/README.md`), de tres tipos: **a cámara** (graba
+   de una vez y, si se equivoca, repite la frase entera: el recorte quita los silencios, las muletillas y la toma
+   mala), **su voz sobre sus clips** o **textos sobre sus clips y fotos**. Cada Reel lleva tres ganchos de prueba
+   además del principal: salen cuatro versiones, la principal se publica y las otras tres como **Reels de prueba**
+   de Instagram; a los tres días, el gancho ganador se apunta en la pieza. Los Reels animados (solo texto en
    movimiento sobre dos fotos suyas, sin grabar nada) salen de `contenido/videos/plantilla-reel-animado.html` con
    `npm run carrusel-animado`.
    **Sus carruseles, en Canva** (`contenido/canva/README.md`): Claude pasa cada carrusel a Canva separado en capas, en
@@ -151,6 +155,10 @@ Todo está en `estrategia/marketing.md` (la estrategia) y `contenido/README.md` 
    la versión final.
 9. **Seguimiento**: cada pieza tiene un código (`CT-123`) que va en los enlaces (`/l/instagram?c=CT-123`) y llega a su
    hoja de leads.
+   **Sus números, cada domingo** (10 minutos): copia de Instagram el alcance, los envíos, los guardados, las visitas
+   al perfil, los clics en el enlace y el tiempo medio visto de cada pieza publicada en la vista «Números por copiar»
+   del Calendario. El agente `resultados` marca cada pieza como Ganadora, Normal o Floja con su siguiente paso y lo
+   que se aprende; el tablero «Resultados» las pone una al lado de la otra y el plan de la semana siguiente sale de ahí.
 10. **Anuncios**: solo con piezas que ya traen leads cualificados, desde su propia cuenta publicitaria. Hablan de
    negocio, de cambiar de vida, de alternativas y de invertir en uno mismo; nunca de Enagic, del producto ni del agua.
 

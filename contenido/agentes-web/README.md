@@ -49,7 +49,7 @@ repositorio. Las demás no necesitan cuenta: escriben lo que quieren en **Notas*
 
 Cada persona tiene su propio Claude Pro con su Gmail y **una sola guía** por donde empieza siempre: «<Nombre> ·
 Empieza aquí (paso a paso)», un **Google Doc en su carpeta de Drive** (el de Gemma:
-<https://docs.google.com/document/d/1HssyDy5awcX6Bo8_QKNIczdgRzOtTZI-6R2DxFi9Klw/edit>). Es un documento de Google y no
+<https://docs.google.com/document/d/1c4XaBIvrHsW06CxR5iacKV5bguc6xL9MajfjDFyE0R0/edit>). Es un documento de Google y no
 una página de Claude porque no da nada por sabido: no hace falta saber qué es un artefacto ni un proyecto. Lleva:
 
 - **Lo que vas a usar**: qué es Claude, su proyecto «Mi contenido», su kit, Notion, Canva, su estudio y su Drive, en una
@@ -90,7 +90,7 @@ Google Drive). Lleva, en un solo documento:
 4. Qué hacer con cada petición («¿qué toca?», ideas nuevas, guion, opiniones, revisión, ficha, diseño, IA, aprobar).
 5. Lo que se hace fuera de su Claude (imágenes finales y vídeos, publicar, Higgsfield).
 6. Su estrategia (copia de su documento de estrategia).
-7. Las instrucciones de los 6 agentes.
+7. Las instrucciones de los 7 agentes.
 8. El conocimiento del equipo: mensaje, normas, ICP, marketing, perfil y 100 días, contenido, formatos, ganchos,
    aprendizajes, carruseles, vídeos, su `design.md` y sus aprendizajes.
 

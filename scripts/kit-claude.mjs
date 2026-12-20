@@ -1,6 +1,6 @@
 // Kit de Claude de una persona: un solo documento con todo lo que su Claude necesita para trabajar su contenido sin
 // depender de nadie (dónde está cada cosa, cómo se lee y se escribe en Notion, qué hacer con cada petición, su
-// estrategia, las instrucciones de los 6 agentes y el conocimiento del equipo). Ella lo añade a su proyecto «Mi
+// estrategia, las instrucciones de los 7 agentes y el conocimiento del equipo). Ella lo añade a su proyecto «Mi
 // contenido» de Claude desde Google Drive. Saca también su guía «<Nombre> · Empieza aquí» (HTML para Google Docs):
 // el paso a paso para ella y todos los textos para pedirle cosas a su Claude. Guía: contenido/agentes-web/README.md.
 //   npm run kit-claude -- <enlaces.json> [salida.md]
@@ -29,7 +29,7 @@ const bajar = (texto, n) => texto.replace(/^(#{1,6}) /gm, (_, h) => '#'.repeat(M
 const sinCabecera = (t) => t.replace(/^---\n[\s\S]*?\n---\n/, '');
 const enlace = (texto, url) => (url ? `[${texto}](${url})` : texto);
 
-const AGENTES = ['estrategia-100-dias', 'plan-semanal', 'guion', 'aprender', 'revisar-normas', 'entrevista-historia'];
+const AGENTES = ['estrategia-100-dias', 'plan-semanal', 'guion', 'aprender', 'revisar-normas', 'entrevista-historia', 'resultados'];
 const CONOCIMIENTO = [
   'estrategia/mensaje.md', 'estrategia/normas-comunicacion.md', 'estrategia/icp.md', 'estrategia/marketing.md',
   'estrategia/perfil-y-100-dias.md', 'contenido/README.md', 'contenido/formatos.md', 'contenido/ganchos.md',
@@ -111,6 +111,7 @@ Todo está en el espacio de Notion del equipo, en «CONTENIDO Y ANUNCIOS». Usa 
 | «Esto me gusta / no me gusta…» | Agente «aprender»: regla en su ficha (o en Propuestas si vale para todas), y rehaces la pieza |
 | «¿Se puede publicar?» | Agente «revisar-normas»: Revisión = Pasa o No pasa, con el porqué |
 | «Actualiza mi ficha» / «Entrevístame» | Agente «entrevista-historia» |
+| «¿Qué ha funcionado esta semana?» / «Ya he copiado mis números» | Agente «resultados»: Ganadora, Normal o Floja con su siguiente paso, el gancho ganador de los Reels de prueba y lo aprendido; enlace al tablero «Resultados» |
 | «¿Cómo queda el carrusel?» / cambiar el diseño | Sus carruseles están en Canva, en su carpeta (parte 2), y el enlace de cada uno en Notas de la pieza («Editar en Canva»). Explícale cómo cambiarlo allí paso a paso, con las reglas de la parte 8 («contenido/carruseles/README.md»). Si tiene el conector de Canva, puedes hacer tú cambios sencillos (texto, color, foto). En el guion, propón estilo y composición de cada imagen |
 | Una imagen o un vídeo con IA | Escríbelo en Notas de la pieza empezando por «Higgsfield:»: lo genera el equipo con su cuenta. Sin caras hechas con IA |
 | «Apruébala» (lo dice ella) | Estado = Aprobado. Solo si lo ha dicho ella en esta conversación |
@@ -168,6 +169,8 @@ const seccionesPrompts = [
     ['Saber qué grabar', '¿Qué tengo que grabar para la pieza del día [número]? Dímelo plano a plano.'],
     ['Avisar de que ya lo has grabado', 'Ya he subido a Brutos lo de la pieza del día [número]. Apúntalo en Notion para que la monten.'],
     ['Saber cómo va una pieza', '¿Cómo va la pieza del día [número]? ¿Qué falta para publicarla?'],
+    ['El domingo: tus números', 'Ya he copiado mis números de esta semana en «Números por copiar». ¿Qué ha funcionado y qué hago la semana que viene?'],
+    ['Saber qué gancho ha ganado', 'De los Reels de prueba de la pieza del día [número], ¿qué gancho ha ganado? Apúntalo en Notion.'],
   ]],
   ['Crear y cambiar piezas', [
     ['Ideas nuevas', 'Dame 5 ideas nuevas para los días [desde] a [hasta] que encajen con mi estrategia y créalas en Notion.'],
@@ -239,16 +242,16 @@ Te llegan por email (mira también en Promociones y en Spam):
 4. **Notion** → «Conectar» → tu cuenta de Notion → «Permitir acceso». Si te pregunta qué páginas, marca todas.
 5. GitHub no hace falta.
 
-### 3. Sube las 6 skills del equipo (8 min)
+### 3. Sube las 7 skills del equipo (9 min)
 
 Las skills son las instrucciones de cada tarea (el guionista, la revisora…). Se suben una vez.
 
-1. Abre la carpeta [Agentes de Claude](${AGENTES_DRIVE}). Hay 6 archivos .zip.
+1. Abre la carpeta [Agentes de Claude](${AGENTES_DRIVE}). Hay 7 archivos .zip.
 2. En cada uno: clic derecho → «Descargar». Se guardan en tu carpeta de Descargas. No los abras.
 3. Abre [Ajustes → Capacidades](https://claude.ai/settings/capabilities) → baja hasta «Skills» → «Subir skill» → elige
-   uno de los .zip. Repite con los 6.
-4. Comprueba que salen los 6, activados: estrategia-100-dias, plan-semanal, guion, aprender, revisar-normas y
-   entrevista-historia.
+   uno de los .zip. Repite con los 7.
+4. Comprueba que salen los 7, activados: estrategia-100-dias, plan-semanal, guion, aprender, revisar-normas,
+   entrevista-historia y resultados.
 
 ### 4. Crea tu carpeta de trabajo: el proyecto «Mi contenido» (2 min)
 

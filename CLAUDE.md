@@ -115,7 +115,7 @@ Alejandro les comparte su estudio, su estrategia y los documentos de Claude invi
 email», «Can edit»). Nunca les des acceso al código ni le pongas una clave a su Claude. Cada una empieza siempre
 por su guía «<Nombre> · Empieza aquí (paso a paso)»: un Google Doc en su carpeta de Drive que no da nada por sabido
 (qué es cada cosa, cómo preparar su Claude, las instrucciones de su proyecto «Mi contenido», todos los textos para
-pedirle cada cosa y sus enlaces; la de Gemma: <https://docs.google.com/document/d/1HssyDy5awcX6Bo8_QKNIczdgRzOtTZI-6R2DxFi9Klw/edit>).
+pedirle cada cosa y sus enlaces; la de Gemma: <https://docs.google.com/document/d/1c4XaBIvrHsW06CxR5iacKV5bguc6xL9MajfjDFyE0R0/edit>).
 Sale de `npm run kit-claude` junto con su kit: cuando cambie un enlace suyo, un paso o llegue una herramienta nueva,
 vuelve a sacarla y súbela (pasos en `contenido/agentes-web/README.md`). Si cambias un agente
 (`.claude/skills/`) o un documento que citan, en la misma tarea: `npm run paquete-agentes`, sube los zips a Drive →

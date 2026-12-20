@@ -83,7 +83,7 @@ Son lecciones cortas: míratelo con calma, a tu ritmo, y apunta todas tus dudas.
 
 <Nombre>, ya puedes usar en tu Claude los mismos agentes que uso yo para el contenido 🙌
 
-1️⃣ Descarga los 6 zip de esta carpeta: <enlace a «Agentes de Claude» en Drive>
+1️⃣ Descarga los 7 zip de esta carpeta: <enlace a «Agentes de Claude» en Drive>
 2️⃣ En Claude → *Ajustes → Capacidades → Skills*, súbelos uno a uno.
 3️⃣ En *Ajustes → Conectores*, conecta *Notion* y *Google Drive* (GitHub no hace falta).
 4️⃣ Te llegarán emails de Claude (en inglés) para abrir tu estudio y tu estrategia: acéptalos entrando con tu Gmail (mira en *Promociones* o en *Spam*).
@@ -142,3 +142,14 @@ Hola <Nombre>! A partir de ahora tus carruseles te llegan a *Canva*, para que pu
 4️⃣ Toca lo que quieras cambiar: se guarda solo. Cuando te guste, ponla en *Aprobado* en Notion.
 
 Cualquier duda, me dices 😊
+
+## 12. Tus números del domingo (privado, cuando publique su primera semana)
+
+Hola <Nombre>! Ya tienes tu primera semana publicada 🙌 A partir de ahora, cada domingo, 10 minutos:
+
+1️⃣ En Instagram, abre cada pieza de la semana → *Ver estadísticas*.
+2️⃣ Copia los números en Notion, en *Números por copiar*: <enlace a la vista «Números por copiar»>
+3️⃣ Escríbele a tu Claude: «Ya he copiado mis números de esta semana. ¿Qué ha funcionado y qué hago la semana que viene?»
+
+Con eso vemos qué funciona y la semana siguiente sale de ahí. Los vídeos con *Reels de prueba*: sube también los
+números de cada versión y te digo qué gancho ha ganado 😊

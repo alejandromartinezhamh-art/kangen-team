@@ -58,7 +58,7 @@ Nombre: ______________________ Fecha de alta: ____________
 - [ ] Carpetas `Brutos`, `Editados` y `Publicados` en `05 Contenido redes` de su Drive
 - [ ] Su nombre en «Persona» de Notion → CONTENIDO Y ANUNCIOS
 - [ ] Notion: invitada a editar el Calendario, el Radar y «Propuestas para todo el equipo», y solo su ficha de voz
-- [ ] Con su propio Claude Pro (su Gmail), la carpeta «Agentes de Claude» compartida, los 6 agentes subidos y Notion y Google Drive conectados (mensaje 8)
+- [ ] Con su propio Claude Pro (su Gmail), la carpeta «Agentes de Claude» compartida, los 7 agentes subidos y Notion y Google Drive conectados (mensaje 8)
 - [ ] Sin acceso a GitHub ni a Vercel (nunca)
 - [ ] Estrategia y 100 días hechos (`estrategia/perfil-y-100-dias.md`): documento de estrategia, 100 piezas con Día y
       Fase en el Calendario y su vista «<Nombre> · 100 días»
@@ -80,4 +80,6 @@ Nombre: ______________________ Fecha de alta: ____________
 - [ ] Sabe dónde dar su opinión de cada pieza (en el chat o en **Feedback** de la pieza) y su ficha tiene la sección
       «Feedback y aprendizajes»
 - [ ] Primeras piezas aprobadas y publicadas, con su código en los enlaces
+- [ ] Copia sus números cada domingo en «Números por copiar» y sabe pedirle a su Claude qué ha funcionado (mensaje 12);
+      publica las versiones B, C y D de sus Reels como Reels de prueba
 - [ ] Anuncios: solo con piezas que ya traen leads cualificados, desde su cuenta publicitaria, sin Enagic, producto ni agua
