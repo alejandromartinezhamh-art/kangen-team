@@ -52,6 +52,17 @@ Formato de cada entrada: fecha · qué hemos visto · con qué datos o de quién
   palabras de la primera línea del titular (debajo pisa la línea de arriba y parece tachado; ahí, subrayado); la hoja
   de libreta, con letra grande y alta, para que no deje media imagen vacía; los largos varían de verdad (de 3 a 8).
 
+- 2026-12-20 · Landing de Gemma en ordenador: cabecera que sobra, titular pegado a la izquierda y con las letras
+  demasiado juntas, círculo de fotos pequeño y descolgado del texto, formulario demasiado grande y un hueco vacío al lado
+  · opinión de Alejandro (en el móvil «se ve muy bien») · Reglas para las landings en ordenador (desde 900 px), sin
+  tocar el móvil: sin cabecera; titular centrado, cada frase en su línea y con aire (interlineado ~1,1, espaciado
+  -0,025em); fotos grandes y centradas en vertical con su texto; formulario compacto (campos de ~40 px), y el hueco junto
+  al formulario se llena con los pasos siguientes (mira el webinar, hablamos, empiezas).
+- 2026-12-20 · Landing de Gemma, segunda ronda (también en el móvil) · opinión de Alejandro · Reglas para móvil y
+  ordenador: sin cabecera ni líneas entre secciones ni etiquetas numeradas («01 —— …»); cada frase del titular en su
+  línea, con interlineado ~1; en el móvil, todo centrado (titulares, textos, botones, tarjetas, opiniones y el bloque final; los campos del formulario, no); pie mínimo: un solo párrafo en letra pequeña con el aviso y los enlaces legales dentro, sin fila de enlaces aparte; botones principales centrados y la flecha siempre pegada a la última palabra; poco espacio
+  entre secciones (~60 px arriba y abajo); los puntos numerados, con el número en color y el texto en negrita.
+
 ## Hipótesis de partida (sin datos todavía)
 - Los vídeos de historia personal y de dudas frecuentes traerán más leads cualificados que los de estilo de vida.
 - Los ganchos con una escena concreta («un domingo por la tarde…») retendrán más que los genéricos.

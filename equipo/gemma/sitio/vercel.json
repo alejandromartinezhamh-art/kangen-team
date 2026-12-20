@@ -1,7 +1,7 @@
 {
   "redirects": [
-    { "source": "/cuestionario", "destination": "https://gemma-ona-landing.vercel.app/", "permanent": false },
-    { "source": "/cuestionario/", "destination": "https://gemma-ona-landing.vercel.app/", "permanent": false }
+    { "source": "/cuestionario", "destination": "/", "permanent": false },
+    { "source": "/cuestionario/", "destination": "/", "permanent": false }
   ],
   "rewrites": [{ "source": "/((?!api/)[^.]*)", "destination": "/index.html" }]
 }
