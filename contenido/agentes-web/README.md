@@ -9,7 +9,7 @@ propietario de la organización y las demás son miembros.
 | Qué | Alejandro | Resto del equipo |
 |---|---|---|
 | Claude (organización Team) | Propietario | Miembro |
-| Agentes `guion`, `aprender`, `revisar-normas`, `plan-semanal`, `estrategia-100-dias`, `entrevista-historia` | Los sube a la organización | Les aparecen solos |
+| Agentes `guion`, `aprender`, `revisar-normas`, `plan-semanal`, `estrategia-100-dias`, `entrevista-historia`, `resultados` | Los sube a la organización | Les aparecen solos |
 | Notion → CONTENIDO Y ANUNCIOS | Todo | Editar el Calendario, el Radar y «Propuestas para todo el equipo». De las Fichas de voz, **solo la suya** (lleva su historia personal) |
 | Drive | Todo | Su carpeta `Landing Kangen <Persona>` |
 | Su web | Todo | Su editor (`/editar`): textos, colores, fotos y emails |
@@ -37,7 +37,7 @@ en Pendientes del equipo, en la pestaña de Alejandro.
 1. Aceptar la invitación a la organización que le llega por email.
 2. Conectar **Notion** y **Google Drive** en Claude → Ajustes → Conectores. GitHub, no.
 3. Pedirle cosas a Claude como: «Prepara el guion de la pieza CT-1», «Te doy mi opinión del carrusel: la portada me
-   gusta, el texto de la 3 es demasiado largo», «Hazme el plan de la semana», «Actualiza mi ficha con esto».
+   gusta, el texto de la 3 es demasiado largo», «Hazme el plan de la semana», «Actualiza mi ficha con esto», «¿Qué ha funcionado esta semana?».
 
 ## Lo que no se puede desde la web (y cómo se resuelve)
 

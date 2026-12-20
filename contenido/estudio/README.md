@@ -9,6 +9,14 @@ cambian sin otra herramienta:
   añadir, duplicar, mover o borrar imágenes; cambiar la composición de una imagen o el estilo de todo el carrusel.
 - **Vídeos**: planos (fotos o clips) en orden, el trozo de cada clip, el texto en pantalla, cuánto dura cada plano, el
   gancho y su **nota de voz**. Se ve en marcha con la voz y avisa si un texto no da tiempo a leerse.
+  - **Tú a cámara**: elegir su toma hablando (un clip de la galería). Entonces sus planos salen *encima* de ella, cada
+    uno en el segundo que se elija («Aquí» lo pone donde va la vista previa); el recorte de silencios y repeticiones lo
+    hace `npm run video` al generarlo.
+  - **Ganchos de prueba**: hasta tres ganchos más (B, C y D) para los Reels de prueba, con «Ver con: A B C D» para ver
+    el principio con cada uno. Avisa si uno es igual que el principal o no da tiempo a leerse.
+- **Galería por tipos**: cada foto o clip puede llevar un tipo (A cámara, Café y casa, Portátil y trabajo, Caminando,
+  En el coche, Calle y paisaje, Detalles, Con el equipo). Arriba se filtra por tipo; «Clasificar» pone el tipo a
+  cada una de un vistazo.
 - **Avisos en directo**, con las mismas cuentas que `npm run carrusel` y `npm run video`: cara cortada o con texto
   encima (la cara se marca en rojo), más de 25 palabras, composiciones repetidas, pocas fotos, el mismo estilo que un
   carrusel reciente y palabras que no van en el contenido (dinero, salud, el producto, el agua).
@@ -39,12 +47,13 @@ público: la página no lleva datos; las fotos, la voz y los textos viven en el 
 4. Subirlas al estudio (Artifact `asset: true`, hasta 25 por llamada) y dar de alta con ArtifactData:
    - `ajustes/persona`: `{ nombre, clave, colores: { fondo, lila, texto, secundario, acento, acentoClaro, estructura, borde } }`
      (de `equipo/<persona>/design.md`).
-   - `fotos/<id del archivo>`: `{ nombre, tipo: "foto", ancho, alto, caras: [{ l, t, r, b }], orden }` o
-     `{ nombre, tipo: "video", duracion, orden }`.
+   - `fotos/<id del archivo>`: `{ nombre, tipo: "foto", ancho, alto, caras: [{ l, t, r, b }], orden, categoria }` o
+     `{ nombre, tipo: "video", duracion, orden, categoria }` (`categoria`, uno de los tipos de la galería; opcional).
 5. Las piezas: `piezas/<código>` con `{ codigo, titulo, formato: "carrusel" | "imagen" | "video", dia, estilo, slides,
    video, nota, estado: "borrador", notion }`. `slides` es el HTML de cada `<section class="slide …">` con las fotos como
-   `src="/_blob/<id>" data-foto="<id>"`; `video` es `{ gancho, voz: { asset, nombre, duracion }, medios: [{ asset, desde,
-   segundos, texto }] }`, lo mismo que `pieza.json` de `npm run video`.
+   `src="/_blob/<id>" data-foto="<id>"`; `video` es `{ gancho, ganchos: [B, C, D], hablado: { asset, nombre, duracion }, voz: { asset, nombre,
+   duracion }, medios: [{ asset, desde, segundos, texto, en }] }`, lo mismo que `pieza.json` de `npm run video`
+   (`hablado` y `en` solo si habla a cámara).
 6. En Pendientes, en la pestaña de Alejandro: compartir el estudio con esa persona como Editor.
 
 ## Generar lo que está «Listo» (Claude, en cada sesión con el repositorio)

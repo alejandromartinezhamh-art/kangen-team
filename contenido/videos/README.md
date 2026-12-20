@@ -1,9 +1,18 @@
-# Vídeos con voz o con textos
+# Vídeos: a cámara, con voz o con textos
 
-Para las piezas en las que la persona no habla a cámara: **su voz** (una nota de voz) o **textos en pantalla** sobre sus
-clips y sus fotos, con el gancho arriba y los subtítulos siguiendo la voz palabra a palabra, con sus colores
-(`equipo/<persona>/design.md`). Se montan con `npm run video`, que usa [HyperFrames](https://hyperframes.heygen.com)
-(HTML → MP4, libre y gratuito) y `ffmpeg`.
+Tres estilos, con el gancho arriba y sus colores (`equipo/<persona>/design.md`). Se montan con `npm run video`, que usa
+[HyperFrames](https://hyperframes.heygen.com) (HTML → MP4, libre y gratuito) y `ffmpeg`. El estilo sale del `pieza.json`:
+
+| Estilo | Cuándo | Cómo se ve |
+|---|---|---|
+| **hablado** | Habla a cámara (`hablado`) | Su toma **recortada sola**: fuera los silencios, los «eh», los «otra vez» y las frases que repitió (se queda la última). El gancho en una caja de su color arriba, subtítulos que se encienden palabra a palabra y sus planos del día encima cuando toca |
+| **voz** | Una nota de voz sobre sus clips y fotos (`voz`) | Los clips uno tras otro, el gancho arriba y subtítulos siguiendo la voz |
+| **rótulos** | Ni voz ni toma | Un texto grande en cada clip, el tiempo de leerlo |
+
+**Versiones de gancho.** Con `ganchos` en el `pieza.json`, el mismo vídeo sale con cada gancho: `video.mp4` (A),
+`video-b.mp4`, `video-c.mp4`… y `ganchos.txt` con qué dice cada uno. La A se publica normal y las otras como **Reel de
+prueba** (en Instagram, al compartir: Opciones avanzadas → «Reel de prueba»; solo lo ve gente que no la sigue). A los
+3 días, la que más alcance tuvo va a **Gancho ganador** de la pieza (`resultados`). `--sin-pruebas` hace solo la A.
 
 ## Reglas
 
@@ -22,6 +31,10 @@ clips y sus fotos, con el gancho arriba y los subtítulos siguiendo la voz palab
 
 ## Lo que graba la persona
 
+- **A cámara** (estilo hablado): todo de un tirón, con el móvil apoyado a la altura de los ojos y la luz delante. Si se
+  equivoca, para un segundo y repite **la frase entera** desde el principio (o dice «otra vez»): el montaje se queda con
+  la última. La sube a `Brutos` como `CT-<código> cámara`. Si un gancho de prueba se dice a cámara, lo graba suelto al
+  final.
 - **La voz**: con la grabadora del móvil, en un sitio sin eco, leyendo el texto de su pieza a su manera. La sube a
   Drive → `05 Contenido redes/Brutos` con el nombre `CT-<código> voz`.
 - **Los clips**: en vertical, en 1080p a 30 fps y de 5 a 8 segundos cada uno. Desde una sesión en la nube solo se
@@ -46,6 +59,23 @@ clips y sus fotos, con el gancho arriba y los subtítulos siguiendo la voz palab
 | `medios` | Clips y fotos, en orden. Sin `segundos`, se reparten lo que dura la voz. `desde` recorta el principio. `texto` pone un rótulo grande mientras dura ese clip |
 | `musica` | Opcional. Suena bajo la voz |
 | `vozDePrueba` | `true` si la voz no es la de la persona: pone el aviso «VOZ DE PRUEBA» |
+| `hablado` | Su toma a cámara (o una lista de tomas). Hace el estilo hablado: se recorta sola y su voz se limpia y se iguala de volumen |
+| `ganchos` | Los ganchos de prueba (B, C, D…): un texto, o `{ "texto": "…", "hablado": "gancho-b.mov" }` si ese gancho se dice a cámara (sustituye a su primera frase) |
+| `medios[].en` | Solo en hablado: el segundo de **la toma sin recortar** en el que sale ese plano encima (`toma` si hay varias). Dura `segundos` (3 si no se dice) o lo que tarde en leerse su `texto` |
+
+```json
+{
+  "persona": "gemma",
+  "gancho": "Nadie te dice esto de *trabajar* bien.",
+  "ganchos": ["No estaba mal. Y aun así quería *más*.", "¿Te pasa que todo va bien y *falta algo*?"],
+  "hablado": "camara.mov",
+  "medios": [{ "archivo": "cafe.mov", "en": 6, "segundos": 3 }]
+}
+```
+
+**El recorte.** `npm run video` escribe `recorte.json`: los trozos que se quedan y lo que quitó con el motivo
+(«silencio», «muletilla», «repetida», «otra vez»). Si un corte no gusta, cambia los trozos y vuelve a ejecutar: un
+`recorte.json` que ya existe manda. Las palabras salen de `transcripcion.json` (corregible a mano, como siempre).
 
 ## Cómo se hace uno
 
@@ -54,7 +84,8 @@ clips y sus fotos, con el gancho arriba y los subtítulos siguiendo la voz palab
 3. `npm run video -- <carpeta> --planos` → `planos.jpg`: cada fila es un clip y cada imagen, un segundo. Elige qué clips
    y qué trozo (`desde`) usar mirándolo, y avisa si hay alguno oscuro o movido.
 4. `npm run video -- <carpeta>` → `video.mp4` (1080 × 1920), `hoja.png` con cinco fotogramas y `transcripcion.json`. La
-   primera vez instala el navegador de render y el reconocimiento de voz (unos minutos).
+   primera vez instala el navegador de render y el reconocimiento de voz (Parakeet, de NVIDIA, unos 500 MB que se bajan
+   de GitHub; el reconocimiento va en el propio ordenador, la voz no sale de él).
 5. Mira `hoja.png` y lee los subtítulos que imprime. Si una palabra está mal escrita, corrígela en `transcripcion.json`
    y vuelve a ejecutar.
 6. **Entrega**. Desde una sesión en la nube solo se pueden subir a Drive archivos de unos 3 MB, y un vídeo pesa más: se
@@ -103,7 +134,8 @@ Además de `npm run video` y `npm run carrusel-animado`, en `.claude/skills/` ha
 | `yt-dlp` | Descargar un vídeo de referencia (del Radar) para estudiar su ritmo y sus textos. **Nunca** para volver a publicarlo ni usar trozos | `pip install yt-dlp` en cada sesión nueva (no queda instalado) |
 
 No se instalan:
-- **Whisper** (OpenAI): `scripts/video.mjs` ya transcribe con Whisper a través de `hyperframes transcribe`.
+- **Whisper** (OpenAI): `scripts/transcribir.mjs` ya transcribe con Parakeet, con puntuación y en español, sin salir
+  del ordenador. (`hyperframes transcribe` baja sus modelos de huggingface.co, que la nube no deja abrir.)
 - **ghost-editor**: solo funciona en Mac con Apple silicon, manda fotogramas a Google (clave de Gemini) y no aplica nuestras
   normas de vídeo. Si alguien lo quiere en su Mac: clonar `github.com/kurbaitaev/ghost-editor` en `~/.claude/skills/` y
   seguir su `docs/INSTALL.md`; lo que salga pasa igual por las reglas de arriba.

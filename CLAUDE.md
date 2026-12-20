@@ -73,7 +73,8 @@ normas en `estrategia/curso.md`. Tras cambiarlo, `npm run generar-api`.
 ## Marketing y contenido
 
 La estrategia de contenido y anuncios está en `estrategia/marketing.md`; el día a día, en `contenido/README.md`. Los agentes
-(investigador, estratega de perfil, estratega, guionista, revisor, entrevista de historia, aprendizaje) tienen sus
+(investigador, estratega de perfil, estratega, guionista, revisor, entrevista de historia, aprendizaje, analista de
+resultados) tienen sus
 instrucciones en `.claude/skills/`. El perfil de cada persona (presentación, fijadas, destacadas) y sus 100 primeras
 piezas en orden se definen una vez con `estrategia/perfil-y-100-dias.md` (agente `estrategia-100-dias`); la semana sale
 de ese plan, no se improvisa. Los vídeos con la voz de la persona o con textos en pantalla se montan con

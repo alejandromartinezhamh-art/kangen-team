@@ -19,13 +19,20 @@ description: Guionista del equipo. Escribe el guion de una pieza (vídeo o carru
 ## Vídeo (Reel / TikTok / Short)
 En el cuerpo de la página de la pieza:
 
-1. **Gancho (0-3 s)**: frase exacta a cámara + texto en pantalla.
+1. **Gancho (0-3 s)**: frase exacta a cámara + texto en pantalla. Escribe además **tres ganchos de prueba** (B, C y
+   D) con la misma idea y otra entrada (una pregunta, una frase suya, un dato de su día, un «nadie te dice…»), de 4 a
+   10 palabras cada uno, en **Ganchos de prueba** de la pieza (`B: …`, `C: …`, `D: …`). Cada uno sale como un vídeo
+   aparte y se publica como **Reel de prueba** (solo lo ve gente que no la sigue); a los 3 días `resultados` apunta cuál
+   ganó. Si alguno se dice a cámara en lugar de solo escribirse, dilo: se graba esa frase suelta al final.
 2. **Guion**: frases cortas (menos de 12 palabras), numeradas por plano, con lo que se ve («a cámara en la cocina»,
    «plano del portátil»). 30-60 s en total (≈ 75-150 palabras).
 3. **Cierre** + llamada a la acción hablada.
 4. **Dónde y cómo grabar**: lugar, luz, ropa, si hace falta un plano extra del día a día. Los clips, en vertical, en
    1080p y de 5 a 8 segundos (los archivos de más de 10 MB no se pueden recoger de Drive). Cada plano tiene que enseñar
-   lo que dice su texto (nada de suelo, pies ni techo). Cada texto en pantalla, el tiempo de leerlo: unas 3 palabras
+   lo que dice su texto (nada de suelo, pies ni techo). **Si habla a cámara**: que lo grabe de un tirón, con el móvil
+   apoyado a la altura de los ojos; si se equivoca, que pare un segundo y repita **la frase entera** desde el
+   principio (el montaje se queda con la última y quita silencios, «eh» y repeticiones solo). Los planos de su día que
+   salen encima, aparte, de 5 a 8 s. Cada texto en pantalla, el tiempo de leerlo: unas 3 palabras
    por segundo y nunca menos de 2 segundos; si una frase no cabe, se parte o se acorta. Si la pieza lleva **voz en
    off**, escribe el texto para leer: la persona lo graba con la grabadora del móvil y lo sube a `Brutos` con el nombre
    `CT-<código> voz`. El montaje lo hace `editor-video` (`contenido/videos/README.md`) en una sesión con el repositorio.

@@ -343,8 +343,11 @@ if (estilo === 'hablado') {
   const total = estilo === 'voz' ? duraBase : fijos + libres * 3;
   const reparto = libres ? Math.max(1.5, (total - fijos) / libres) : 0;
   let t = 0;
-  // Sin voz, el primer plano dura al menos lo que se tarda en leer el gancho más largo.
-  const minimoGancho = estilo === 'rotulos' ? Math.max(0, ...ganchos.map((g) => (g.texto ? lectura(g.texto) + 0.4 : 0))) : 0;
+  // Sin voz, el primer plano dura al menos lo que se tarda en leer el gancho más largo y, si lleva texto, también ese
+  // texto: los dos están en pantalla a la vez.
+  const primero = medios[0]?.texto ?? '';
+  const minimoGancho =
+    estilo === 'rotulos' ? Math.max(0, ...ganchos.map((g) => (g.texto ? lectura(`${g.texto} ${primero}`) + 0.4 : 0))) : 0;
   medios.forEach((m, i) => {
     m.inicio = r2(t);
     m.dura = r2(i === medios.length - 1 ? Math.max(1, total - t) : (m.segundos ?? reparto));

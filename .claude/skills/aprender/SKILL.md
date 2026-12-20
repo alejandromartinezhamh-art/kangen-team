@@ -15,6 +15,9 @@ una regla que los demás agentes (`plan-semanal`, `guion`, `revisar-normas`) lee
 2. **Versiones finales**: cada pieza en Estado Aprobado, Programado o Publicado con **Aprendido** sin marcar. Compara el
    texto final con el desplegable «Propuesta de Claude» de su página (lo deja `guion`): cada cambio es una opinión
    aunque nadie la haya escrito.
+3. **Números**: lo que apunta `resultados` cada domingo (**Resultado**, **Siguiente paso**, **Gancho ganador**). Un
+   gancho que gana en los Reels de prueba es una opinión del público: pásalo como regla («Le funcionan los ganchos
+   con…») cuando se repita en dos piezas.
 
 ## Qué hacer con cada opinión
 1. **Entiéndela**: qué parte (gancho, texto, tono, una palabra, la foto, el diseño, el formato, el tema) y por qué.
