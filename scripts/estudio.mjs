@@ -126,7 +126,13 @@ function preparar(exportada, carpeta) {
   const pieza = leido.pieza ?? leido;
   const ajustes = leido.ajustes ?? (existsSync(junto) ? JSON.parse(readFileSync(junto, 'utf8')) : {});
   // Lo que viene del estudio lo ha escrito quien lo usa: fuera scripts y atributos on… antes de abrirlo en el navegador.
-  const limpio = (html) => html.replace(/<(script|iframe|object|embed|link|meta|base)\b[\s\S]*?(<\/\1>|>)/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  // También las etiquetas con guion (<grammarly-extension>…) que meten las extensiones del navegador al editar.
+  const sinExtensiones = (html) => {
+    let antes;
+    do { antes = html; html = html.replace(/<([a-z]+-[a-z0-9-]*)\b[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/gi, ''); } while (html !== antes);
+    return html.replace(/<\/?[a-z]+-[a-z0-9-]*\b[^>]*>/gi, '').replace(/\sdata-(gramm|gr-|new-gr|enable-grammarly|lt-)[\w-]*\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  };
+  const limpio = (html) => sinExtensiones(html.replace(/<(script|iframe|object|embed|link|meta|base)\b[\s\S]*?(<\/\1>|>)/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, ''));
   pieza.slides = (pieza.slides ?? []).map(limpio);
   const archivos = existsSync(carpeta) ? readdirSync(carpeta) : [];
   const archivo = (id) => {
