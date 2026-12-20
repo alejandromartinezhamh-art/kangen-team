@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { PieLegal } from '../Legal';
 import { enEditor } from '../puente';
 import { useEmbudo } from './contexto';
@@ -142,9 +142,9 @@ export default function Curso() {
   return (
     <>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[18px] pt-[18px] text-xs font-bold uppercase sm:px-8">
-        <Link to="/" className="no-underline">
+        <a href="/" className="no-underline">
           {contenido.general.marca}
-        </Link>
+        </a>
         <span className="flex items-center gap-4 text-secundario">
           <span>{t.barra}</span>
           {fase.fase === 'dentro' && !editor && (

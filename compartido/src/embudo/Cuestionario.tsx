@@ -153,9 +153,9 @@ export default function Cuestionario() {
             {cuestionario.atras}
           </button>
         ) : (
-          <Link to="/" className="no-underline">
+          <a href="/" className="no-underline">
             {contenido.general.marca}
-          </Link>
+          </a>
         )}
         <span className="text-estructura">
           {estado === 'enviado'

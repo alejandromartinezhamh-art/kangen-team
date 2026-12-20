@@ -102,9 +102,9 @@ async function enviar(destino, cuerpo) {
 }
 
 // compartido/api/email.ts
-async function textosEmail(request, buscar = fetch) {
+async function textosEmail(request, buscar = fetch, web) {
   try {
-    const url = new URL("/contenido.json", request.url);
+    const url = new URL("/contenido.json", web?.trim() || request.url);
     const res = await buscar(new Request(url, { signal: AbortSignal.timeout(2500) }));
     if (!res.ok) return void 0;
     const contenido = await res.json();
@@ -124,7 +124,7 @@ async function textosEmail(request, buscar = fetch) {
 async function POST(request) {
   const r = await leerLead(request);
   if ("respuesta" in r) return r.respuesta;
-  const datos = "lead" in r ? { ...r.lead, textosEmail: await textosEmail(request) } : r.evento;
+  const datos = "lead" in r ? { ...r.lead, textosEmail: await textosEmail(request, fetch, process.env.CONTENIDO_WEB) } : r.evento;
   const destino = process.env.LEADS_WEBHOOK_URL;
   if (!destino) {
     console.error("LEADS_WEBHOOK_URL no est\xE1 configurada; no guardado", datos.persona);

@@ -29,6 +29,10 @@ const PERSONAS = {
     aviso: '',
     // Respuestas de los leads. Vacío = la cuenta que envía (la que instala el script)
     responder: '',
+    // Desde qué email salen los emails a los leads. Vacío = la cuenta que instala el script. Si es otro email, tiene
+    // que estar añadido en ese Gmail como alias («Enviar como»); mientras no lo esté, salen de la cuenta que instala
+    // el script y las respuestas van a `responder` o, si está vacío, a este email (README → «Enviar desde otro email»).
+    remitente: '',
     // Colores de los emails, los de su web
     estilo: { boton: '#100904', textoBoton: '#ffedd7', titulo: '#100904', texto: '#2b2118', suave: '#7a6a5a', mayusculas: true },
   },
@@ -36,8 +40,10 @@ const PERSONAS = {
     nombre: 'Gemma Oña',
     web: 'https://gemma-ona.vercel.app',
     foto: 'https://gemma-ona.vercel.app/foto-email.jpg',
-    aviso: '',
-    responder: '',
+    // Su email del proyecto. La hoja es de su cuenta anterior, que lo tiene como alias («Enviar como»).
+    aviso: 'bygemmaona@gmail.com',
+    responder: 'bygemmaona@gmail.com',
+    remitente: 'bygemmaona@gmail.com',
     estilo: { boton: '#000000', textoBoton: '#fdfcfc', titulo: '#000000', texto: '#44403b', suave: '#777169', mayusculas: true },
   },
   helena: {
@@ -297,9 +303,35 @@ function enviarPlantilla(p, t, e, nombre, email, enlace, acceso) {
     .concat([enlace], e.despues.map(function (x) { return plano(x, primer); }))
     .concat([t.despedida + '\n' + firmante, t.pie])
     .join('\n\n');
-  const opciones = { htmlBody: html, name: firmante };
-  if (p.responder) opciones.replyTo = p.responder;
-  MailApp.sendEmail(email, plano(e.asunto, primer), texto, opciones);
+  enviarEmail(p, email, plano(e.asunto, primer), texto, { htmlBody: html, name: firmante });
+}
+
+/**
+ * Envía un email a un lead desde p.remitente si este Gmail lo tiene como alias («Enviar como»); si no, desde la
+ * cuenta que instala el script, como siempre. Las respuestas van a p.responder (o a p.remitente).
+ */
+function enviarEmail(p, para, asunto, texto, opciones) {
+  const responder = p.responder || p.remitente;
+  if (responder) opciones.replyTo = responder;
+  const desde = aliasRemitente(p);
+  if (desde) {
+    opciones.from = desde;
+    GmailApp.sendEmail(para, asunto, texto, opciones);
+  } else {
+    MailApp.sendEmail(para, asunto, texto, opciones);
+  }
+}
+
+/** p.remitente si se puede enviar desde él con esta cuenta; si no, '' (y lo deja en el registro). */
+function aliasRemitente(p) {
+  const remitente = String(p.remitente || '').trim().toLowerCase();
+  if (!remitente) return '';
+  if (remitente === Session.getEffectiveUser().getEmail().toLowerCase()) return '';
+  const alias = GmailApp.getAliases().map(function (a) { return String(a).toLowerCase(); });
+  if (alias.indexOf(remitente) !== -1) return remitente;
+  console.warn('No se puede enviar desde ' + remitente + ': añádelo en Gmail → Configuración → Cuentas → «Enviar como». ' +
+    'Mientras tanto sale desde ' + Session.getEffectiveUser().getEmail() + '.');
+  return '';
 }
 
 /** Usuario y contraseña del curso, en una caja. */
@@ -728,6 +760,23 @@ function enlaceCrm() {
       PropertiesService.getScriptProperties().getProperty('CLAVE'));
   }
   console.log('CRM: ' + crm);
+}
+
+/**
+ * Comprueba desde qué email salen los emails de esta hoja y te envía uno de prueba a ti (y al remitente, si es otro).
+ * Ejecútalo después de añadir el alias en Gmail: la primera vez pide permiso para «enviar emails en tu nombre».
+ */
+function probarRemitente() {
+  const p = PERSONAS[PERSONA];
+  if (!p) throw new Error('PERSONA tiene que ser una de: ' + Object.keys(PERSONAS).join(', '));
+  const yo = Session.getEffectiveUser().getEmail();
+  const desde = aliasRemitente(p) || yo;
+  console.log('Los emails a los leads salen desde: ' + desde + '. Las respuestas van a: ' + (p.responder || p.remitente || yo) +
+    '. Los avisos de leads llegan a: ' + (p.aviso || yo) + '.');
+  const para = p.remitente && p.remitente !== yo ? yo + ',' + p.remitente : yo;
+  enviarEmail(p, para, 'Prueba del embudo: remitente', 'Este email ha salido desde ' + desde + '. Si al responder ' +
+    'la respuesta va a ' + (p.responder || p.remitente || yo) + ', está todo bien.', { name: p.nombre });
+  console.log('Email de prueba enviado a ' + para + '.');
 }
 
 /** Prueba de punta a punta: crea un lead de ejemplo y te envía el email del webinar a ti. */

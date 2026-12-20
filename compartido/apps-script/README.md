@@ -14,7 +14,7 @@ Primera videollamada → CRM: "Dar acceso al curso" → email con usuario y cont
   de los emails de esa web (`contenido.json` → `email`, que se cambian en el editor: `/editar` → Emails).
 - **El script** (`Embudo.gs`, dentro de la hoja):
   - guarda una fila por lead, con una columna por pregunta;
-  - envía el email del webinar desde el Gmail del dueño de la hoja;
+  - envía el email del webinar desde el Gmail del dueño de la hoja (o desde otro email suyo: «Enviar desde otro email»);
   - avisa a la persona del equipo;
   - a las 24 h manda un recordatorio a quien no ha abierto el webinar (una sola vez).
 - **`/webinar?l=<id>`** apunta en la hoja cuándo lo abre, y el formulario del final marca "Quiere hablar".
@@ -145,5 +145,27 @@ Es la que va en paneles compartidos, como "Webs del equipo": sin la clave no se 
 
 - Una cuenta de Gmail normal envía unos **100 emails al día** desde scripts (Google Workspace: 1.500). Cada lead gasta 2
   (su email y tu aviso) más el recordatorio; el curso, 1 por acceso y hasta 2 avisos. Si se queda corto, pasa a una cuenta de Workspace o a un servicio de email.
-- Los emails salen de tu Gmail, con tu nombre. Para cambiar de cuenta (p. ej. un Gmail nuevo solo para esto), haz una
-  copia de la hoja con esa cuenta y repite la instalación: el script envía siempre desde la cuenta dueña de la hoja.
+- Los emails salen de tu Gmail, con tu nombre. Para que salgan de otro email sin mover la hoja, mira abajo
+  «Enviar desde otro email».
+
+## Enviar desde otro email (ejemplo: Gemma, de su Gmail antiguo a bygemmaona@gmail.com)
+
+La hoja y el script se quedan en la cuenta que los instaló: no cambian la URL del script ni las variables de Vercel.
+El email nuevo se añade como alias de ese Gmail y el script envía desde él.
+
+1. **En `PERSONAS`** (arriba de `Embudo.gs`), en su entrada: `remitente`, `responder` y `aviso` = el email nuevo.
+2. **Alias en Gmail**, con la cuenta dueña de la hoja: Gmail → ⚙️ → **Ver todos los ajustes** → **Cuentas e
+   importación** → «Enviar como» → **Añadir otra dirección de correo electrónico**. Nombre: el suyo. Email: el nuevo.
+   Deja marcado «Tratar como un alias» → **Siguiente paso** → **Enviar verificación**. En el email nuevo llega un
+   código o un enlace: ábrelo para confirmarlo.
+3. **Script**: Extensiones → Apps Script. Pega el `Embudo.gs` nuevo y guarda. **Antes de publicar**, elige
+   **probarRemitente** y pulsa **Ejecutar**. Google pide un permiso nuevo («Ver, redactar, enviar y eliminar
+   permanentemente todo tu correo de Gmail», el que da `GmailApp` para enviar desde un alias): Permitir. El registro dice
+   desde qué email salen y llega un email de prueba a las dos cuentas.
+4. **Publica** la versión nueva: Implementar → Gestionar implementaciones → lápiz → Versión: *Nueva versión* →
+   Implementar. Hasta este paso, la web sigue usando la versión anterior: no se pierde ningún lead.
+
+Mientras el alias no esté confirmado, los emails salen de la cuenta dueña de la hoja (como siempre), con las respuestas
+dirigidas al email nuevo, y el registro de ejecuciones lo avisa. Para el resto del equipo no cambia nada mientras su
+`remitente` esté vacío, pero al pegar este `Embudo.gs` Google pide una vez ese permiso nuevo: ejecuta **probar** antes de
+publicar la versión.
