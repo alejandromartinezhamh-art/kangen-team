@@ -6,19 +6,21 @@ export const persona: ConfigPersona = {
   id: 'gemma',
   nombre: 'Gemma',
   dominio: 'gemma-ona.vercel.app',
-  email: 'gemma.gov1986@gmail.com',
+  email: 'bygemmaona@gmail.com',
   // Su WhatsApp vive en contenido.json (enlaces.whatsapp) para poder cambiarlo desde el editor.
   // Sin él no salen los botones de WhatsApp.
   get whatsapp() {
     return contenido.enlaces.whatsapp.replace(/\D/g, '') || undefined;
   },
-  instagram: undefined,
+  instagram: 'bygemmaona',
   tiktok: undefined,
+  // Titular, NIF y domicilio no se escriben aquí (el repositorio es público): son variables del proyecto de Vercel
+  // gemma-ona (VITE_LEGAL_TITULAR, VITE_LEGAL_NIF, VITE_LEGAL_DOMICILIO), que se leen al compilar.
   legal: {
-    titular: 'PENDIENTE',
-    nif: 'PENDIENTE',
-    domicilio: 'PENDIENTE',
-    email: 'gemma.gov1986@gmail.com',
+    titular: import.meta.env.VITE_LEGAL_TITULAR || 'Gemma Oña',
+    nif: import.meta.env.VITE_LEGAL_NIF || '[NIF PENDIENTE]',
+    domicilio: import.meta.env.VITE_LEGAL_DOMICILIO || '[DOMICILIO PENDIENTE]',
+    email: 'bygemmaona@gmail.com',
   },
 };
 
