@@ -58,6 +58,75 @@ export function estiloPosicion(p) {
   return q ? `--x: ${q.x}%; --y: ${q.y}%;` : '';
 }
 
+// ---------- Cómo es cada texto
+// Además de su sitio, cada texto (el gancho, cada gancho de prueba, el texto de cada plano y los subtítulos) puede
+// llevar su formato: tamaño (px de 1080 × 1920), ancho de la caja (solo si se ha movido), giro (grados), letra, grosor,
+// cursiva, mayúsculas, alineación, colores (letras, palabra en *cursiva*, palabra que se dice en los subtítulos, caja y
+// contorno), sombra, espaciado entre letras (em) e interlineado. Lo que no se dice sigue el estilo de todo el vídeo.
+export const LETRAS_VIDEO = [
+  { id: 'moderna', nombre: 'Moderna', familia: "'Inter Tight', system-ui, sans-serif", google: 'Inter+Tight:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,800' },
+  { id: 'elegante', nombre: 'Elegante', familia: "'DM Serif Display', serif", google: 'DM+Serif+Display:ital@0;1' },
+  { id: 'clasica', nombre: 'Clásica', familia: "'Playfair Display', serif", google: 'Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700' },
+  { id: 'titular', nombre: 'Titular', familia: "'Anton', 'Inter Tight', sans-serif", google: 'Anton' },
+  { id: 'redonda', nombre: 'Redonda', familia: "'Nunito', sans-serif", google: 'Nunito:ital,wght@0,400;0,600;0,800;0,900;1,600;1,800' },
+  { id: 'mano', nombre: 'A mano', familia: "'Caveat', cursive", google: 'Caveat:wght@400;600;700' },
+  { id: 'rotulador', nombre: 'Rotulador', familia: "'Permanent Marker', cursive", google: 'Permanent+Marker' },
+  { id: 'maquina', nombre: 'Máquina de escribir', familia: "'Courier Prime', monospace", google: 'Courier+Prime:ital,wght@0,400;0,700;1,400;1,700' },
+];
+// La hoja de Google Fonts con todas las letras (la cargan el estudio y el vídeo).
+export const urlLetrasVideo = () => `https://fonts.googleapis.com/css2?${LETRAS_VIDEO.map((l) => `family=${l.google}`).join('&')}&display=swap`;
+export const FORMATO = { tamano: [28, 260], ancho: [240, 1080], giro: [-180, 180], espaciado: [-0.1, 0.5], interlineado: [0.8, 2.2] };
+export const PESOS = [[400, 'Fina'], [600, 'Normal'], [800, 'Gruesa'], [900, 'Muy gruesa']];
+export function formatoDe(f) {
+  if (!f || typeof f !== 'object') return null;
+  const o = {};
+  const numero = (k, decimales = 0) => {
+    if (f[k] == null || f[k] === '') return;
+    const n = Number(f[k]);
+    if (Number.isFinite(n)) o[k] = Math.round(dentro(n, ...FORMATO[k]) * 10 ** decimales) / 10 ** decimales;
+  };
+  numero('tamano'); numero('ancho'); numero('giro', 1); numero('espaciado', 3); numero('interlineado', 2);
+  if (o.giro === 0) delete o.giro;
+  if (LETRAS_VIDEO.some((l) => l.id === f.letra)) o.letra = f.letra;
+  if (PESOS.some(([p]) => p === Number(f.peso))) o.peso = Number(f.peso);
+  for (const k of ['cursiva', 'mayusculas', 'sombra']) if (typeof f[k] === 'boolean') o[k] = f[k];
+  if (['left', 'center', 'right'].includes(f.alinear)) o.alinear = f.alinear;
+  for (const k of ['color', 'enfasis', 'resalte', 'contorno']) { const c = hexDe(f[k]); if (c) o[k] = c; }
+  if (f.fondo === 'ninguno') o.fondo = 'ninguno';
+  else { const c = hexDe(f.fondo); if (c) o.fondo = c; }
+  return Object.keys(o).length ? o : null;
+}
+// Las propiedades CSS de un formato, como [propiedad, valor] (el estudio las pone una a una; el vídeo, en style).
+export function propiedadesFormato(f) {
+  const q = formatoDe(f);
+  if (!q) return [];
+  const p = [];
+  if (q.tamano) p.push(['font-size', `${q.tamano}px`]);
+  if (q.ancho) p.push(['--ancho', `${q.ancho}px`]);
+  if (q.giro) p.push(['--giro', `${q.giro}deg`]);
+  if (q.letra) p.push(['font-family', LETRAS_VIDEO.find((l) => l.id === q.letra).familia]);
+  if (q.peso) p.push(['font-weight', String(q.peso)]);
+  if (q.cursiva != null) p.push(['font-style', q.cursiva ? 'italic' : 'normal']);
+  if (q.mayusculas != null) p.push(['text-transform', q.mayusculas ? 'uppercase' : 'none']);
+  if (q.alinear) p.push(['text-align', q.alinear]);
+  if (q.color) p.push(['color', q.color]);
+  if (q.enfasis) p.push(['--enfasis', q.enfasis]);
+  if (q.resalte) p.push(['--resalte', q.resalte]);
+  if (q.fondo && q.fondo !== 'ninguno') p.push(['--fondo', q.fondo]);
+  if (q.contorno) p.push(['--contorno', q.contorno]);
+  if (q.espaciado != null) p.push(['letter-spacing', `${q.espaciado}em`]);
+  if (q.interlineado) p.push(['line-height', String(q.interlineado)]);
+  return p;
+}
+export const estiloFormato = (f) => propiedadesFormato(f).map(([k, v]) => `${k}: ${v};`).join(' ');
+// Las clases de un formato (las reglas están en cssTextosVideo). '' si no lleva formato.
+export function claseFormato(f) {
+  const q = formatoDe(f);
+  if (!q) return '';
+  return ' formato' + (q.enfasis ? ' con-enfasis' : '') + (q.fondo ? (q.fondo === 'ninguno' ? ' sin-fondo' : ' con-fondo') : '')
+    + (q.contorno ? ' con-contorno' : '') + (q.sombra === false ? ' sin-sombra' : q.sombra ? ' con-sombra' : '') + (q.giro ? ' girado' : '');
+}
+
 // Los estilos de los textos del vídeo (gancho, rótulos y subtítulos). prefijo limita las reglas a una parte de la
 // página (el estudio usa '.pantalla '). Cada texto lleva dentro un <span class="linea"> para la caja de color.
 // colores trae los de la persona para la caja del gancho a cámara: acento (la caja si no hay «fondo») y superficie (la
@@ -81,8 +150,17 @@ export function cssTextosVideo(e, prefijo = '', colores = {}) {
   ${p}.texto.caja { top: 270px; left: 70px; right: 70px; font-size: 70px; line-height: 1.32; text-shadow: none; }
   ${p}.texto.caja .linea { background: ${cajaGancho}; padding: .06em .26em; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   ${p}.texto.caja em { color: ${enfasisCaja}; }
-  ${p}.texto.movido { left: var(--x); top: var(--y); right: auto; width: 900px; translate: -50% -50%; }
-  ${p}.texto.caja.movido { width: 940px; }`;
+  ${p}.texto.movido { left: var(--x); top: var(--y); right: auto; width: var(--ancho, 900px); translate: -50% -50%; }
+  ${p}.texto.caja.movido { width: var(--ancho, 940px); }
+  ${p}.texto.girado { rotate: var(--giro); }
+  ${p}.texto.con-enfasis em { color: var(--enfasis); }
+  ${p}.texto.con-fondo { text-shadow: none; }
+  ${p}.texto.con-fondo .linea { background: var(--fondo); padding: .06em .26em; border-radius: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  ${p}.texto.sin-fondo .linea { background: none; padding: 0; }
+  ${p}.texto.sin-fondo { text-shadow: 0 4px 28px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+  ${p}.texto.con-contorno { -webkit-text-stroke: .05em var(--contorno); paint-order: stroke fill; }
+  ${p}.texto.sin-sombra { text-shadow: none; }
+  ${p}.texto.con-sombra { text-shadow: 0 4px 28px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }`;
 }
 
 // ---------- Encuadre de las fotos

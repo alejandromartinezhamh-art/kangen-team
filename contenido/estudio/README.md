@@ -25,12 +25,22 @@ cambian sin otra herramienta:
     el principio con cada uno. Avisa si uno es igual que el principal o no da tiempo a leerse.
   - **Mover los textos**: el gancho (y cada gancho de prueba), el texto de cada plano y los subtítulos se arrastran con
     el ratón o con el dedo en la vista previa y se quedan donde se suelten (con el teclado, las flechas lo mueven medio
-    punto; con Mayúsculas, dos). «Ver para moverlo», junto a cada texto del panel, lleva la vista previa al momento en
-    que se ve. Los subtítulos tienen un sitio para todo el vídeo; el gancho, cada gancho de prueba y cada texto de plano,
+    punto; con Mayúsculas, dos). «Verlo y cambiarlo», junto a cada texto del panel, lleva la vista previa al momento en
+    que se ve y lo elige. Los subtítulos tienen un sitio para todo el vídeo; el gancho, cada gancho de prueba y cada texto de plano,
     el suyo. Se pegan suavemente al centro y a los bordes de la zona segura. Mientras se arrastra se ven las zonas de los
     botones de Instagram y TikTok y las caras, y avisa en directo si el texto queda debajo de los botones, tapa una cara
     (de una foto, de un clip o de su toma a cámara) o se sale de la pantalla. «Volver a su sitio» lo deja como estaba;
     «Abajo» y «En el centro» de Letras siguen siendo el atajo para los subtítulos.
+  - **Cambiar cada texto como se quiera**: al tocar un texto en la vista previa sale un marco con asas (las esquinas lo
+    agrandan o lo achican, los lados cambian su ancho y ↻ lo gira; se pega a recto y a 90°) y, en el panel «Texto»,
+    todo lo demás para ese texto solo: el texto en sí (gancho y textos de los planos), la letra (Moderna, Elegante,
+    Clásica, Titular, Redonda, A mano, Rotulador y Máquina de escribir), el grosor, cursiva, MAYÚSCULAS, la alineación,
+    el tamaño, el ancho, el giro, el espacio entre letras y entre líneas, el color de las letras, el de la palabra en
+    cursiva (o el de la palabra que se dice, en los subtítulos), la caja (o sin caja), el contorno y la sombra.
+    «Quitar los cambios» lo devuelve al estilo de todo el vídeo (en un gancho de prueba, «Igual que el gancho
+    principal») y «Usar en todos los planos» copia el formato de un texto de plano a los demás. Avisa si queda muy
+    pequeño (menos de 44 px), si un color no se lee o si está muy torcido. Lo de la sección Letras vale para todo el
+    vídeo; lo de aquí, para ese texto.
 - **Galería por tipos**: cada foto o clip puede llevar un tipo (A cámara, Café y casa, Portátil y trabajo, Caminando,
   En el coche, Calle y paisaje, Detalles, Con el equipo). Arriba se filtra por tipo; «Clasificar» pone el tipo a
   cada una de un vistazo.
@@ -119,11 +129,12 @@ las imágenes no usan ninguna etiqueta con guion, así que todas las que lo llev
    video, nota, estado: "borrador", notion }`. `slides` es el HTML de cada `<section class="slide …">` con las fotos como
    `src="/_blob/<id>" data-foto="<id>"`; `video` es `{ gancho, ganchos: [B, C, D], velocidad, estilo, hablado: { asset, nombre,
    duracion }, voz: { asset, nombre, duracion, desde, hasta, pausas, palabras, tramos }, medios: [{ asset, desde,
-   segundos, texto, en, posicion }], posicionGancho, posicionesGanchos: [B, C, D], posicionSubtitulos }`, lo mismo que `pieza.json` de
+   segundos, texto, en, posicion, formato }], posicionGancho, posicionesGanchos: [B, C, D], posicionSubtitulos,
+   formatoGancho, formatosGanchos: [B, C, D], formatoSubtitulos }`, lo mismo que `pieza.json` de
    `npm run video` (`palabras` es la transcripción, con `fuera: true` en las frases quitadas; `tramos`, los trozos de
    la voz que se quedan, los calcula el estudio; `hablado` y `en`, solo si habla a cámara; cada `posicion…` es
-   `{ x, y }`, el centro del texto en % de la pantalla, solo si se ha movido; un gancho de prueba sin la suya va donde
-   el principal).
+   `{ x, y }`, el centro del texto en % de la pantalla, solo si se ha movido; cada `formato…`, lo cambiado en ese texto
+   (ver `contenido/videos/README.md`); un gancho de prueba sin lo suyo va donde y como el principal).
 6. En Pendientes, en la pestaña de Alejandro: compartir el estudio con esa persona como Editor.
 
 ## Procesar los estudios (Claude: la tarea programada y cada sesión con el repositorio)

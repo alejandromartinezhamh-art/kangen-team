@@ -72,6 +72,7 @@ prueba** (en Instagram, al compartir: Opciones avanzadas → «Reel de prueba»;
 | `medios[].en` | Solo en hablado: el segundo de **la toma sin recortar** en el que sale ese plano encima (`toma` si hay varias). Dura `segundos` (3 si no se dice) o lo que tarde en leerse su `texto` |
 | `tipo` | Opcional: `hablado`, `voz` o `rotulos`. Si no se dice, sale de lo que haya |
 | `posicionGancho`, `posicionSubtitulos`, `medios[].posicion`, `ganchos[].posicion` | Opcional: `{ "x": 50, "y": 72 }`, dónde va el **centro** de ese texto en % de la pantalla (los escribe el estudio al arrastrarlos). Los subtítulos tienen un sitio para todo el vídeo; un gancho de prueba sin el suyo va donde el principal. Sin posición, cada texto va en su sitio de siempre (y los subtítulos, donde diga `estilo.posicion`) |
+| `formatoGancho`, `formatoSubtitulos`, `medios[].formato`, `ganchos[].formato` | Opcional: cómo es ese texto solo (lo escribe el estudio al cambiarlo). `{ "tamano": 96 (px), "ancho": 700 (px, solo si tiene posición), "giro": -6 (grados), "letra": "moderna" \| "elegante" \| "clasica" \| "titular" \| "redonda" \| "mano" \| "rotulador" \| "maquina", "peso": 400 \| 600 \| 800 \| 900, "cursiva", "mayusculas", "sombra" (true/false), "alinear": "left" \| "center" \| "right", "color", "enfasis", "resalte" (subtítulos), "contorno" (#rrggbb), "fondo" (#rrggbb o "ninguno"), "espaciado" (em), "interlineado" }`. Lo que no lleva sigue a `estilo`; un gancho de prueba sin el suyo, al principal. Las cuentas están en `scripts/montaje-video.mjs` (`formatoDe`) |
 
 **Quitar frases de la voz** (nota de voz). En `transcripcion.json` (lo escribe la primera vez que monta un vídeo con voz), cada
 palabra puede llevar `"fuera": true`: se quita de la voz y de los subtítulos, con un respiro corto entre lo de antes y
@@ -130,6 +131,8 @@ el aspecto, sin pedírselo a Claude:
 - **Dónde va cada texto**: el gancho, el texto de cada plano y los subtítulos se arrastran en la vista previa (ratón o
   dedo). Avisa si queda debajo de los botones de Instagram y TikTok (los 250 px de arriba, los 420 de abajo y la
   columna de la derecha), si tapa una cara o si se sale; «Volver a su sitio» lo deja como estaba.
+- **Cómo es cada texto**: al tocarlo, un marco con asas (agrandar, ancho, girar) y el panel «Texto» con letra, grosor,
+  cursiva, mayúsculas, alineación, tamaño, ancho, giro, espaciados, colores, caja, contorno y sombra de ese texto solo.
 
 Se ve y se oye en marcha tal cual saldrá (la voz ya recortada y a su velocidad) y avisa si un texto no da tiempo a
 leerse o si un clip se acaba antes. Lo que guarda es lo mismo que `pieza.json`: `npm run estudio -- preparar` lo

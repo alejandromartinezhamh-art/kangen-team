@@ -11,7 +11,8 @@
 // Con --planos solo hace planos.jpg: un fotograma por segundo de cada clip, para elegir qué trozo usar antes de montar.
 // Cada texto en pantalla dura al menos lo que se tarda en leerlo, y las fotos se recortan alrededor de la cara.
 // Lo que se puede tocar (también desde el estudio): colores, caja, tamaño y altura de las letras (estilo), dónde va
-// cada texto (posicionSubtitulos, posicionGancho, ganchos[].posicion y medios[].posicion, en % de la pantalla), velocidad,
+// cada texto (posicionSubtitulos, posicionGancho, ganchos[].posicion y medios[].posicion, en % de la pantalla) y cómo es
+// (formatoSubtitulos, formatoGancho, ganchos[].formato y medios[].formato: tamaño, giro, letra, colores…), velocidad,
 // recorte de la voz (principio, final y pausas largas) y frases quitadas o corregidas (transcripcion.json). Las
 // cuentas son las de scripts/montaje-video.mjs, las mismas que usa el estudio para enseñarlo.
 // Guía y formato de pieza.json: contenido/videos/README.md.
@@ -19,7 +20,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { carasEnFotos } from './encuadre.mjs';
-import { clasePosicion, cssTextosVideo, encuadreFoto, estiloPosicion, estiloVideo, mapaVoz, subtitulosDeVoz, tramosDeVoz, velocidadDe } from './montaje-video.mjs';
+import { claseFormato, clasePosicion, cssTextosVideo, encuadreFoto, estiloFormato, estiloPosicion, estiloVideo, formatoDe, urlLetrasVideo, mapaVoz, subtitulosDeVoz, tramosDeVoz, velocidadDe } from './montaje-video.mjs';
 import { instalarModelo, transcribirParakeet } from './transcribir.mjs';
 
 const HYPERFRAMES = 'hyperframes@0.9.52';
@@ -93,12 +94,12 @@ const color = { ...colores(pieza.persona), ...(pieza.colores ?? {}) };
 const estilo = estiloVideo(pieza.estilo, { resalte: color.superficie, enfasis: color.acentoClaro });
 const velocidad = velocidadDe(pieza.velocidad);
 
-// ---------- Los ganchos: el principal y las versiones de prueba. Cada uno es un texto, o { texto, hablado, posicion }:
+// ---------- Los ganchos: el principal y las versiones de prueba. Cada uno es un texto, o { texto, hablado, posicion, formato }:
 // hablado si en el vídeo hablado la persona ha grabado también esa otra forma de empezar (sustituye a su primera frase),
-// y posicion si se ha movido a otro sitio (si no, va donde el principal: posicionGancho).
+// y posicion y formato si se ha movido o cambiado (si no, van como el principal: posicionGancho y formatoGancho).
 const ganchos = [pieza.gancho ?? '', ...(process.argv.includes('--sin-pruebas') ? [] : pieza.ganchos ?? [])]
   .map((g, i) => ({ letra: 'abcdefgh'[i], ...(typeof g === 'string' ? { texto: g } : g) }))
-  .map((g) => ({ ...g, posicion: g.posicion ?? pieza.posicionGancho ?? null }));
+  .map((g) => ({ ...g, posicion: g.posicion ?? pieza.posicionGancho ?? null, formato: g.formato ?? pieza.formatoGancho ?? null }));
 const tomasGancho = ganchos.flatMap((g) => (g.hablado ? [g.hablado] : []));
 
 // ---------- Preparar las herramientas (la primera vez tarda unos minutos)
@@ -429,7 +430,7 @@ function composicion(g) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=${ANCHO}, height=${ALTO}" />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet" />
+<link href="${urlLetrasVideo()}" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -443,6 +444,8 @@ ${cssTextosVideo(estilo, '', { acento: color.acento, superficie: color.superfici
   /* Aquí el centrado de un texto movido lo hace GSAP (xPercent/yPercent): el translate de CSS lo leería con el texto
      aún oculto, sin alto, y el texto bajaría medio alto. */
   .texto.movido { translate: none; }
+  /* El giro también lo pone GSAP (rotation), por lo mismo. */
+  .texto.girado { rotate: none; }
   .prueba { position: absolute; top: 150px; right: 60px; z-index: 4; padding: 12px 22px; border-radius: 999px; background: rgba(0,0,0,.6);
     font-size: 28px; font-weight: 700; letter-spacing: .08em; }
 </style>
@@ -458,13 +461,13 @@ ${planos
   )
   .join('\n')}
   <div class="velo"></div>
-${g.texto ? `  <div id="gancho" class="clip texto ${hablado ? 'caja' : 'gancho'}${clasePosicion(g.posicion)}" style="${estiloPosicion(g.posicion)}" data-start="0" data-duration="${durGancho}" data-track-index="1"><span class="linea">${conEnfasis(g.texto)}</span></div>` : ''}
+${g.texto ? `  <div id="gancho" class="clip texto ${hablado ? 'caja' : 'gancho'}${clasePosicion(g.posicion)}${claseFormato(g.formato)}" style="${estiloPosicion(g.posicion)} ${estiloFormato(g.formato)}" data-start="0" data-duration="${durGancho}" data-track-index="1"><span class="linea">${conEnfasis(g.texto)}</span></div>` : ''}
 ${planos
-  .map((m, i) => (m.texto ? `  <div id="r${i}" class="clip texto rotulo${clasePosicion(m.posicion)}" style="${estiloPosicion(m.posicion)}" data-start="${m.inicio}" data-duration="${m.dura}" data-track-index="6"><span class="linea">${conEnfasis(m.texto)}</span></div>` : ''))
+  .map((m, i) => (m.texto ? `  <div id="r${i}" class="clip texto rotulo${clasePosicion(m.posicion)}${claseFormato(m.formato)}" style="${estiloPosicion(m.posicion)} ${estiloFormato(m.formato)}" data-start="${m.inicio}" data-duration="${m.dura}" data-track-index="6"><span class="linea">${conEnfasis(m.texto)}</span></div>` : ''))
   .filter(Boolean)
   .join('\n')}
 ${cues
-  .map((c, i) => `  <div id="c${i}" class="clip texto cue${clasePosicion(pieza.posicionSubtitulos)}" style="${estiloPosicion(pieza.posicionSubtitulos)}" data-start="${r2(c.inicio)}" data-duration="${r2(c.fin - c.inicio)}" data-track-index="2"><span class="linea">${c.palabras.map((p, n) => `<span id="c${i}w${n}">${escapar(n === c.palabras.length - 1 ? p.text.replace(/[.,;:]+$/, '') : p.text)}</span>`).join('')}</span></div>`)
+  .map((c, i) => `  <div id="c${i}" class="clip texto cue${clasePosicion(pieza.posicionSubtitulos)}${claseFormato(pieza.formatoSubtitulos)}" style="${estiloPosicion(pieza.posicionSubtitulos)} ${estiloFormato(pieza.formatoSubtitulos)}" data-start="${r2(c.inicio)}" data-duration="${r2(c.fin - c.inicio)}" data-track-index="2"><span class="linea">${c.palabras.map((p, n) => `<span id="c${i}w${n}">${escapar(n === c.palabras.length - 1 ? p.text.replace(/[.,;:]+$/, '') : p.text)}</span>`).join('')}</span></div>`)
   .join('\n')}
 ${pieza.vozDePrueba ? '  <div class="prueba">VOZ DE PRUEBA</div>' : ''}
 ${base ? `  <audio id="voz" class="clip" src="${base.audio}" data-start="0" data-duration="${r2(base.dura)}" data-track-index="3" data-volume="1"></audio>` : ''}
@@ -473,6 +476,11 @@ ${pieza.musica ? `  <audio id="musica" class="clip" src="audio/musica${path.extn
 <script>
   const tl = gsap.timeline({ paused: true });
   gsap.set('.movido', { xPercent: -50, yPercent: -50 });
+  ${JSON.stringify([
+    ...(g.texto && formatoDe(g.formato)?.giro ? [['#gancho', formatoDe(g.formato).giro]] : []),
+    ...planos.flatMap((m, i) => (m.texto && formatoDe(m.formato)?.giro ? [['#r' + i, formatoDe(m.formato).giro]] : [])),
+    ...(formatoDe(pieza.formatoSubtitulos)?.giro ? cues.map((_, i) => ['#c' + i, formatoDe(pieza.formatoSubtitulos).giro]) : []),
+  ])}.forEach(([id, giro]) => gsap.set(id, { rotation: giro }));
   const medios = ${JSON.stringify(planos.map((m, i) => ({ id: '#m' + i, inicio: m.inicio, dura: m.dura, video: m.video, texto: !!m.texto, origen: m.origen ?? '50% 45%' })))};
   const cues = ${JSON.stringify(cues.map((c, i) => ({ id: '#c' + i, inicio: r2(c.inicio), palabras: c.palabras.map((p, n) => ({ id: `#c${i}w${n}`, a: r2(p.a), b: r2(p.b) })) })))};
   medios.forEach((m, i) => {
@@ -489,8 +497,8 @@ ${pieza.musica ? `  <audio id="musica" class="clip" src="audio/musica${path.extn
   cues.forEach((c) => {
     tl.fromTo(c.id, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power3.out' }, c.inicio);
     c.palabras.forEach((p) => {
-      tl.set(p.id, { color: '${estilo.resalte}' }, p.a);
-      tl.set(p.id, { color: '${estilo.letra}' }, Math.max(p.b, p.a + 0.08));
+      tl.set(p.id, { color: '${formatoDe(pieza.formatoSubtitulos)?.resalte ?? estilo.resalte}' }, p.a);
+      tl.set(p.id, { color: '${formatoDe(pieza.formatoSubtitulos)?.color ?? estilo.letra}' }, Math.max(p.b, p.a + 0.08));
     });
   });
   window.__timelines["main"] = tl;

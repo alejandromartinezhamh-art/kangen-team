@@ -183,6 +183,40 @@
   .pantalla .guia.v { top: 0; bottom: 0; width: 5px; margin-left: -2px; }
   .pantalla .guia.h { left: 0; right: 0; height: 5px; margin-top: -2px; }
   .pantalla .guia.ver { display: block; }
+  /* El texto elegido: un marco con asas para agrandarlo (esquinas), cambiar su ancho (lados) y girarlo (arriba). */
+  .pantalla .marco { position: absolute; z-index: 6; translate: -50% -50%; border: 2px solid #22d3ee; border-radius: 4px; pointer-events: none; box-sizing: border-box; }
+  .pantalla .marco[hidden] { display: none; }
+  .pantalla .marco .asa { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #fff; border: 2px solid #22d3ee; border-radius: 50%;
+    pointer-events: auto; touch-action: none; box-sizing: border-box; }
+  .pantalla .marco .asa::after { content: ''; position: absolute; inset: -9px; }
+  .pantalla .marco .asa.e1 { left: 0; top: 0; cursor: nwse-resize; } .pantalla .marco .asa.e2 { left: 100%; top: 0; cursor: nesw-resize; }
+  .pantalla .marco .asa.e3 { left: 100%; top: 100%; cursor: nwse-resize; } .pantalla .marco .asa.e4 { left: 0; top: 100%; cursor: nesw-resize; }
+  .pantalla .marco .asa.li, .pantalla .marco .asa.ld { top: 50%; width: 10px; height: 22px; margin: -11px 0 0 -5px; border-radius: 5px; cursor: ew-resize; }
+  .pantalla .marco .asa.li { left: 0; } .pantalla .marco .asa.ld { left: 100%; }
+  .pantalla .marco .asa.giro { left: 50%; top: -30px; cursor: grab; display: grid; place-items: center; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+    font: 700 13px/1 system-ui, sans-serif; color: #0e7490; }
+  .pantalla .marco .tallo { position: absolute; left: 50%; top: -20px; height: 20px; width: 2px; margin-left: -1px; background: #22d3ee; }
+  .pantalla .marco .dato { position: absolute; left: 50%; top: 100%; margin-top: 10px; translate: -50% 0; white-space: nowrap; font: 700 12px/1 system-ui, sans-serif;
+    color: #fff; background: #0e7490; padding: 5px 8px; border-radius: 999px; display: none; }
+  .pantalla .marco.cambiando .dato { display: block; }
+  @media (pointer: coarse) {
+    .pantalla .marco .asa { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+    .pantalla .marco .asa.li, .pantalla .marco .asa.ld { width: 14px; height: 30px; margin: -15px 0 0 -7px; }
+    .pantalla .marco .asa.giro { width: 28px; height: 28px; margin: -14px 0 0 -14px; top: -36px; }
+    .pantalla .marco .tallo { top: -24px; height: 24px; }
+  }
+  .columna-video { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .editor-texto { gap: 12px; }
+  .editor-texto .cabeza { display: flex; align-items: center; gap: 8px; }
+  .editor-texto .cabeza strong { flex: 1; font-size: 15px; }
+  .editor-texto .vacio { margin: 0; }
+  .editor-texto .letras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .editor-texto .letras .btn { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 11px; line-height: 1.1; }
+  .editor-texto .letras .btn b { font-size: 20px; font-weight: 400; line-height: 1.1; }
+  .editor-texto .deslizador { display: grid; grid-template-columns: 92px minmax(0, 1fr) 62px; gap: 8px; align-items: center; font-size: 13px; }
+  .editor-texto .deslizador input[type="range"] { width: 100%; }
+  .editor-texto .deslizador output { text-align: right; font-variant-numeric: tabular-nums; color: var(--suave); }
+  .editor-texto .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   #avisos-textos { width: 100%; max-width: 340px; margin: 0; }
   #avisos-textos:empty { display: none; }
   #avisos-textos .btn { margin-left: 6px; }
@@ -1858,9 +1892,12 @@ function pintarVideo() {
         h('button', { type: 'button', class: 'btn peq', id: 'btn-deshacer', disabled: !E.historial.length, onclick: deshacer }, 'Deshacer')),
       h('ul', { class: 'avisos', id: 'avisos-textos', 'aria-live': 'polite' }),
       h('div', { class: 'linea-tiempo', id: 'linea' })),
-    h('aside', { class: 'panel', id: 'panel-video' })));
+    h('div', { class: 'columna-video' },
+      h('section', { class: 'panel editor-texto', id: 'editor-texto', 'aria-label': 'Cómo se ve el texto elegido' }),
+      h('aside', { class: 'panel', id: 'panel-video' }))));
   montarPantalla();
   pintarPanelVideo();
+  pintarEditorTexto();
 }
 function montarPantalla() {
   const pantalla = $('#pantalla');
@@ -1883,7 +1920,7 @@ function montarPantalla() {
   });
   for (const el of R.els) if (el.tagName === 'VIDEO') el.muted = true;
   const subs = R.T.conVoz && est.subtitulos ? h('div', { class: 'texto cue' + (R.subs.length ? '' : ' ejemplo'), id: 'v-subs', 'data-cual': 'subs' }) : null;
-  if (subs) ponerSitio(subs, v.posicionSubtitulos);
+  if (!$('#letras-video')) document.head.append(h('link', { id: 'letras-video', rel: 'stylesheet', href: urlLetrasVideo() }));
   const colores = { acento: E.ajustes.colores?.acento, superficie: E.ajustes.colores?.lila };
   const escala = h('div', { class: 'escala', style: `transform: scale(${k}); --resalte: ${est.resalte};` },
     h('style', null, cssTextosVideo(est, '.pantalla ', colores)),
@@ -1897,22 +1934,32 @@ function montarPantalla() {
     h('div', { class: 'caras-v', id: 'v-caras' }),
     h('div', { class: 'zonas' }, ZONAS_RED.map((z) => h('div', { style: `left: ${z.l}px; top: ${z.t}px; width: ${z.r - z.l}px; height: ${z.b - z.t}px;` }))),
     h('div', { class: 'guia v', id: 'guia-v' }), h('div', { class: 'guia h', id: 'guia-h' }));
+  const marco = h('div', { class: 'marco', id: 'marco', hidden: true },
+    h('span', { class: 'tallo' }),
+    ...['e1', 'e2', 'e3', 'e4'].map((c) => h('span', { class: `asa ${c}`, 'data-asa': 'esquina', title: 'Arrastra para hacerlo más grande o más pequeño' })),
+    h('span', { class: 'asa li', 'data-asa': 'li', title: 'Arrastra para cambiar el ancho' }),
+    h('span', { class: 'asa ld', 'data-asa': 'ld', title: 'Arrastra para cambiar el ancho' }),
+    h('span', { class: 'asa giro', 'data-asa': 'giro', title: 'Arrastra para girarlo' }, '↻'),
+    h('span', { class: 'dato', id: 'marco-dato' }));
   // A cámara, el sonido es el de su toma: la nota de voz no suena.
   const voz = v.voz?.asset && !persona ? h('audio', { id: 'v-voz', preload: 'auto', onerror: alFallarVoz }) : null;
-  pantalla.replaceChildren(escala, ...(voz ? [voz] : []));
+  pantalla.replaceChildren(escala, marco, ...(voz ? [voz] : []));
   if (voz) ponerFuenteVoz(voz);
+  if (subs) aplicarTexto(subs);
   pintarGancho();
   if (subs && !R.subs.length) subs.innerHTML = '<span class="linea"><span>Así</span><span>se</span><span class="dicha">verán</span><span>tus</span><span>subtítulos</span></span>';
   R.t = Math.min(R.t, R.T.total);
   pintarLinea();
   instante(R.t, false);
+  if (!$('#editor-texto')?.contains(document.activeElement)) pintarEditorTexto();
 }
 function pintarGancho() {
   const g = $('#v-gancho');
   if (!g) return;
   const texto = ganchoVisto(E.pieza.video);
   g.innerHTML = lineaHtml(texto);
-  ponerSitio(g, sitioGuardado('gancho'));
+  aplicarTexto(g);
+  pintarMarco();
 }
 function pintarLinea() {
   const linea = $('#linea');
@@ -1970,8 +2017,8 @@ function instante(t, enMarcha) {
   const r = $('#v-rotulo');
   if (r && !r.classList.contains('arrastrando')) {
     const visible = activo?.texto && t >= activo.inicio + 0.1 && t < Math.max(activo.inicio + 0.6, activo.inicio + activo.dura - 0.3);
-    const clave = `${n}|${activo?.inicio}|${activo?.texto}|${JSON.stringify(activo?.posicion ?? null)}`;
-    if (visible && r.dataset.de !== clave) { r.innerHTML = lineaHtml(activo.texto); r.dataset.de = clave; r.dataset.plano = n; ponerSitio(r, activo.posicion); }
+    const clave = `${n}|${activo?.inicio}|${activo?.texto}|${JSON.stringify(datoTexto('posicion', 'rotulo', n))}|${JSON.stringify(datoTexto('formato', 'rotulo', n))}`;
+    if (visible && r.dataset.de !== clave) { r.innerHTML = lineaHtml(activo.texto); r.dataset.de = clave; r.dataset.plano = n; aplicarTexto(r); }
     mostrar(r, visible);
   }
   const persona = $('#v-persona');
@@ -2006,6 +2053,7 @@ function instante(t, enMarcha) {
     for (const f of $$('#frases .frase')) f.classList.toggle('sonando', enMarcha && enVoz != null && enVoz >= Number(f.dataset.inicio) && enVoz <= Number(f.dataset.fin));
   }
   colocarCabezal();
+  pintarMarco(enMarcha);
   // Parado, se mira si algún texto se sale, queda bajo los botones de la red o tapa una cara.
   if (!enMarcha) programarRevision();
 }
@@ -2109,36 +2157,58 @@ function nombreTexto(el) {
   if (el.dataset.cual === 'rotulo') return `El texto del plano ${Number(el.dataset.plano) + 1}`;
   return 'Los subtítulos';
 }
-function sitioGuardado(cual, plano) {
-  const v = E.pieza.video;
-  if (cual === 'gancho') return (ganchoActivo() ? v.posicionesGanchos?.[ganchoActivo() - 1] : null) ?? v.posicionGancho ?? null;
-  if (cual === 'rotulo') return v.medios[plano]?.posicion ?? null;
-  return v.posicionSubtitulos ?? null;
+// Lo guardado de cada texto: su sitio (posicion) y su formato. Un gancho de prueba sin lo suyo sigue al principal.
+const CAMPOS_TEXTO = {
+  posicion: { gancho: 'posicionGancho', ganchos: 'posicionesGanchos', plano: 'posicion', subs: 'posicionSubtitulos' },
+  formato: { gancho: 'formatoGancho', ganchos: 'formatosGanchos', plano: 'formato', subs: 'formatoSubtitulos' },
+};
+function datoPropio(tipo, cual, plano) {
+  const v = E.pieza.video, c = CAMPOS_TEXTO[tipo];
+  if (cual === 'gancho') return (ganchoActivo() ? v[c.ganchos]?.[ganchoActivo() - 1] : v[c.gancho]) ?? null;
+  if (cual === 'rotulo') return v.medios[plano]?.[c.plano] ?? null;
+  return v[c.subs] ?? null;
 }
-// ¿Tiene sitio propio? (un gancho de prueba sin el suyo sigue al principal)
-function tieneSitio(cual, plano) {
-  const v = E.pieza.video;
-  if (cual === 'gancho') return !!(ganchoActivo() ? v.posicionesGanchos?.[ganchoActivo() - 1] : v.posicionGancho);
-  return !!sitioGuardado(cual, plano);
+function datoTexto(tipo, cual, plano) {
+  return datoPropio(tipo, cual, plano) ?? (cual === 'gancho' ? E.pieza.video[CAMPOS_TEXTO[tipo].gancho] ?? null : null);
 }
-function guardarSitio(cual, plano, p) {
-  const v = E.pieza.video;
+function guardarDato(tipo, cual, plano, valor) {
+  const v = E.pieza.video, c = CAMPOS_TEXTO[tipo];
   const g = ganchoActivo();
   if (cual === 'gancho' && g) {
-    v.posicionesGanchos = [0, 1, 2].map((k) => (k === g - 1 ? p : v.posicionesGanchos?.[k] ?? null));
-    if (v.posicionesGanchos.every((x) => !x)) delete v.posicionesGanchos;
-  } else {
-    const [obj, campo] = cual === 'gancho' ? [v, 'posicionGancho'] : cual === 'rotulo' ? [v.medios[plano], 'posicion'] : [v, 'posicionSubtitulos'];
-    if (!obj) return;
-    if (p) obj[campo] = p; else delete obj[campo];
+    v[c.ganchos] = [0, 1, 2].map((k) => (k === g - 1 ? valor || null : v[c.ganchos]?.[k] ?? null));
+    if (v[c.ganchos].every((x) => !x)) delete v[c.ganchos];
+    return;
   }
+  const [obj, campo] = cual === 'gancho' ? [v, c.gancho] : cual === 'rotulo' ? [v.medios[plano], c.plano] : [v, c.subs];
+  if (!obj) return;
+  if (valor) obj[campo] = valor; else delete obj[campo];
+}
+const sitioGuardado = (cual, plano) => datoTexto('posicion', cual, plano);
+const tieneSitio = (cual, plano) => !!datoPropio('posicion', cual, plano);
+const guardarSitio = (cual, plano, p) => guardarDato('posicion', cual, plano, p);
+// Pone en un texto de la vista previa su sitio y su formato guardados.
+function aplicarTexto(el) {
+  const cual = el.dataset.cual, plano = Number(el.dataset.plano);
+  ponerSitio(el, datoTexto('posicion', cual, plano));
+  ponerFormato(el, datoTexto('formato', cual, plano));
+}
+const CLASES_FORMATO = ['formato', 'con-enfasis', 'con-fondo', 'sin-fondo', 'con-contorno', 'sin-sombra', 'con-sombra', 'girado'];
+function ponerFormato(el, f) {
+  for (const p of (el.dataset.props || '').split(' ').filter(Boolean)) el.style.removeProperty(p);
+  el.classList.remove(...CLASES_FORMATO);
+  const props = propiedadesFormato(f);
+  for (const [k, x] of props) el.style.setProperty(k, x);
+  el.dataset.props = props.map(([k]) => k).join(' ');
+  const clases = claseFormato(f).trim();
+  if (clases) el.classList.add(...clases.split(' '));
 }
 function volverASuSitio(cual, plano) {
   guardarHistorial();
   guardarSitio(cual, plano, null);
   const el = { gancho: '#v-gancho', rotulo: '#v-rotulo', subs: '#v-subs' }[cual];
-  if ($(el) && (cual !== 'rotulo' || Number($(el).dataset.plano) === plano)) ponerSitio($(el), cual === 'gancho' ? sitioGuardado('gancho') : null);
+  if ($(el) && (cual !== 'rotulo' || Number($(el).dataset.plano) === plano)) ponerSitio($(el), sitioGuardado(cual, plano));
   if ($('#v-rotulo')) $('#v-rotulo').dataset.de = '';
+  pintarMarco();
   cambioVideo({ pantalla: false, panel: true });
 }
 // Lleva la vista previa a un momento en el que se ve ese texto, para poder moverlo, y lo señala.
@@ -2151,6 +2221,7 @@ function verParaMover(cual, plano) {
   buscar(t);
   const el = $({ gancho: '#v-gancho', rotulo: '#v-rotulo', subs: '#v-subs' }[cual]);
   if (!el) return;
+  seleccionar(cual, plano);
   el.classList.remove('senalado');
   void el.offsetWidth;
   el.classList.add('senalado');
@@ -2180,11 +2251,15 @@ function pintarGuias(guias) {
   if (gh) { gh.classList.toggle('ver', !!hz); if (hz) gh.style.top = hz[1] + '%'; }
 }
 function empezarArrastre(e) {
+  if ((e.button ?? 0) > 0) return;
+  const asa = e.target.closest?.('#marco .asa');
+  if (asa) return empezarAsa(e, asa);
   const el = e.target.closest?.('#pantalla .texto.visible');
-  if (!el || (e.button ?? 0) > 0) return;
+  if (!el) { if (R.sel) seleccionar(null); return; }
   e.preventDefault();
   if (R.play) pararVideo();
   el.focus({ preventScroll: true });
+  seleccionar(el.dataset.cual, Number(el.dataset.plano));
   const pantalla = $('#pantalla');
   const pr = pantalla.getBoundingClientRect();
   const c = centroDe(el);
@@ -2198,6 +2273,7 @@ function empezarArrastre(e) {
     A.sitio = posicionDe(p);
     ponerSitio(el, A.sitio);
     pintarGuias(p.guias);
+    pintarMarco();
     revisarTextos();
   };
   const soltar = (ev) => {
@@ -2217,7 +2293,9 @@ function empezarArrastre(e) {
   el.addEventListener('pointercancel', soltar);
 }
 function teclaTexto(e) {
+  if (e.key === 'Escape' && R.sel) { seleccionar(null); return; }
   const el = e.target.closest?.('#pantalla .texto.visible');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); seleccionar(el.dataset.cual, Number(el.dataset.plano)); $('#editor-texto')?.querySelector('button, input, textarea')?.focus(); return; }
   const paso = e.shiftKey ? 2 : 0.5;
   const d = { ArrowLeft: [-paso, 0], ArrowRight: [paso, 0], ArrowUp: [0, -paso], ArrowDown: [0, paso] }[e.key];
   if (!el || !d) return;
@@ -2227,8 +2305,251 @@ function teclaTexto(e) {
   if (!e.repeat) guardarHistorial();
   ponerSitio(el, p);
   guardarSitio(el.dataset.cual, Number(el.dataset.plano), p);
+  pintarMarco();
   revisarTextos();
   cambioVideo({ pantalla: false });
+}
+
+// ---------- Cambiar cada texto: se toca en la vista previa y sale su marco (asas para agrandarlo, cambiar su ancho y
+// girarlo) y, en el panel «Texto», todo lo demás: letra, grosor, cursiva, mayúsculas, alineación, tamaño, ancho, giro,
+// espaciado, interlineado, colores, caja, contorno y sombra. Se guarda en su «formato» y npm run video lo pone igual.
+const SELECTOR_TEXTO = { gancho: '#v-gancho', rotulo: '#v-rotulo', subs: '#v-subs' };
+function seleccionar(cual, plano) {
+  const antes = R.sel ? `${R.sel.cual}|${R.sel.plano}` : '';
+  R.sel = cual ? { cual, plano: cual === 'rotulo' ? Number(plano) || 0 : 0 } : null;
+  pintarMarco();
+  if (antes === (R.sel ? `${R.sel.cual}|${R.sel.plano}` : '')) return;
+  pintarEditorTexto();
+  // En el ordenador la vista previa se queda fija: si el panel «Texto» ha quedado arriba, fuera de la vista, se sube a él.
+  const ed = $('#editor-texto');
+  if (R.sel && ed && matchMedia('(min-width: 781px)').matches) {
+    const r = ed.getBoundingClientRect(), cab = $('.cab')?.getBoundingClientRect().bottom || 0;
+    if (r.top < cab || r.top > innerHeight - 120) window.scrollBy({ top: r.top - cab - 12, behavior: 'smooth' });
+  }
+}
+function textoElegido() {
+  if (!R.sel) return null;
+  const el = $(SELECTOR_TEXTO[R.sel.cual]);
+  if (!el || (R.sel.cual === 'rotulo' && Number(el.dataset.plano) !== R.sel.plano)) return null;
+  return el;
+}
+function pintarMarco(enMarcha) {
+  const m = $('#marco');
+  if (!m) return;
+  const el = textoElegido();
+  if (!el || enMarcha || !el.classList.contains('visible') || !el.textContent.trim()) { m.hidden = true; return; }
+  const pr = $('#pantalla').getBoundingClientRect(), er = el.getBoundingClientRect(), k = pr.width / 1080;
+  const giro = formatoDe(datoTexto('formato', R.sel.cual, R.sel.plano))?.giro || 0;
+  m.hidden = false;
+  m.style.left = `${er.left + er.width / 2 - pr.left}px`;
+  m.style.top = `${er.top + er.height / 2 - pr.top}px`;
+  // Con un mínimo, para que en un texto de una línea las asas no se pisen (sobre todo con el dedo).
+  const minimo = matchMedia('(pointer: coarse)').matches ? 64 : 44;
+  m.style.width = `${Math.max(minimo, el.offsetWidth * k + 8)}px`;
+  m.style.height = `${Math.max(minimo, el.offsetHeight * k + 8)}px`;
+  m.style.rotate = `${giro}deg`;
+}
+document.fonts?.addEventListener?.('loadingdone', () => { pintarMarco(); if (R.T && !R.play) programarRevision(); });
+// Lo que tiene ahora el texto elegido, con lo que sigue al estilo de todo el vídeo.
+function valoresTexto(cual, plano) {
+  const v = E.pieza.video, est = estiloDe(v), caja = cual === 'gancho' && !!v.hablado?.asset;
+  const f = formatoDe(datoTexto('formato', cual, plano)) || {};
+  const fondoBase = caja ? (est.fondo || hexDe(E.ajustes.colores?.acento) || '#c0392b') : est.fondo;
+  const fondo = f.fondo === 'ninguno' ? '' : f.fondo || fondoBase;
+  const tamano = { gancho: caja ? 70 : 88, rotulo: 104, subs: TAMANOS_SUBTITULOS[est.tamano] }[cual];
+  const interlineado = caja ? 1.32 : { gancho: est.fondo ? 1.24 : 1.04, rotulo: est.fondo ? 1.22 : 1.04, subs: est.fondo ? 1.32 : 1.1 }[cual];
+  return {
+    f,
+    tamano: f.tamano ?? tamano, ancho: f.ancho ?? (caja ? 940 : 900), giro: f.giro ?? 0, letra: f.letra ?? 'moderna', peso: f.peso ?? 800,
+    cursiva: !!f.cursiva, mayusculas: !!f.mayusculas, alinear: f.alinear ?? 'center', espaciado: f.espaciado ?? -0.02, interlineado: f.interlineado ?? interlineado,
+    color: f.color ?? est.letra, enfasis: f.enfasis ?? (caja ? hexDe(E.ajustes.colores?.lila) ?? est.enfasis : est.enfasis), resalte: f.resalte ?? est.resalte,
+    fondo, contorno: f.contorno ?? '', sombra: f.sombra ?? (f.fondo === 'ninguno' || !fondo),
+  };
+}
+// Un cambio en el formato del texto elegido (null o '' quita ese dato y vuelve al estilo de todo el vídeo).
+function cambiarFormato(cambios, { pintar = false } = {}) {
+  if (!R.sel) return;
+  const { cual, plano } = R.sel;
+  if (Date.now() - (R.histTexto || 0) > 1200) guardarHistorial();
+  R.histTexto = Date.now();
+  const el = textoElegido();
+  // El ancho solo vale con el texto en su sitio: si aún no lo tiene, se queda donde está.
+  if (cambios.ancho != null && !datoTexto('posicion', cual, plano)) {
+    const p = el ? posicionDe(centroDe(el)) : { x: 50, y: 50 };
+    guardarDato('posicion', cual, plano, p);
+    if (el) ponerSitio(el, p);
+  }
+  const f = formatoDe({ ...(formatoDe(datoTexto('formato', cual, plano)) || {}), ...cambios });
+  guardarDato('formato', cual, plano, f);
+  if (el) ponerFormato(el, f);
+  pintarMarco();
+  programarRevision();
+  cambioVideo({ pantalla: false });
+  if (pintar) pintarEditorTexto();
+  else actualizarAvisosFormato();
+}
+function empezarAsa(e, asa) {
+  e.preventDefault();
+  e.stopPropagation();
+  const el = textoElegido();
+  if (!el || !R.sel) return;
+  if (R.play) pararVideo();
+  const { cual, plano } = R.sel;
+  const tipo = asa.dataset.asa;
+  const pr = $('#pantalla').getBoundingClientRect(), k = pr.width / 1080;
+  const er = el.getBoundingClientRect();
+  const cx = er.left + er.width / 2, cy = er.top + er.height / 2;
+  const val = valoresTexto(cual, plano);
+  const tam0 = parseFloat(getComputedStyle(el).fontSize) || val.tamano, ancho0 = el.offsetWidth || val.ancho, giro0 = val.giro;
+  const d0 = Math.hypot(e.clientX - cx, e.clientY - cy) || 1;
+  const marco = $('#marco'), dato = $('#marco-dato');
+  marco.classList.add('cambiando');
+  asa.setPointerCapture?.(e.pointerId);
+  R.histTexto = 0;
+  const mover = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    let cambios;
+    if (tipo === 'esquina') {
+      const s = Math.hypot(ev.clientX - cx, ev.clientY - cy) / d0;
+      cambios = { tamano: Math.round(dentro(tam0 * s, ...FORMATO.tamano)) };
+      dato.textContent = `${cambios.tamano} px`;
+    } else if (tipo === 'giro') {
+      let a = Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI + 90;
+      if (a > 180) a -= 360;
+      for (const recto of [-180, -90, 0, 90, 180]) if (Math.abs(a - recto) < 4) a = recto;
+      cambios = { giro: Math.round(a) };
+      dato.textContent = `${Math.round(a)}°`;
+    } else {
+      const r = giro0 * Math.PI / 180;
+      const avance = ((ev.clientX - e.clientX) * Math.cos(r) + (ev.clientY - e.clientY) * Math.sin(r)) / k;
+      cambios = { ancho: Math.round(dentro(ancho0 + (tipo === 'ld' ? 2 : -2) * avance, ...FORMATO.ancho)) };
+      dato.textContent = `${cambios.ancho} px de ancho`;
+    }
+    cambiarFormato(cambios);
+  };
+  const soltar = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    asa.removeEventListener('pointermove', mover);
+    asa.removeEventListener('pointerup', soltar);
+    asa.removeEventListener('pointercancel', soltar);
+    marco.classList.remove('cambiando');
+    pintarEditorTexto();
+    pintarPanelVideo();
+  };
+  asa.addEventListener('pointermove', mover);
+  asa.addEventListener('pointerup', soltar);
+  asa.addEventListener('pointercancel', soltar);
+}
+function avisosFormato(cual, plano) {
+  const val = valoresTexto(cual, plano);
+  const avisos = [];
+  if (val.tamano < 44) avisos.push('Es muy pequeño para leerlo en el móvil: súbelo por lo menos a 44 px.');
+  const sobre = val.fondo || null;
+  if (sobre && contraste(val.color, sobre) < 4.5) avisos.push('Las letras casi no se leen sobre esa caja: cambia el color de la letra o de la caja.');
+  if (!sobre && !val.contorno && luz(val.color) < 0.4) avisos.push('Las letras oscuras se pierden sobre el vídeo: ponles una caja clara o un contorno claro.');
+  if (!sobre && !val.contorno && !val.sombra && luz(val.color) > 0.6) avisos.push('Sin sombra ni caja, las letras claras se pierden sobre un fondo claro: ponles sombra, caja o contorno.');
+  if (cual === 'subs' && contraste(val.resalte, sobre || '#000000') < 3) avisos.push('La palabra que se está diciendo no destaca: elige otro color para ella.');
+  if (Math.abs(val.giro) > 25) avisos.push('Muy torcido cuesta leerlo: mejor poco giro (hasta unos 15°).');
+  return avisos;
+}
+function actualizarAvisosFormato() {
+  const lista = $('#avisos-formato');
+  if (lista && R.sel) lista.replaceChildren(...avisosFormato(R.sel.cual, R.sel.plano).map((a) => h('li', { class: 'grave' }, a)));
+}
+function pintarEditorTexto() {
+  const caja = $('#editor-texto');
+  if (!caja) return;
+  const v = E.pieza.video;
+  if (R.sel && ((R.sel.cual === 'rotulo' && !v.medios[R.sel.plano]?.texto) || (R.sel.cual === 'subs' && !$('#v-subs')) || (R.sel.cual === 'gancho' && !ganchoVisto(v)))) R.sel = null;
+  if (!R.sel) {
+    caja.replaceChildren(h('p', { class: 'ayuda vacio' }, 'Toca un texto en la vista previa para cambiarlo: letra, tamaño, color, caja, giro… Arrástralo para moverlo.'));
+    return;
+  }
+  const { cual, plano } = R.sel;
+  const val = valoresTexto(cual, plano);
+  const c = E.ajustes.colores || {};
+  const paleta = [...new Set(['#ffffff', '#000000', c.lila, c.acentoClaro, c.acento, c.estructura, '#ffe45e']
+    .filter((x) => /^#[0-9a-f]{6}$/i.test(x || '')).map((x) => x.toLowerCase()))];
+  const nombre = cual === 'gancho' ? (ganchoActivo() ? `Gancho ${'BCD'[ganchoActivo() - 1]}` : 'Gancho') : cual === 'rotulo' ? `Texto del plano ${plano + 1}` : 'Subtítulos';
+  const deslizador = (etiqueta, campo, min, max, paso, mostrarValor) => {
+    const salida = h('output', null, mostrarValor(val[campo]));
+    return h('label', { class: 'deslizador' }, etiqueta,
+      h('input', { type: 'range', min, max, step: paso, value: val[campo], 'aria-label': etiqueta,
+        oninput: (e) => { const n = Number(e.target.value); salida.textContent = mostrarValor(n); cambiarFormato({ [campo]: n }); },
+        onchange: () => pintarPanelVideo() }),
+      salida);
+  };
+  const filaColor = (etiqueta, campo, sin) => h('div', { class: 'campo' }, h('span', null, etiqueta), h('div', { class: 'muestras' },
+    sin ? h('button', { type: 'button', class: 'muestra sin' + (!val[campo] ? ' activa' : ''), title: sin, 'aria-label': sin,
+      onclick: () => cambiarFormato({ [campo]: campo === 'fondo' ? 'ninguno' : null }, { pintar: true }) }) : null,
+    paleta.map((x) => h('button', { type: 'button', class: 'muestra' + (val[campo] === x ? ' activa' : ''), style: `background: ${x};`, title: x, 'aria-label': `${etiqueta}: ${x}`,
+      onclick: () => cambiarFormato({ [campo]: x }, { pintar: true }) })),
+    h('input', { type: 'color', value: val[campo] || '#000000', title: 'Otro color', 'aria-label': `${etiqueta}: otro color`,
+      oninput: (e) => cambiarFormato({ [campo]: e.target.value }), onchange: () => pintarEditorTexto() })));
+  const boton = (texto, activo, cambios, extra = {}) => h('button', { type: 'button', class: 'btn peq' + (activo ? ' activo' : ''), 'aria-pressed': activo ? 'true' : 'false',
+    onclick: () => cambiarFormato(cambios, { pintar: true }), ...extra }, texto);
+  // El texto en sí (los subtítulos salen de lo que dice la voz).
+  let campoTexto = null;
+  if (cual === 'gancho') {
+    const g = ganchoActivo();
+    campoTexto = h('label', { class: 'campo' }, 'Texto',
+      h('textarea', { rows: 2, value: g ? v.ganchos[g - 1] : v.gancho || '',
+        oninput: (e) => { if (g) v.ganchos[g - 1] = e.target.value; else v.gancho = e.target.value; pintarGancho(); cambioVideo({ pantalla: false }); },
+        onchange: () => pintarPanelVideo() }));
+  } else if (cual === 'rotulo') {
+    campoTexto = h('label', { class: 'campo' }, 'Texto',
+      h('textarea', { rows: 2, value: v.medios[plano].texto || '',
+        oninput: (e) => { v.medios[plano].texto = e.target.value; if ($('#v-rotulo')) $('#v-rotulo').dataset.de = ''; cambioVideo({ pantalla: false }); },
+        onchange: () => pintarPanelVideo() }));
+  }
+  const conTexto = v.medios.filter((m) => m.texto).length;
+  caja.replaceChildren(...[
+    h('div', { class: 'cabeza' }, h('strong', null, nombre),
+      h('button', { type: 'button', class: 'btn peq', onclick: () => verParaMover(cual, plano) }, 'Verlo'),
+      h('button', { type: 'button', class: 'btn peq', 'aria-label': 'Cerrar', onclick: () => seleccionar(null) }, '✕')),
+    campoTexto,
+    cual === 'subs' ? h('p', { class: 'ayuda vacio' }, 'Los subtítulos salen de lo que dices: si una palabra está mal, corrígela en «Voz».') : null,
+    cual !== 'subs' ? h('p', { class: 'ayuda vacio' }, 'La palabra entre *asteriscos* sale en cursiva y con su color.') : null,
+    h('div', { class: 'campo' }, h('span', null, 'Letra'), h('div', { class: 'letras' }, LETRAS_VIDEO.map((l) =>
+      h('button', { type: 'button', class: 'btn' + (val.letra === l.id ? ' activo' : ''), 'aria-pressed': val.letra === l.id ? 'true' : 'false',
+        onclick: () => cambiarFormato({ letra: l.id === 'moderna' ? null : l.id }, { pintar: true }) },
+        h('b', { style: `font-family: ${l.familia};` }, 'Aa'), l.nombre)))),
+    h('div', { class: 'campo' }, h('span', null, 'Grosor'), h('div', { class: 'fila' }, PESOS.map(([p, n]) => boton(n, val.peso === p, { peso: p === 800 ? null : p })))),
+    h('div', { class: 'fila' },
+      boton(h('i', null, 'Cursiva'), val.cursiva, { cursiva: val.cursiva ? null : true }),
+      boton('MAYÚSCULAS', val.mayusculas, { mayusculas: val.mayusculas ? null : true }),
+      ...[['left', '⯇ Izquierda'], ['center', 'Centro'], ['right', 'Derecha ⯈']].map(([a, n]) => boton(n, val.alinear === a, { alinear: a === 'center' ? null : a }))),
+    deslizador('Tamaño', 'tamano', FORMATO.tamano[0], FORMATO.tamano[1], 1, (n) => `${n} px`),
+    deslizador('Ancho', 'ancho', FORMATO.ancho[0], FORMATO.ancho[1], 10, (n) => `${n} px`),
+    deslizador('Giro', 'giro', -45, 45, 1, (n) => `${n}°`),
+    h('div', { class: 'fila' },
+      boton('Recto', !val.giro, { giro: null }), boton('↺ 5°', false, { giro: val.giro - 5 }), boton('↻ 5°', false, { giro: val.giro + 5 }),
+      boton('Vuelta (90°)', val.giro === 90 || val.giro === -90, { giro: val.giro === 90 ? -90 : 90 })),
+    deslizador('Entre letras', 'espaciado', FORMATO.espaciado[0], FORMATO.espaciado[1], 0.01, (n) => `${String(r2(n)).replace('.', ',')} em`),
+    deslizador('Entre líneas', 'interlineado', FORMATO.interlineado[0], FORMATO.interlineado[1], 0.02, (n) => String(r2(n)).replace('.', ',')),
+    filaColor('Color de las letras', 'color'),
+    cual !== 'subs' ? filaColor('Palabra en cursiva (*así*)', 'enfasis') : filaColor('Palabra que se está diciendo', 'resalte'),
+    filaColor('Caja detrás', 'fondo', 'Sin caja'),
+    filaColor('Contorno de las letras', 'contorno', 'Sin contorno'),
+    h('div', { class: 'fila' }, h('span', { class: 'ayuda' }, 'Sombra:'), boton('Con sombra', val.sombra, { sombra: true }), boton('Sin sombra', !val.sombra, { sombra: false })),
+    h('ul', { class: 'avisos', id: 'avisos-formato' }, avisosFormato(cual, plano).map((a) => h('li', { class: 'grave' }, a))),
+    h('div', { class: 'fila' },
+      datoPropio('formato', cual, plano) ? h('button', { type: 'button', class: 'btn peq', onclick: () => {
+        guardarHistorial(); guardarDato('formato', cual, plano, null); R.histTexto = 0;
+        const el = textoElegido(); if (el) aplicarTexto(el);
+        if ($('#v-rotulo')) $('#v-rotulo').dataset.de = '';
+        pintarMarco(); programarRevision(); cambioVideo({ pantalla: false, panel: true }); pintarEditorTexto();
+      } }, cual === 'gancho' && ganchoActivo() ? 'Igual que el gancho principal' : 'Quitar los cambios') : null,
+      tieneSitio(cual, plano) ? h('button', { type: 'button', class: 'btn peq', onclick: () => { volverASuSitio(cual, plano); pintarEditorTexto(); } }, 'Volver a su sitio') : null,
+      cual === 'rotulo' && conTexto > 1 ? h('button', { type: 'button', class: 'btn peq', onclick: () => {
+        guardarHistorial();
+        const f = datoPropio('formato', cual, plano);
+        for (const m of v.medios) if (m.texto) { if (f) m.formato = { ...f }; else delete m.formato; }
+        if ($('#v-rotulo')) $('#v-rotulo').dataset.de = '';
+        cambioVideo({ pantalla: false, panel: true });
+        nota(`Este formato está ya en los textos de los ${conTexto} planos.`);
+      } }, 'Usar en todos los planos') : null),
+    h('p', { class: 'ayuda vacio' }, 'En la vista previa: arrastra el texto para moverlo, las esquinas para agrandarlo, los lados para cambiar su ancho y ↻ para girarlo.')].filter(Boolean));
 }
 
 // ---------- Avisos de los textos, en directo: si se salen de la pantalla, si quedan bajo los botones de Instagram y
@@ -2585,9 +2906,10 @@ function botonesSitio(cual, plano, ayuda) {
   return h('div', { style: 'display: grid; gap: 6px' },
     ayuda ? h('p', { class: 'ayuda' }, ayuda) : null,
     h('div', { class: 'fila' },
-      h('button', { type: 'button', class: 'btn peq', onclick: () => verParaMover(cual, plano) }, cual === 'subs' ? 'Ver para moverlos' : 'Ver para moverlo'),
+      h('button', { type: 'button', class: 'btn peq', onclick: () => verParaMover(cual, plano) }, cual === 'subs' ? 'Verlos y cambiarlos' : 'Verlo y cambiarlo'),
       sitio ? h('button', { type: 'button', class: 'btn peq', onclick: () => volverASuSitio(cual, plano) }, 'Volver a su sitio') : null,
-      sitio ? h('span', { class: 'ayuda' }, `Movido (${String(sitio.x).replace('.', ',')} % · ${String(sitio.y).replace('.', ',')} %)`) : null));
+      sitio ? h('span', { class: 'ayuda' }, `Movido (${String(sitio.x).replace('.', ',')} % · ${String(sitio.y).replace('.', ',')} %)`) : null,
+      datoPropio('formato', cual, plano) ? h('span', { class: 'ayuda' }, 'Con su propio formato') : null));
 }
 function seccionLetras(v) {
   const est = estiloDe(v);
@@ -2622,7 +2944,7 @@ function seccionLetras(v) {
       v.posicionSubtitulos ? h('span', { class: 'ayuda' }, 'o donde los has puesto') : null),
       botonesSitio('subs', 0, 'O arrástralos en la vista previa: van en ese sitio todo el vídeo.')) : null,
     avisos.length ? h('ul', { class: 'avisos' }, avisos.map((a) => h('li', { class: 'grave' }, a))) : null,
-    h('p', { class: 'ayuda' }, 'Los colores y la caja valen para el gancho, los textos y los subtítulos de este vídeo.'));
+    h('p', { class: 'ayuda' }, 'Los colores y la caja valen para el gancho, los textos y los subtítulos de este vídeo. Para cambiar uno solo (letra, tamaño, color, giro…), tócalo en la vista previa.'));
 }
 function elegirToma() {
   const v = E.pieza.video;
