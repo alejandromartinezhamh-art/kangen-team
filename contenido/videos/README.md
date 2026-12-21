@@ -71,6 +71,7 @@ prueba** (en Instagram, al compartir: Opciones avanzadas → «Reel de prueba»;
 | `ganchos` | Los ganchos de prueba (B, C, D…): un texto, o `{ "texto": "…", "hablado": "gancho-b.mov" }` si ese gancho se dice a cámara (sustituye a su primera frase) |
 | `medios[].en` | Solo en hablado: el segundo de **la toma sin recortar** en el que sale ese plano encima (`toma` si hay varias). Dura `segundos` (3 si no se dice) o lo que tarde en leerse su `texto` |
 | `tipo` | Opcional: `hablado`, `voz` o `rotulos`. Si no se dice, sale de lo que haya |
+| `posicionGancho`, `posicionSubtitulos`, `medios[].posicion`, `ganchos[].posicion` | Opcional: `{ "x": 50, "y": 72 }`, dónde va el **centro** de ese texto en % de la pantalla (los escribe el estudio al arrastrarlos). Los subtítulos tienen un sitio para todo el vídeo; un gancho de prueba sin el suyo va donde el principal. Sin posición, cada texto va en su sitio de siempre (y los subtítulos, donde diga `estilo.posicion`) |
 
 **Quitar frases de la voz** (nota de voz). En `transcripcion.json` (lo escribe la primera vez que monta un vídeo con voz), cada
 palabra puede llevar `"fuera": true`: se quita de la voz y de los subtítulos, con un respiro corto entre lo de antes y
@@ -126,6 +127,9 @@ el aspecto, sin pedírselo a Claude:
 - **Letras**: cuatro estilos rápidos (Limpio, Caja oscura, Tu color, Caja blanca) y, uno a uno, el color de las letras,
   el de la palabra que se está diciendo, el de la palabra en cursiva y la caja; el tamaño y la altura de los
   subtítulos. Avisa si un color no se lee.
+- **Dónde va cada texto**: el gancho, el texto de cada plano y los subtítulos se arrastran en la vista previa (ratón o
+  dedo). Avisa si queda debajo de los botones de Instagram y TikTok (los 250 px de arriba, los 420 de abajo y la
+  columna de la derecha), si tapa una cara o si se sale; «Volver a su sitio» lo deja como estaba.
 
 Se ve y se oye en marcha tal cual saldrá (la voz ya recortada y a su velocidad) y avisa si un texto no da tiempo a
 leerse o si un clip se acaba antes. Lo que guarda es lo mismo que `pieza.json`: `npm run estudio -- preparar` lo

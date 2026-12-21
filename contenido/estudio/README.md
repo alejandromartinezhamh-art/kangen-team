@@ -23,6 +23,14 @@ cambian sin otra herramienta:
     frases repetidas lo hace `npm run video` al generarlo. A cámara no hay nota de voz ni velocidad: las letras sí.
   - **Ganchos de prueba**: hasta tres ganchos más (B, C y D) para los Reels de prueba, con «Ver con: A B C D» para ver
     el principio con cada uno. Avisa si uno es igual que el principal o no da tiempo a leerse.
+  - **Mover los textos**: el gancho (y cada gancho de prueba), el texto de cada plano y los subtítulos se arrastran con
+    el ratón o con el dedo en la vista previa y se quedan donde se suelten (con el teclado, las flechas lo mueven medio
+    punto; con Mayúsculas, dos). «Ver para moverlo», junto a cada texto del panel, lleva la vista previa al momento en
+    que se ve. Los subtítulos tienen un sitio para todo el vídeo; el gancho, cada gancho de prueba y cada texto de plano,
+    el suyo. Se pegan suavemente al centro y a los bordes de la zona segura. Mientras se arrastra se ven las zonas de los
+    botones de Instagram y TikTok y las caras, y avisa en directo si el texto queda debajo de los botones, tapa una cara
+    (de una foto, de un clip o de su toma a cámara) o se sale de la pantalla. «Volver a su sitio» lo deja como estaba;
+    «Abajo» y «En el centro» de Letras siguen siendo el atajo para los subtítulos.
 - **Galería por tipos**: cada foto o clip puede llevar un tipo (A cámara, Café y casa, Portátil y trabajo, Caminando,
   En el coche, Calle y paisaje, Detalles, Con el equipo). Arriba se filtra por tipo; «Clasificar» pone el tipo a
   cada una de un vistazo.
@@ -111,9 +119,11 @@ las imágenes no usan ninguna etiqueta con guion, así que todas las que lo llev
    video, nota, estado: "borrador", notion }`. `slides` es el HTML de cada `<section class="slide …">` con las fotos como
    `src="/_blob/<id>" data-foto="<id>"`; `video` es `{ gancho, ganchos: [B, C, D], velocidad, estilo, hablado: { asset, nombre,
    duracion }, voz: { asset, nombre, duracion, desde, hasta, pausas, palabras, tramos }, medios: [{ asset, desde,
-   segundos, texto, en }] }`, lo mismo que `pieza.json` de
+   segundos, texto, en, posicion }], posicionGancho, posicionesGanchos: [B, C, D], posicionSubtitulos }`, lo mismo que `pieza.json` de
    `npm run video` (`palabras` es la transcripción, con `fuera: true` en las frases quitadas; `tramos`, los trozos de
-   la voz que se quedan, los calcula el estudio; `hablado` y `en`, solo si habla a cámara).
+   la voz que se quedan, los calcula el estudio; `hablado` y `en`, solo si habla a cámara; cada `posicion…` es
+   `{ x, y }`, el centro del texto en % de la pantalla, solo si se ha movido; un gancho de prueba sin la suya va donde
+   el principal).
 6. En Pendientes, en la pestaña de Alejandro: compartir el estudio con esa persona como Editor.
 
 ## Procesar los estudios (Claude: la tarea programada y cada sesión con el repositorio)

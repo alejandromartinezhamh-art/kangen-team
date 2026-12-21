@@ -143,13 +143,19 @@ function preparar(exportada, carpeta) {
 
   if (pieza.formato === 'video') {
     const v = pieza.video ?? {};
-    const pruebas = (v.ganchos ?? []).map((g) => String(g ?? '').trim()).filter(Boolean);
+    // Los ganchos de prueba con su sitio, si se han movido (si no, van donde el principal).
+    const pruebas = (v.ganchos ?? []).map((g, i) => {
+      const texto = String(g ?? '').trim();
+      return v.posicionesGanchos?.[i] ? { texto, posicion: v.posicionesGanchos[i] } : texto;
+    }).filter((g) => (g.texto ?? g));
     // Si habla a cámara, el sonido es el de su toma: la nota de voz no se usa.
     const voz = v.voz?.asset && !v.hablado?.asset ? archivo(v.voz.asset) : null;
     const salida = {
       persona: ajustes.clave ?? pieza.persona,
       ...(v.hablado?.asset ? { hablado: archivo(v.hablado.asset) } : {}),
       ...(v.gancho ? { gancho: v.gancho } : {}),
+      ...(v.posicionGancho ? { posicionGancho: v.posicionGancho } : {}),
+      ...(v.posicionSubtitulos ? { posicionSubtitulos: v.posicionSubtitulos } : {}),
       ...(pruebas.length ? { ganchos: pruebas } : {}),
       ...(voz ? { voz } : {}),
       ...(v.velocidad && v.velocidad !== 1 ? { velocidad: v.velocidad } : {}),
@@ -164,6 +170,7 @@ function preparar(exportada, carpeta) {
         ...(m.desde ? { desde: m.desde } : {}),
         ...(m.segundos ? { segundos: m.segundos } : {}),
         ...(m.texto ? { texto: m.texto } : {}),
+        ...(m.texto && m.posicion ? { posicion: m.posicion } : {}),
       })),
     };
     writeFileSync(path.join(carpeta, 'pieza.json'), JSON.stringify(salida, null, 2));

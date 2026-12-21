@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <title>Estudio de contenido</title>
+<meta name="claude:search" content="Estudio de contenido para redes: una galería de fotos y clips, un editor de carruseles que se ven tal cual saldrán y un montador de vídeos verticales con voz, subtítulos y textos que se arrastran en la vista previa. Avisa de caras cortadas o tapadas y de textos bajo los botones de Instagram y TikTok. Parecido a un editor tipo Canva o CapCut sencillo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,10 +160,6 @@
   .pantalla .escala { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; font-family: 'Inter Tight', system-ui, sans-serif; color: #fff; }
   .pantalla .medio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 1; }
   .pantalla .persona { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-  /* A cámara, el gancho va en una caja de color (como en scripts/video.mjs). Más específico que los textos del vídeo. */
-  .pantalla .texto.caja { top: 270px; left: 70px; right: 70px; font-size: 70px; line-height: 1.32; text-shadow: none; }
-  .pantalla .texto.caja .linea { background: var(--acento-caja, #c0392b); padding: .06em .26em; border-radius: 14px;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .pantalla .velo-v { position: absolute; inset: 0; z-index: 2;
     background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,.62) 78%, rgba(0,0,0,.7) 100%); }
   /* Gancho, rótulos y subtítulos: los estilos salen de scripts/montaje-video.mjs (los mismos que el vídeo final). */
@@ -170,9 +167,25 @@
   .pantalla .cue .dicha { color: var(--resalte); }
   .pantalla .cue.ejemplo::before { content: 'Ejemplo'; position: absolute; left: 50%; top: -64px; translate: -50% 0; font: 700 30px/1 'Inter Tight', sans-serif;
     letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.6); padding: 10px 18px; border-radius: 999px; text-shadow: none; }
-  .pantalla .zonas { position: absolute; inset: 0; z-index: 4; pointer-events: none; display: none; }
-  .pantalla.con-zonas .zonas { display: block; }
-  .pantalla .zonas div { position: absolute; left: 0; right: 0; background: rgba(239, 68, 68, .25); border: 3px dashed rgba(239, 68, 68, .7); }
+  .pantalla .zonas, .pantalla .caras-v { position: absolute; inset: 0; z-index: 4; pointer-events: none; display: none; }
+  .pantalla.con-zonas .zonas, .pantalla.moviendo .zonas, .pantalla.con-zonas .caras-v, .pantalla.moviendo .caras-v { display: block; }
+  .pantalla .zonas div { position: absolute; background: rgba(239, 68, 68, .25); border: 3px dashed rgba(239, 68, 68, .7); }
+  .pantalla .caras-v div { position: absolute; border: 5px solid rgba(34, 197, 94, .9); border-radius: 40%; }
+  /* Los textos se arrastran con el ratón o el dedo (o se mueven con las flechas): solo el que se ve en ese momento. */
+  .pantalla .texto { pointer-events: none; }
+  .pantalla .texto.visible { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .pantalla .texto.visible:hover, .pantalla .texto.visible:focus-visible { outline: 4px dashed rgba(255, 255, 255, .75); outline-offset: 12px; }
+  .pantalla .texto.arrastrando { cursor: grabbing; transition: none; outline: 4px solid #fff; outline-offset: 12px; }
+  .pantalla .texto.visible.choca { outline: 6px dashed #ef4444; outline-offset: 12px; }
+  .pantalla .texto.senalado { animation: senalar 1.4s ease 1; }
+  @keyframes senalar { 0%, 100% { outline: 0 solid transparent; outline-offset: 12px; } 25%, 75% { outline: 8px solid #fff; outline-offset: 18px; } }
+  .pantalla .guia { position: absolute; z-index: 5; background: #22d3ee; pointer-events: none; display: none; }
+  .pantalla .guia.v { top: 0; bottom: 0; width: 5px; margin-left: -2px; }
+  .pantalla .guia.h { left: 0; right: 0; height: 5px; margin-top: -2px; }
+  .pantalla .guia.ver { display: block; }
+  #avisos-textos { width: 100%; max-width: 340px; margin: 0; }
+  #avisos-textos:empty { display: none; }
+  #avisos-textos .btn { margin-left: 6px; }
   .pantalla .sin-medios { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 120px; font-size: 54px; color: rgba(255,255,255,.7); }
   .mandos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
   .tiempo { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--suave); min-width: 96px; text-align: center; }
@@ -1772,16 +1785,23 @@ function tiempos(v) {
   for (const m of medios) {
     m.minimo = m.texto ? r2(lectura(m.texto) + 0.3) : 0;
     m.seg = Number(m.segundos) || 0;
-    if (m.texto && !conVoz && m.seg < m.minimo) { m.alargado = !!m.seg; m.seg = m.minimo; }
+    // Como npm run video: sin voz, un texto que no da tiempo a leer en su plano (3 s si no se dice) lo alarga.
+    if (m.texto && !conVoz && (m.seg || 3) < m.minimo) { m.alargado = !!m.seg; m.seg = m.minimo; }
   }
   const fijos = medios.reduce((n, m) => n + m.seg, 0);
   const libres = medios.filter((m) => !m.seg).length;
-  const total = r2(conVoz ? mapa.total + 0.8 : fijos + libres * (3 / vel)) || 0;
+  const total = r2(conVoz ? mapa.total + 0.6 : fijos + libres * (3 / vel)) || 0;
   const reparto = libres ? Math.max(1.5, (total - fijos) / libres) : 0;
   let t = 0;
+  // Sin voz, el gancho y el primer texto están a la vez en pantalla: el primer plano dura lo que se tarda en leer los dos
+  // (con el gancho de prueba más largo).
+  const primero = medios[0]?.texto || '';
+  const minimoGancho = conVoz ? 0 : Math.max(0, ...[v?.gancho, ...(v?.ganchos || [])].map((g) => String(g || '').trim())
+    .filter(Boolean).map((g) => lectura(`${g} ${primero}`) + 0.4));
   medios.forEach((m, i) => {
     m.inicio = r2(t);
     m.dura = r2(i === medios.length - 1 ? Math.max(1, total - t) : (m.seg || reparto));
+    if (i === 0) m.dura = r2(Math.max(m.dura, minimoGancho));
     t += m.dura;
     const doc = E.fotos.get(m.asset);
     m.avisos = [];
@@ -1830,12 +1850,13 @@ function pintarVideo() {
   recalcularVoz();
   $('#vista').replaceChildren(h('div', { class: 'zona-video' },
     h('div', { class: 'mesa-video' },
-      h('div', { class: 'pantalla', id: 'pantalla' }),
+      h('div', { class: 'pantalla', id: 'pantalla', onpointerdown: empezarArrastre, onkeydown: teclaTexto }),
       h('div', { class: 'mandos' },
         h('button', { type: 'button', class: 'btn primario', id: 'btn-play', onclick: alternarVideo }, '▶ Ver'),
         h('span', { class: 'tiempo', id: 'tiempo' }, '0:00 / 0:00'),
         h('button', { type: 'button', class: 'btn peq', onclick: () => $('#pantalla').classList.toggle('con-zonas') }, 'Zonas que tapa la red'),
         h('button', { type: 'button', class: 'btn peq', id: 'btn-deshacer', disabled: !E.historial.length, onclick: deshacer }, 'Deshacer')),
+      h('ul', { class: 'avisos', id: 'avisos-textos', 'aria-live': 'polite' }),
       h('div', { class: 'linea-tiempo', id: 'linea' })),
     h('aside', { class: 'panel', id: 'panel-video' })));
   montarPantalla();
@@ -1855,25 +1876,27 @@ function montarPantalla() {
   R.els = R.T.medios.map((m) => {
     const doc = E.fotos.get(m.asset);
     if (doc?.tipo === 'video') return h('video', { class: 'medio', src: blob(m.asset), muted: true, playsinline: true, preload: 'auto' });
-    let origen = '50% 45%';
-    if (doc?.caras?.length && doc.ancho) {
-      const cx = doc.caras.reduce((s, c) => s + (c.l + c.r) / 2, 0) / doc.caras.length, cy = doc.caras.reduce((s, c) => s + (c.t + c.b) / 2, 0) / doc.caras.length;
-      origen = `${(cx / doc.ancho * 100).toFixed(0)}% ${(cy / doc.alto * 100).toFixed(0)}%`;
-    }
-    return h('img', { class: 'medio', src: blob(m.asset), alt: '', style: `object-position: ${origen}; transform-origin: ${origen};` });
+    // Cortada como en el vídeo final (scripts/montaje-video.mjs): la cara centrada y a un tercio de altura.
+    if (!doc?.ancho || !doc?.alto) return h('img', { class: 'medio', src: blob(m.asset), alt: '', style: 'object-position: 50% 45%; transform-origin: 50% 45%;' });
+    const e = encuadreFoto(doc);
+    return h('img', { class: 'medio', src: blob(m.asset), alt: '', style: `object-position: ${-e.x}px ${-e.y}px; transform-origin: ${e.origen};` });
   });
   for (const el of R.els) if (el.tagName === 'VIDEO') el.muted = true;
-  const subs = R.T.conVoz && est.subtitulos ? h('div', { class: 'texto cue' + (R.subs.length ? '' : ' ejemplo'), id: 'v-subs' }) : null;
-  const escala = h('div', { class: 'escala', style: `transform: scale(${k}); --resalte: ${est.resalte}; --acento-caja: ${est.fondo || E.ajustes.colores?.acento || '#c0392b'};` },
-    h('style', null, cssTextosVideo(est, '.pantalla ')),
+  const subs = R.T.conVoz && est.subtitulos ? h('div', { class: 'texto cue' + (R.subs.length ? '' : ' ejemplo'), id: 'v-subs', 'data-cual': 'subs' }) : null;
+  if (subs) ponerSitio(subs, v.posicionSubtitulos);
+  const colores = { acento: E.ajustes.colores?.acento, superficie: E.ajustes.colores?.lila };
+  const escala = h('div', { class: 'escala', style: `transform: scale(${k}); --resalte: ${est.resalte};` },
+    h('style', null, cssTextosVideo(est, '.pantalla ', colores)),
     persona,
     ...R.els,
     R.els.length || persona ? null : h('div', { class: 'sin-medios' }, 'Añade planos (fotos o clips) en el panel →'),
     h('div', { class: 'velo-v' }),
-    h('div', { class: 'texto ' + (persona ? 'caja' : 'gancho'), id: 'v-gancho' }),
-    h('div', { class: 'texto rotulo', id: 'v-rotulo' }),
+    h('div', { class: 'texto ' + (persona ? 'caja' : 'gancho'), id: 'v-gancho', 'data-cual': 'gancho' }),
+    h('div', { class: 'texto rotulo', id: 'v-rotulo', 'data-cual': 'rotulo' }),
     subs,
-    h('div', { class: 'zonas' }, h('div', { style: 'top: 0; height: 250px' }), h('div', { style: 'bottom: 0; height: 420px' })));
+    h('div', { class: 'caras-v', id: 'v-caras' }),
+    h('div', { class: 'zonas' }, ZONAS_RED.map((z) => h('div', { style: `left: ${z.l}px; top: ${z.t}px; width: ${z.r - z.l}px; height: ${z.b - z.t}px;` }))),
+    h('div', { class: 'guia v', id: 'guia-v' }), h('div', { class: 'guia h', id: 'guia-h' }));
   // A cámara, el sonido es el de su toma: la nota de voz no suena.
   const voz = v.voz?.asset && !persona ? h('audio', { id: 'v-voz', preload: 'auto', onerror: alFallarVoz }) : null;
   pantalla.replaceChildren(escala, ...(voz ? [voz] : []));
@@ -1889,6 +1912,7 @@ function pintarGancho() {
   if (!g) return;
   const texto = ganchoVisto(E.pieza.video);
   g.innerHTML = lineaHtml(texto);
+  ponerSitio(g, sitioGuardado('gancho'));
 }
 function pintarLinea() {
   const linea = $('#linea');
@@ -1940,14 +1964,15 @@ function instante(t, enMarcha) {
     }
   });
   const g = $('#v-gancho');
-  if (g) g.style.opacity = ganchoVisto(E.pieza.video) && t >= 0.05 && t < T.durGancho - 0.25 ? 1 : 0;
-  const activo = T.medios.find((m, i) => t >= m.inicio && (t < m.inicio + m.dura || (!T.hablado && i === T.medios.length - 1)));
+  if (g) mostrar(g, ganchoVisto(E.pieza.video) && t >= 0.05 && t < T.durGancho - 0.25);
+  const n = T.medios.findIndex((m, i) => t >= m.inicio && (t < m.inicio + m.dura || (!T.hablado && i === T.medios.length - 1)));
+  const activo = T.medios[n];
   const r = $('#v-rotulo');
-  if (r) {
+  if (r && !r.classList.contains('arrastrando')) {
     const visible = activo?.texto && t >= activo.inicio + 0.1 && t < Math.max(activo.inicio + 0.6, activo.inicio + activo.dura - 0.3);
-    const clave = `${activo?.inicio}|${activo?.texto}`;
-    if (visible && r.dataset.de !== clave) { r.innerHTML = lineaHtml(activo.texto); r.dataset.de = clave; }
-    r.style.opacity = visible ? 1 : 0;
+    const clave = `${n}|${activo?.inicio}|${activo?.texto}|${JSON.stringify(activo?.posicion ?? null)}`;
+    if (visible && r.dataset.de !== clave) { r.innerHTML = lineaHtml(activo.texto); r.dataset.de = clave; r.dataset.plano = n; ponerSitio(r, activo.posicion); }
+    mostrar(r, visible);
   }
   const persona = $('#v-persona');
   if (persona) {
@@ -1968,8 +1993,8 @@ function instante(t, enMarcha) {
       s.innerHTML = c ? `<span class="linea">${c.palabras.map((p, n) => `<span>${escapar(n === c.palabras.length - 1 ? p.text.replace(/[.,;:]+$/, '') : p.text)}</span>`).join('')}</span>` : '';
     }
     if (c) s.querySelectorAll('.linea > span').forEach((el, n) => { const p = c.palabras[n]; el.classList.toggle('dicha', t >= p.a && t < Math.max(p.b, p.a + 0.08)); });
-    s.style.opacity = c ? 1 : 0;
-  } else if (s) s.style.opacity = 1;
+    mostrar(s, !!c);
+  } else if (s) mostrar(s, true);
   // La voz: la ya recortada va de seguido; la original salta lo que se quita.
   const voz = $('#v-voz');
   if (voz && T.mapa) {
@@ -1981,6 +2006,8 @@ function instante(t, enMarcha) {
     for (const f of $$('#frases .frase')) f.classList.toggle('sonando', enMarcha && enVoz != null && enVoz >= Number(f.dataset.inicio) && enVoz <= Number(f.dataset.fin));
   }
   colocarCabezal();
+  // Parado, se mira si algún texto se sale, queda bajo los botones de la red o tapa una cara.
+  if (!enMarcha) programarRevision();
 }
 function alternarVideo() { R.play ? pararVideo() : verVideo(); }
 function verVideo() {
@@ -2056,6 +2083,236 @@ function actualizarAvisosPlanos() {
   pintarLinea();
 }
 
+// ---------- Mover los textos: se arrastran con el ratón o el dedo (o con las flechas) y se guardan en % de la pantalla
+// (scripts/montaje-video.mjs → «Dónde va cada texto»): los subtítulos, uno para todo el vídeo (posicionSubtitulos); el
+// gancho principal (posicionGancho) y cada uno de prueba (posicionesGanchos; si no tiene, va donde el principal); y el
+// texto de cada plano (medios[i].posicion). npm run video los pone en el mismo sitio.
+function mostrar(el, visible) {
+  visible = !!visible;
+  el.style.opacity = visible ? 1 : 0;
+  if (el.classList.contains('visible') !== visible) {
+    el.classList.toggle('visible', visible);
+    el.tabIndex = visible ? 0 : -1;
+    if (visible) el.setAttribute('aria-label', `${nombreTexto(el)}: arrástralo o muévelo con las flechas`);
+  }
+}
+function ponerSitio(el, p) {
+  const q = posicionDe(p);
+  el.classList.toggle('movido', !!q);
+  if (q) { el.style.setProperty('--x', q.x + '%'); el.style.setProperty('--y', q.y + '%'); }
+  else { el.style.removeProperty('--x'); el.style.removeProperty('--y'); }
+}
+// El gancho que se ve: 0 el principal, 1-3 uno de prueba (si está vacío, se ve el principal y se mueve ese).
+const ganchoActivo = () => (R.gancho && String(E.pieza.video?.ganchos?.[R.gancho - 1] || '').trim() ? R.gancho : 0);
+function nombreTexto(el) {
+  if (el.dataset.cual === 'gancho') return ganchoActivo() ? `El gancho ${'BCD'[ganchoActivo() - 1]}` : 'El gancho';
+  if (el.dataset.cual === 'rotulo') return `El texto del plano ${Number(el.dataset.plano) + 1}`;
+  return 'Los subtítulos';
+}
+function sitioGuardado(cual, plano) {
+  const v = E.pieza.video;
+  if (cual === 'gancho') return (ganchoActivo() ? v.posicionesGanchos?.[ganchoActivo() - 1] : null) ?? v.posicionGancho ?? null;
+  if (cual === 'rotulo') return v.medios[plano]?.posicion ?? null;
+  return v.posicionSubtitulos ?? null;
+}
+// ¿Tiene sitio propio? (un gancho de prueba sin el suyo sigue al principal)
+function tieneSitio(cual, plano) {
+  const v = E.pieza.video;
+  if (cual === 'gancho') return !!(ganchoActivo() ? v.posicionesGanchos?.[ganchoActivo() - 1] : v.posicionGancho);
+  return !!sitioGuardado(cual, plano);
+}
+function guardarSitio(cual, plano, p) {
+  const v = E.pieza.video;
+  const g = ganchoActivo();
+  if (cual === 'gancho' && g) {
+    v.posicionesGanchos = [0, 1, 2].map((k) => (k === g - 1 ? p : v.posicionesGanchos?.[k] ?? null));
+    if (v.posicionesGanchos.every((x) => !x)) delete v.posicionesGanchos;
+  } else {
+    const [obj, campo] = cual === 'gancho' ? [v, 'posicionGancho'] : cual === 'rotulo' ? [v.medios[plano], 'posicion'] : [v, 'posicionSubtitulos'];
+    if (!obj) return;
+    if (p) obj[campo] = p; else delete obj[campo];
+  }
+}
+function volverASuSitio(cual, plano) {
+  guardarHistorial();
+  guardarSitio(cual, plano, null);
+  const el = { gancho: '#v-gancho', rotulo: '#v-rotulo', subs: '#v-subs' }[cual];
+  if ($(el) && (cual !== 'rotulo' || Number($(el).dataset.plano) === plano)) ponerSitio($(el), cual === 'gancho' ? sitioGuardado('gancho') : null);
+  if ($('#v-rotulo')) $('#v-rotulo').dataset.de = '';
+  cambioVideo({ pantalla: false, panel: true });
+}
+// Lleva la vista previa a un momento en el que se ve ese texto, para poder moverlo, y lo señala.
+function verParaMover(cual, plano) {
+  pararVideo();
+  const T = R.T;
+  let t = 0.4;
+  if (cual === 'rotulo') t = (T.medios[plano]?.inicio ?? 0) + 0.5;
+  if (cual === 'subs' && R.subs.length) t = R.subs[0].inicio + 0.05;
+  buscar(t);
+  const el = $({ gancho: '#v-gancho', rotulo: '#v-rotulo', subs: '#v-subs' }[cual]);
+  if (!el) return;
+  el.classList.remove('senalado');
+  void el.offsetWidth;
+  el.classList.add('senalado');
+  // Que se vea entero y no debajo de la cabecera fija (en el móvil la vista previa no cabe entera).
+  const cab = $('.cab')?.getBoundingClientRect().bottom || 0;
+  const r = el.getBoundingClientRect();
+  if (r.top < cab + 12 || r.bottom > innerHeight - 12) window.scrollBy({ top: (r.top + r.bottom) / 2 - (cab + innerHeight) / 2, behavior: 'smooth' });
+}
+// El centro de un texto y su alto, en % de la pantalla.
+function centroDe(el) {
+  const pr = $('#pantalla').getBoundingClientRect(), er = el.getBoundingClientRect();
+  return { x: (er.left + er.width / 2 - pr.left) / pr.width * 100, y: (er.top + er.height / 2 - pr.top) / pr.height * 100, alto: er.height / pr.height * 100 };
+}
+// Se pega (sin forzar) al centro y a los bordes de la zona segura de arriba y de abajo.
+function pegar(x, y, alto, pr) {
+  const umbralX = 10 / pr.width * 100, umbralY = 10 / pr.height * 100;
+  const guias = [];
+  for (const gx of GUIAS.x) if (Math.abs(x - gx) < umbralX) { x = gx; guias.push(['v', gx]); }
+  const opciones = [...GUIAS.y.map((gy) => [gy, gy]), [GUIAS.arriba + alto / 2, GUIAS.arriba], [GUIAS.abajo - alto / 2, GUIAS.abajo]];
+  for (const [centro, linea] of opciones) if (Math.abs(y - centro) < umbralY) { y = centro; guias.push(['h', linea]); break; }
+  return { x, y, guias };
+}
+function pintarGuias(guias) {
+  const v = guias.find((g) => g[0] === 'v'), hz = guias.find((g) => g[0] === 'h');
+  const gv = $('#guia-v'), gh = $('#guia-h');
+  if (gv) { gv.classList.toggle('ver', !!v); if (v) gv.style.left = v[1] + '%'; }
+  if (gh) { gh.classList.toggle('ver', !!hz); if (hz) gh.style.top = hz[1] + '%'; }
+}
+function empezarArrastre(e) {
+  const el = e.target.closest?.('#pantalla .texto.visible');
+  if (!el || (e.button ?? 0) > 0) return;
+  e.preventDefault();
+  if (R.play) pararVideo();
+  el.focus({ preventScroll: true });
+  const pantalla = $('#pantalla');
+  const pr = pantalla.getBoundingClientRect();
+  const c = centroDe(el);
+  const A = { x0: e.clientX, y0: e.clientY, c, movido: false, sitio: null, cual: el.dataset.cual, plano: Number(el.dataset.plano) };
+  el.setPointerCapture?.(e.pointerId);
+  const mover = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    if (!A.movido && Math.hypot(ev.clientX - A.x0, ev.clientY - A.y0) < 4) return;
+    if (!A.movido) { A.movido = true; guardarHistorial(); el.classList.add('arrastrando'); pantalla.classList.add('moviendo'); }
+    const p = pegar(A.c.x + (ev.clientX - A.x0) / pr.width * 100, A.c.y + (ev.clientY - A.y0) / pr.height * 100, A.c.alto, pr);
+    A.sitio = posicionDe(p);
+    ponerSitio(el, A.sitio);
+    pintarGuias(p.guias);
+    revisarTextos();
+  };
+  const soltar = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    el.removeEventListener('pointermove', mover);
+    el.removeEventListener('pointerup', soltar);
+    el.removeEventListener('pointercancel', soltar);
+    el.classList.remove('arrastrando');
+    pantalla.classList.remove('moviendo');
+    pintarGuias([]);
+    if (!A.movido || !A.sitio) return;
+    guardarSitio(A.cual, A.plano, A.sitio);
+    cambioVideo({ pantalla: false, panel: true });
+  };
+  el.addEventListener('pointermove', mover);
+  el.addEventListener('pointerup', soltar);
+  el.addEventListener('pointercancel', soltar);
+}
+function teclaTexto(e) {
+  const el = e.target.closest?.('#pantalla .texto.visible');
+  const paso = e.shiftKey ? 2 : 0.5;
+  const d = { ArrowLeft: [-paso, 0], ArrowRight: [paso, 0], ArrowUp: [0, -paso], ArrowDown: [0, paso] }[e.key];
+  if (!el || !d) return;
+  e.preventDefault();
+  const c = centroDe(el);
+  const p = posicionDe({ x: c.x + d[0], y: c.y + d[1] });
+  if (!e.repeat) guardarHistorial();
+  ponerSitio(el, p);
+  guardarSitio(el.dataset.cual, Number(el.dataset.plano), p);
+  revisarTextos();
+  cambioVideo({ pantalla: false });
+}
+
+// ---------- Avisos de los textos, en directo: si se salen de la pantalla, si quedan bajo los botones de Instagram y
+// TikTok o si tapan una cara (la de la foto, con sus caras guardadas, o la del clip, mirando el fotograma que se ve).
+const solapa = (a, b, m = 0) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > m && Math.min(a.b, b.b) - Math.max(a.t, b.t) > m;
+function cajasTexto(el) {
+  const pr = $('#pantalla').getBoundingClientRect(), k = pr.width / 1080;
+  return [...(el.querySelector('.linea') || el).getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5)
+    .map((x) => ({ l: (x.left - pr.left) / k, t: (x.top - pr.top) / k, r: (x.right - pr.left) / k, b: (x.bottom - pr.top) / k }));
+}
+const CARAS_CLIP = new Map(); // asset@segundo → cajas en px de 1080 × 1920, null (sin comprobar) o Promise
+async function carasDeClip(video) {
+  if (video.seeking || video.readyState < 2) await new Promise((ok) => {
+    video.addEventListener('seeked', ok, { once: true });
+    video.addEventListener('loadeddata', ok, { once: true });
+    setTimeout(ok, 3000);
+  });
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if (!vw || !vh) return null;
+  const W = 540, H = 960, k = Math.max(W / vw, H / vh);
+  const lienzo = h('canvas', { width: W, height: H });
+  lienzo.getContext('2d').drawImage(video, (W - vw * k) / 2, (H - vh * k) / 2, vw * k, vh * k);
+  return (await detectarCaras(lienzo)).map((c) => ({ l: c.l * 2, t: c.t * 2, r: c.r * 2, b: c.b * 2 }));
+}
+// Las caras que se ven ahora en la pantalla: { cajas, sinComprobar, pendiente }.
+function carasAhora() {
+  const T = R.T, t = R.t;
+  let i = -1;
+  R.els.forEach((el, n) => { if (el.style.display === 'block') i = n; });
+  const el = i >= 0 ? R.els[i] : $('#v-persona');
+  if (!el) return { cajas: [] };
+  const m = i >= 0 ? T.medios[i] : null;
+  const asset = m ? m.asset : E.pieza.video.hablado?.asset;
+  const doc = E.fotos.get(asset);
+  if (el.tagName === 'IMG') {
+    if (!doc?.ancho || !Array.isArray(doc.caras)) return { cajas: [], sinComprobar: true };
+    const e = encuadreFoto(doc);
+    const [ox, oy] = e.origen.split(' ').map((x, n) => parseFloat(x) / 100 * (n ? 1920 : 1080));
+    const z = 1 + 0.1 * clamp01((t - m.inicio) / m.dura);
+    const zoom = (x, o) => o + (x - o) * z;
+    return { cajas: doc.caras.map((c) => ({ l: zoom(c.l * e.k - e.x, ox), r: zoom(c.r * e.k - e.x, ox), t: zoom(c.t * e.k - e.y, oy), b: zoom(c.b * e.k - e.y, oy) })) };
+  }
+  const clave = `${asset}@${Math.round(el.currentTime * 2) / 2}`;
+  const hecho = CARAS_CLIP.get(clave);
+  if (Array.isArray(hecho)) return { cajas: hecho };
+  if (hecho === null) return { cajas: [], sinComprobar: true };
+  if (!hecho) {
+    const promesa = carasDeClip(el).catch(() => null).then((cajas) => { CARAS_CLIP.set(clave, cajas); return cajas; });
+    CARAS_CLIP.set(clave, promesa);
+    while (CARAS_CLIP.size > 60) CARAS_CLIP.delete(CARAS_CLIP.keys().next().value);
+  }
+  return { cajas: [], pendiente: CARAS_CLIP.get(clave) };
+}
+let temporizadorRevision;
+function programarRevision() {
+  clearTimeout(temporizadorRevision);
+  temporizadorRevision = setTimeout(revisarTextos, 150);
+}
+function revisarTextos() {
+  const pantalla = $('#pantalla'), lista = $('#avisos-textos');
+  if (!pantalla || !lista || !R.T) return;
+  const caras = carasAhora();
+  $('#v-caras')?.replaceChildren(...caras.cajas.map((c) => h('div', { style: `left: ${c.l}px; top: ${c.t}px; width: ${c.r - c.l}px; height: ${c.b - c.t}px;` })));
+  const avisos = [];
+  for (const el of $$('.texto', pantalla)) {
+    el.classList.remove('choca');
+    if (!el.classList.contains('visible') || !el.textContent.trim()) continue;
+    const cajas = cajasTexto(el);
+    const problemas = [];
+    if (cajas.some((c) => c.l < -1 || c.t < -1 || c.r > 1081 || c.b > 1921)) problemas.push('se sale de la pantalla');
+    for (const z of ZONAS_RED) if (cajas.some((c) => solapa(c, z, 2))) problemas.push(`queda debajo de los botones de Instagram y TikTok (${z.texto})`);
+    if (caras.cajas.some((f) => cajas.some((c) => solapa(c, f, 8)))) problemas.push('tapa una cara');
+    if (!problemas.length) continue;
+    el.classList.add('choca');
+    const cual = el.dataset.cual, plano = Number(el.dataset.plano);
+    const frase = problemas.length > 1 ? `${problemas.slice(0, -1).join(', ')} y ${problemas.at(-1)}` : problemas[0];
+    avisos.push(h('li', { class: 'grave' }, `${nombreTexto(el)} ${frase}: arrástralo a otro sitio.`,
+      tieneSitio(cual, plano) ? h('button', { type: 'button', class: 'btn peq', onclick: () => volverASuSitio(cual, plano) }, 'Volver a su sitio') : null));
+  }
+  if (caras.sinComprobar && $$('.texto.visible', pantalla).length) avisos.push(h('li', null, 'Aquí no he podido mirar las caras de este plano: comprueba en la vista previa que ningún texto tape una cara.'));
+  lista.replaceChildren(...avisos);
+  if (caras.pendiente) caras.pendiente.then(() => { if (!R.play && R.T) revisarTextos(); });
+}
+
 // ---------- Panel del vídeo
 function pintarPanelVideo() {
   const panel = $('#panel-video');
@@ -2067,7 +2324,8 @@ function pintarPanelVideo() {
     seccion('Gancho',
       h('label', { class: 'campo' }, 'Lo que se lee en los primeros segundos',
         h('textarea', { id: 'v-texto-gancho', rows: 2, value: v.gancho || '', placeholder: 'Ej.: Cinco años *iguales* no se notan… hasta que se notan.', oninput: (e) => { v.gancho = e.target.value; pintarGancho(); cambioVideo({ pantalla: false }); } })),
-      h('p', { class: 'ayuda' }, 'La palabra entre *asteriscos* sale en cursiva y con su color. ', h('span', { id: 'info-gancho' }))),
+      h('p', { class: 'ayuda' }, 'La palabra entre *asteriscos* sale en cursiva y con su color. ', h('span', { id: 'info-gancho' })),
+      botonesSitio('gancho', 0, 'Arrástralo en la vista previa para ponerlo donde quieras (cada gancho de prueba puede ir en su sitio).')),
     seccion('Ganchos de prueba',
       h('p', { class: 'ayuda' }, 'Otras tres formas de empezar. Al generarlo sale un vídeo con cada una: el principal se publica normal y los otros, como «Reel de prueba», que solo ven personas que no te siguen. A los 3 días se ve cuál ha enganchado más.'),
       ...[0, 1, 2].map((i) => h('label', { class: 'campo' }, `Gancho ${'BCD'[i]}`,
@@ -2075,7 +2333,7 @@ function pintarPanelVideo() {
           oninput: (e) => { v.ganchos = [0, 1, 2].map((k) => (k === i ? e.target.value : v.ganchos?.[k] || '')); if (R.gancho === i + 1) pintarGancho(); cambioVideo({ pantalla: false }); } }))),
       h('div', { class: 'fila' }, h('span', { class: 'ayuda' }, 'Ver con:'),
         ...['A', 'B', 'C', 'D'].map((letra, i) => h('button', { type: 'button', class: 'btn peq' + ((R.gancho || 0) === i ? ' activo' : ''),
-          onclick: (e) => { R.gancho = i; $$('button', e.target.parentElement).forEach((b, k) => b.classList.toggle('activo', k === i)); pintarGancho(); cambioVideo({ pantalla: false }); } }, letra))),
+          onclick: () => { R.gancho = i; pintarGancho(); cambioVideo({ pantalla: false, panel: true }); } }, letra))),
       h('ul', { class: 'avisos', id: 'info-pruebas' })),
     seccion('Tú a cámara',
       v.hablado?.asset
@@ -2321,6 +2579,16 @@ function avisosLetras(e) {
   if (contraste(e.enfasis, sobre) < 3) avisos.push('La palabra en cursiva no se lee bien: elige otro color para ella.');
   return avisos;
 }
+// «Ver para moverlo» y, si se ha movido, «Volver a su sitio», para un texto del vídeo.
+function botonesSitio(cual, plano, ayuda) {
+  const sitio = tieneSitio(cual, plano) ? posicionDe(sitioGuardado(cual, plano)) : null;
+  return h('div', { style: 'display: grid; gap: 6px' },
+    ayuda ? h('p', { class: 'ayuda' }, ayuda) : null,
+    h('div', { class: 'fila' },
+      h('button', { type: 'button', class: 'btn peq', onclick: () => verParaMover(cual, plano) }, cual === 'subs' ? 'Ver para moverlos' : 'Ver para moverlo'),
+      sitio ? h('button', { type: 'button', class: 'btn peq', onclick: () => volverASuSitio(cual, plano) }, 'Volver a su sitio') : null,
+      sitio ? h('span', { class: 'ayuda' }, `Movido (${String(sitio.x).replace('.', ',')} % · ${String(sitio.y).replace('.', ',')} %)`) : null));
+}
 function seccionLetras(v) {
   const est = estiloDe(v);
   const c = E.ajustes.colores || {};
@@ -2348,7 +2616,11 @@ function seccionLetras(v) {
     filaColor('Palabra en cursiva (*así*)', 'enfasis'),
     filaColor('Caja detrás del texto', 'fondo', true),
     (v.voz?.asset || v.hablado?.asset) ? opciones('Tamaño de los subtítulos', 'tamano', [['s', 'Pequeña'], ['m', 'Mediana'], ['l', 'Grande']]) : null,
-    (v.voz?.asset || v.hablado?.asset) ? opciones('Dónde van los subtítulos', 'posicion', [['abajo', 'Abajo'], ['centro', 'En el centro']]) : null,
+    (v.voz?.asset || v.hablado?.asset) ? h('div', { class: 'campo' }, h('span', null, 'Dónde van los subtítulos'), h('div', { class: 'fila' },
+      [['abajo', 'Abajo'], ['centro', 'En el centro']].map(([id, nombre]) => h('button', { type: 'button', class: 'btn peq' + (est.posicion === id && !v.posicionSubtitulos ? ' activo' : ''),
+        onclick: () => { guardarHistorial(); guardarSitio('subs', 0, null); v.estilo = { ...(v.estilo || {}), posicion: id }; cambioVideo({ panel: true }); } }, nombre)),
+      v.posicionSubtitulos ? h('span', { class: 'ayuda' }, 'o donde los has puesto') : null),
+      botonesSitio('subs', 0, 'O arrástralos en la vista previa: van en ese sitio todo el vídeo.')) : null,
     avisos.length ? h('ul', { class: 'avisos' }, avisos.map((a) => h('li', { class: 'grave' }, a))) : null,
     h('p', { class: 'ayuda' }, 'Los colores y la caja valen para el gancho, los textos y los subtítulos de este vídeo.'));
 }
@@ -2388,6 +2660,7 @@ function tarjetaPlano(m, i) {
       h('span', { class: 'ayuda' }, `${doc?.nombre || 'Archivo'}${esClip && doc.duracion ? ` · clip de ${seg(doc.duracion)}` : esClip ? ' · clip' : ' · foto'}`),
       h('label', { class: 'campo' }, 'Texto en pantalla (opcional)',
         h('textarea', { rows: 2, value: original.texto || '', oninput: (e) => cambiar('texto', e.target.value, { pantalla: false }) })),
+      original.texto ? botonesSitio('rotulo', i) : null,
       desde,
       v.hablado?.asset ? h('label', { class: 'campo' }, 'Sale encima de ti en el segundo',
         h('div', { class: 'fila' },

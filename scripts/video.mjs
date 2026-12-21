@@ -10,7 +10,8 @@
 // Reels de prueba y ver qué gancho gana. --sin-pruebas hace solo la principal.
 // Con --planos solo hace planos.jpg: un fotograma por segundo de cada clip, para elegir qué trozo usar antes de montar.
 // Cada texto en pantalla dura al menos lo que se tarda en leerlo, y las fotos se recortan alrededor de la cara.
-// Lo que se puede tocar (también desde el estudio): colores, caja, tamaño y altura de las letras (estilo), velocidad,
+// Lo que se puede tocar (también desde el estudio): colores, caja, tamaño y altura de las letras (estilo), dónde va
+// cada texto (posicionSubtitulos, posicionGancho, ganchos[].posicion y medios[].posicion, en % de la pantalla), velocidad,
 // recorte de la voz (principio, final y pausas largas) y frases quitadas o corregidas (transcripcion.json). Las
 // cuentas son las de scripts/montaje-video.mjs, las mismas que usa el estudio para enseñarlo.
 // Guía y formato de pieza.json: contenido/videos/README.md.
@@ -18,7 +19,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { carasEnFotos } from './encuadre.mjs';
-import { cssTextosVideo, estiloVideo, mapaVoz, subtitulosDeVoz, tramosDeVoz, velocidadDe } from './montaje-video.mjs';
+import { clasePosicion, cssTextosVideo, encuadreFoto, estiloPosicion, estiloVideo, mapaVoz, subtitulosDeVoz, tramosDeVoz, velocidadDe } from './montaje-video.mjs';
 import { instalarModelo, transcribirParakeet } from './transcribir.mjs';
 
 const HYPERFRAMES = 'hyperframes@0.9.52';
@@ -92,10 +93,12 @@ const color = { ...colores(pieza.persona), ...(pieza.colores ?? {}) };
 const estilo = estiloVideo(pieza.estilo, { resalte: color.superficie, enfasis: color.acentoClaro });
 const velocidad = velocidadDe(pieza.velocidad);
 
-// ---------- Los ganchos: el principal y las versiones de prueba. Cada uno es un texto, o { texto, hablado } si en el
-// vídeo hablado la persona ha grabado también esa otra forma de empezar (sustituye a su primera frase).
+// ---------- Los ganchos: el principal y las versiones de prueba. Cada uno es un texto, o { texto, hablado, posicion }:
+// hablado si en el vídeo hablado la persona ha grabado también esa otra forma de empezar (sustituye a su primera frase),
+// y posicion si se ha movido a otro sitio (si no, va donde el principal: posicionGancho).
 const ganchos = [pieza.gancho ?? '', ...(process.argv.includes('--sin-pruebas') ? [] : pieza.ganchos ?? [])]
-  .map((g, i) => ({ letra: 'abcdefgh'[i], ...(typeof g === 'string' ? { texto: g } : g) }));
+  .map((g, i) => ({ letra: 'abcdefgh'[i], ...(typeof g === 'string' ? { texto: g } : g) }))
+  .map((g) => ({ ...g, posicion: g.posicion ?? pieza.posicionGancho ?? null }));
 const tomasGancho = ganchos.flatMap((g) => (g.hablado ? [g.hablado] : []));
 
 // ---------- Preparar las herramientas (la primera vez tarda unos minutos)
@@ -384,19 +387,11 @@ if (tipo === 'hablado') {
 const fotos = medios.filter((m) => !esClip(m.archivo));
 const carasFotos = fotos.length ? await carasEnFotos(fotos.map((m) => path.join(carpeta, m.archivo))) : [];
 fotos.forEach((m, i) => (m.medidas = carasFotos[i]));
+// La cara, centrada en horizontal y a un tercio de altura (scripts/montaje-video.mjs: el estudio la enseña igual).
 function recorteFoto(m) {
-  const W = ANCHO * 1.25, H = ALTO * 1.25;
-  const { ancho, alto, caras } = m.medidas;
-  const k = Math.max(W / ancho, H / alto);
-  const sobraX = ancho * k - W, sobraY = alto * k - H;
-  if (!caras.length) return { x: sobraX / 2, y: sobraY / 2, origen: '50% 45%' };
-  const c = { l: Math.min(...caras.map((x) => x.l)) * k, r: Math.max(...caras.map((x) => x.r)) * k, t: Math.min(...caras.map((x) => x.t)) * k, b: Math.max(...caras.map((x) => x.b)) * k };
-  // La cara, centrada en horizontal y a un tercio de altura (debajo del gancho y lejos de los subtítulos).
-  const x = Math.min(sobraX, Math.max(0, (c.l + c.r) / 2 - W / 2));
-  const y = Math.min(sobraY, Math.max(0, (c.t + c.b) / 2 - H * 0.36));
-  const origen = `${(((c.l + c.r) / 2 - x) / W * 100).toFixed(1)}% ${(((c.t + c.b) / 2 - y) / H * 100).toFixed(1)}%`;
-  if (c.r - c.l > W || c.b - c.t > H * 0.6) console.warn(`Aviso: en ${m.archivo} la cara es muy grande para el vídeo; mira la hoja.`);
-  return { x, y, origen };
+  const e = encuadreFoto(m.medidas, ANCHO * 1.25, ALTO * 1.25);
+  if (e.grande) console.warn(`Aviso: en ${m.archivo} la cara es muy grande para el vídeo; mira la hoja.`);
+  return e;
 }
 medios.forEach((m, i) => {
   const origen = path.join(carpeta, m.archivo);
@@ -444,12 +439,10 @@ function composicion(g) {
   .persona { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
   .velo { position: absolute; inset: 0; z-index: 2;
     background: linear-gradient(to bottom, rgba(0,0,0,${hablado ? '.25' : '.55'}) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) ${hablado ? '55%' : '48%'}, rgba(0,0,0,.62) 78%, rgba(0,0,0,.7) 100%); }
-${cssTextosVideo(estilo)}
-  /* Hablado: el gancho, en una caja de color para que no se pierda sobre la cara ni sobre el fondo de su casa. */
-  .caja { top: 270px; left: 70px; right: 70px; font-size: 70px; line-height: 1.32; text-shadow: none; }
-  .caja .linea { background: ${estilo.fondo || color.acento}; padding: .06em .26em; border-radius: 14px;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .caja em { color: ${color.superficie}; }
+${cssTextosVideo(estilo, '', { acento: color.acento, superficie: color.superficie })}
+  /* Aquí el centrado de un texto movido lo hace GSAP (xPercent/yPercent): el translate de CSS lo leería con el texto
+     aún oculto, sin alto, y el texto bajaría medio alto. */
+  .texto.movido { translate: none; }
   .prueba { position: absolute; top: 150px; right: 60px; z-index: 4; padding: 12px 22px; border-radius: 999px; background: rgba(0,0,0,.6);
     font-size: 28px; font-weight: 700; letter-spacing: .08em; }
 </style>
@@ -465,13 +458,13 @@ ${planos
   )
   .join('\n')}
   <div class="velo"></div>
-${g.texto ? `  <div id="gancho" class="clip texto ${hablado ? 'caja' : 'gancho'}" data-start="0" data-duration="${durGancho}" data-track-index="1"><span class="linea">${conEnfasis(g.texto)}</span></div>` : ''}
+${g.texto ? `  <div id="gancho" class="clip texto ${hablado ? 'caja' : 'gancho'}${clasePosicion(g.posicion)}" style="${estiloPosicion(g.posicion)}" data-start="0" data-duration="${durGancho}" data-track-index="1"><span class="linea">${conEnfasis(g.texto)}</span></div>` : ''}
 ${planos
-  .map((m, i) => (m.texto ? `  <div id="r${i}" class="clip texto rotulo" data-start="${m.inicio}" data-duration="${m.dura}" data-track-index="6"><span class="linea">${conEnfasis(m.texto)}</span></div>` : ''))
+  .map((m, i) => (m.texto ? `  <div id="r${i}" class="clip texto rotulo${clasePosicion(m.posicion)}" style="${estiloPosicion(m.posicion)}" data-start="${m.inicio}" data-duration="${m.dura}" data-track-index="6"><span class="linea">${conEnfasis(m.texto)}</span></div>` : ''))
   .filter(Boolean)
   .join('\n')}
 ${cues
-  .map((c, i) => `  <div id="c${i}" class="clip texto cue" data-start="${r2(c.inicio)}" data-duration="${r2(c.fin - c.inicio)}" data-track-index="2"><span class="linea">${c.palabras.map((p, n) => `<span id="c${i}w${n}">${escapar(n === c.palabras.length - 1 ? p.text.replace(/[.,;:]+$/, '') : p.text)}</span>`).join('')}</span></div>`)
+  .map((c, i) => `  <div id="c${i}" class="clip texto cue${clasePosicion(pieza.posicionSubtitulos)}" style="${estiloPosicion(pieza.posicionSubtitulos)}" data-start="${r2(c.inicio)}" data-duration="${r2(c.fin - c.inicio)}" data-track-index="2"><span class="linea">${c.palabras.map((p, n) => `<span id="c${i}w${n}">${escapar(n === c.palabras.length - 1 ? p.text.replace(/[.,;:]+$/, '') : p.text)}</span>`).join('')}</span></div>`)
   .join('\n')}
 ${pieza.vozDePrueba ? '  <div class="prueba">VOZ DE PRUEBA</div>' : ''}
 ${base ? `  <audio id="voz" class="clip" src="${base.audio}" data-start="0" data-duration="${r2(base.dura)}" data-track-index="3" data-volume="1"></audio>` : ''}
@@ -479,6 +472,7 @@ ${pieza.musica ? `  <audio id="musica" class="clip" src="audio/musica${path.extn
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
+  gsap.set('.movido', { xPercent: -50, yPercent: -50 });
   const medios = ${JSON.stringify(planos.map((m, i) => ({ id: '#m' + i, inicio: m.inicio, dura: m.dura, video: m.video, texto: !!m.texto, origen: m.origen ?? '50% 45%' })))};
   const cues = ${JSON.stringify(cues.map((c, i) => ({ id: '#c' + i, inicio: r2(c.inicio), palabras: c.palabras.map((p, n) => ({ id: `#c${i}w${n}`, a: r2(p.a), b: r2(p.b) })) })))};
   medios.forEach((m, i) => {

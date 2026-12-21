@@ -29,7 +29,9 @@ description: Editor de vídeo del equipo. Monta un vídeo vertical con la voz de
    prueba** en la pieza, ponlos en `ganchos` del `pieza.json`: salen `video-b.mp4`, `video-c.mp4`… y `ganchos.txt`.
 4. **Revisa** `hoja.png` y los subtítulos: nombres propios y números, que el texto no tape una cara y que cada texto
    se pueda leer (unas 3 palabras por segundo y nunca menos de 2 segundos: el script ya alarga los clips con texto y
-   avisa si con voz no da tiempo). Corrige `transcripcion.json` y repite si hace falta.
+   avisa si con voz no da tiempo). Corrige `transcripcion.json` y repite si hace falta. Si la persona movió textos en
+   el estudio, ya vienen en su sitio (`posicionGancho`, `posicionSubtitulos`, `medios[].posicion`): no los cambies;
+   si uno tapa una cara o queda bajo los botones de la red, díselo y que lo mueva ella en el estudio.
 5. **Entrega** el vídeo (y sus versiones de gancho, cada una con su letra) como dice el README (en el chat si la sesión es en la nube) y pon la pieza en **Estado** =
    Editado. Pásala por `revisar-normas`. Si la pieza venía del estudio, deja allí el vídeo y sus subtítulos con
    `npm run estudio -- devolver` (pasos en `contenido/estudio/README.md`) para que la persona pueda retocarlo.

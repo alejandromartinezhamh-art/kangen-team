@@ -146,7 +146,8 @@ Todo está en `estrategia/marketing.md` (la estrategia) y `contenido/README.md` 
    vídeos con su nota de voz o con **su voz clonada** (sube una vez una
    grabación suya y da su permiso en «Mi voz»; cada vídeo así lleva la etiqueta de IA): planos, textos, velocidad,
    dónde empieza y acaba la voz, quitar pausas y frases, corregir subtítulos y el color, la caja y el tamaño de las
-   letras, viéndolo y oyéndolo tal cual saldrá. Cuando pulsa «Listo», Claude lo genera con las herramientas de siempre y le deja el
+   letras, y arrastrar el gancho, los textos y los subtítulos adonde quiera (avisa si tapan una cara o quedan bajo los
+   botones de la red), viéndolo y oyéndolo tal cual saldrá. Cuando pulsa «Listo», Claude lo genera con las herramientas de siempre y le deja el
    resultado y los subtítulos para la siguiente vuelta. Se crea al empezar su contenido y se comparte con ella como
    Editor.
 8. **Cada opinión mejora el sistema**: lo que le guste o no de una pieza (a ella o a quien la revise) se escribe en el

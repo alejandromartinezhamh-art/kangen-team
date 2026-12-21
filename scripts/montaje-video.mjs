@@ -30,10 +30,42 @@ export function estiloVideo(estilo = {}, base = {}) {
   };
 }
 
+// ---------- Dónde va cada texto
+// Cada texto (gancho, rótulo de un plano, subtítulos) puede ir donde se quiera: { x, y } es el centro del texto en % de
+// la pantalla (x de izquierda a derecha, y de arriba abajo), así sale igual en el móvil, en el ordenador y en el vídeo.
+// Sin posición, cada uno va en su sitio de siempre (las reglas de cssTextosVideo).
+export const PANTALLA = { ancho: 1080, alto: 1920 };
+// Lo que tapan los botones de Instagram y TikTok, en px de 1080 × 1920: la franja de arriba (cuenta, «Seguir», el
+// menú), la de abajo (nombre, texto de la publicación, música) y la columna de la derecha (me gusta, comentar, compartir).
+export const ZONAS_RED = [
+  { id: 'arriba', l: 0, t: 0, r: 1080, b: 250, texto: 'arriba, donde van tu nombre y los menús' },
+  { id: 'abajo', l: 0, t: 1500, r: 1080, b: 1920, texto: 'abajo, donde van el texto de la publicación y la música' },
+  { id: 'derecha', l: 970, t: 900, r: 1080, b: 1500, texto: 'a la derecha, donde van los botones de me gusta, comentar y compartir' },
+];
+// Las guías a las que se pega un texto al arrastrarlo (en %): el centro y los bordes de la zona segura.
+export const GUIAS = { x: [50], y: [50], arriba: 250 / 19.2, abajo: 1500 / 19.2 };
+const dentro = (n, a, b) => Math.min(b, Math.max(a, n));
+export function posicionDe(p) {
+  if (!p || typeof p !== 'object') return null;
+  const x = Number(p.x), y = Number(p.y);
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  return { x: Math.round(dentro(x, 0, 100) * 10) / 10, y: Math.round(dentro(y, 0, 100) * 10) / 10 };
+}
+// Lo que lleva un texto movido: la clase «movido» y su sitio en variables (lo coloca cssTextosVideo). '' si no se ha movido.
+export const clasePosicion = (p) => (posicionDe(p) ? ' movido' : '');
+export function estiloPosicion(p) {
+  const q = posicionDe(p);
+  return q ? `--x: ${q.x}%; --y: ${q.y}%;` : '';
+}
+
 // Los estilos de los textos del vídeo (gancho, rótulos y subtítulos). prefijo limita las reglas a una parte de la
 // página (el estudio usa '.pantalla '). Cada texto lleva dentro un <span class="linea"> para la caja de color.
-export function cssTextosVideo(e, prefijo = '') {
+// colores trae los de la persona para la caja del gancho a cámara: acento (la caja si no hay «fondo») y superficie (la
+// palabra en cursiva dentro de la caja).
+export function cssTextosVideo(e, prefijo = '', colores = {}) {
   const p = prefijo;
+  const cajaGancho = e.fondo || hexDe(colores.acento) || '#c0392b';
+  const enfasisCaja = hexDe(colores.superficie) ?? e.enfasis;
   const caja = e.fondo
     ? `background: ${e.fondo}; padding: .04em .3em; border-radius: .22em; -webkit-box-decoration-break: clone; box-decoration-break: clone;`
     : '';
@@ -45,7 +77,29 @@ export function cssTextosVideo(e, prefijo = '') {
   ${p}.gancho { top: 290px; font-size: 88px; line-height: ${e.fondo ? 1.24 : 1.04}; }
   ${p}.rotulo { top: 660px; font-size: 104px; line-height: ${e.fondo ? 1.22 : 1.04}; }
   ${p}.cue { top: ${ALTURAS_SUBTITULOS[e.posicion]}px; font-size: ${TAMANOS_SUBTITULOS[e.tamano]}px; line-height: ${e.fondo ? 1.32 : 1.1}; }
-  ${p}.cue .linea span { display: inline-block; margin: 0 .1em; }`;
+  ${p}.cue .linea span { display: inline-block; margin: 0 .1em; }
+  ${p}.texto.caja { top: 270px; left: 70px; right: 70px; font-size: 70px; line-height: 1.32; text-shadow: none; }
+  ${p}.texto.caja .linea { background: ${cajaGancho}; padding: .06em .26em; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  ${p}.texto.caja em { color: ${enfasisCaja}; }
+  ${p}.texto.movido { left: var(--x); top: var(--y); right: auto; width: 900px; translate: -50% -50%; }
+  ${p}.texto.caja.movido { width: 940px; }`;
+}
+
+// ---------- Encuadre de las fotos
+// Dónde se corta una foto para llenar una pantalla de W × H: la cara (si la hay) centrada en horizontal y a un tercio de
+// altura, sin salirse de la foto. Devuelve la escala (k), el trozo que sobra a la izquierda y arriba (x, y, en px ya
+// escalados) y el punto desde el que se acerca despacio (origen, en % de la pantalla). medidas: { ancho, alto, caras }.
+export function encuadreFoto(medidas, W = PANTALLA.ancho, H = PANTALLA.alto) {
+  const { ancho, alto } = medidas;
+  const caras = medidas.caras ?? [];
+  const k = Math.max(W / ancho, H / alto);
+  const sobraX = ancho * k - W, sobraY = alto * k - H;
+  if (!caras.length) return { k, x: sobraX / 2, y: sobraY / 2, origen: '50% 45%', grande: false };
+  const c = { l: Math.min(...caras.map((x) => x.l)) * k, r: Math.max(...caras.map((x) => x.r)) * k, t: Math.min(...caras.map((x) => x.t)) * k, b: Math.max(...caras.map((x) => x.b)) * k };
+  const x = Math.min(sobraX, Math.max(0, (c.l + c.r) / 2 - W / 2));
+  const y = Math.min(sobraY, Math.max(0, (c.t + c.b) / 2 - H * 0.36));
+  const origen = `${(((c.l + c.r) / 2 - x) / W * 100).toFixed(1)}% ${(((c.t + c.b) / 2 - y) / H * 100).toFixed(1)}%`;
+  return { k, x, y, origen, grande: c.r - c.l > W || c.b - c.t > H * 0.6 };
 }
 
 // ---------- Ritmo
