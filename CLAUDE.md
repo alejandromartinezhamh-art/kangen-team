@@ -109,6 +109,9 @@ Gemma, Helena y las demás usan los agentes desde su propio Claude, sin acceso a
 agente (`.claude/skills/`) o un documento que citan, en la misma tarea: `npm run paquete-agentes`, sube los zips a Drive →
 Kangen PRO TEAM → «Agentes de Claude (para subir a la organización)» (id `1YMn-nNSC2rvmjfHGYICNFErYPYcrI7fq`)
 sustituyendo los anteriores, y apunta en la pestaña de Alejandro de Pendientes que los vuelva a subir a la organización.
+Cada persona tiene además su **kit de marca** (`npm run kit-marca -- <persona>`, skill personal que sube ella): si
+cambia su `design.md`, sus colores o sus fotos de la web, rehazlo, súbelo a su Drive → `08 Design` y apúntale en
+Pendientes que lo vuelva a subir.
 
 ## Datos personales
 
