@@ -45,7 +45,7 @@ Nombre: ______________________ Fecha de alta: ____________
 - [ ] Proyecto de Vercel con `LEADS_WEBHOOK_URL` y `LEADS_WEBHOOK_SECRET` de su script
 - [ ] Prueba de punta a punta: cuestionario → fila en la hoja → email → CRM
 - [ ] Emails revisados con ella en su editor (`/editar` → Emails)
-- [ ] Vídeo del webinar puesto y enlace `/l/instagram` en su bio
+- [ ] Vídeo del webinar subido a Mux y puesto y enlace `/l/instagram` en su bio
 - [ ] Su web, hoja y CRM en el panel "Webs del equipo" y en Notion
 - [ ] Curso (`estrategia/curso.md`): su vídeo de bienvenida (3 min) en su editor (Diseño → Enlaces), sus textos revisados
       (editor → Curso y Emails → Acceso al curso) y una prueba: el lead de **probar** movido a *WhatsApp* en su CRM,
