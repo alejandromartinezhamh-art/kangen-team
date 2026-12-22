@@ -91,7 +91,12 @@ Las publicaciones traen gente; las conversaciones la convierten. Quince minutos 
   personas que piden hablar. Seguidores y «me gusta» no deciden nada.
 - **Cada domingo**: las dos mejores y la peor, y por qué. Lo que funciona se repite con otro ángulo; lo que no, cambia
   de gancho o de formato. El hilo no se toca. Al acabar cada fase se ajusta la siguiente.
-- **Reels de prueba**: el vídeo del lunes se prueba antes con dos ganchos y se publica el que más se ve.
+- **Reels de prueba**: cada vídeo sale en cuatro versiones con el mismo cuerpo y otro gancho (A, B, C y D; `npm run
+  video` las hace solas). La A se publica normal y las otras tres como Reel de prueba (Instagram solo se las enseña a
+  gente que no la sigue). A los 3 días se apunta en **Gancho ganador** la que más alcance tuvo; si no es la A, se
+  comparte también en su perfil. Así cada semana aprendemos qué entrada le funciona.
+- **Tablero Resultados** (Calendario de Notion): el agente `resultados` marca cada domingo cada pieza publicada como
+  Ganadora, Normal o Floja, con su **Siguiente paso**. Las ganadoras y las flojas se ven una al lado de la otra.
 - **Pieza ganadora**: está en el 20 % mejor en envíos por alcance, o trae a alguien que pide hablar. Se rehace con otro
   gancho o formato y pasa a candidata a anuncio.
 - **Anuncios**: cuando haya al menos dos ganadoras que hayan traído gente que pide hablar. Solo pilares 1 a 4, con la

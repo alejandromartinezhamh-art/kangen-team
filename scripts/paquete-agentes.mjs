@@ -1,5 +1,5 @@
-// Paquete de agentes para Claude en la web (plan Team): npm run paquete-agentes
-// Crea dist/agentes-web/<agente>.zip, uno por agente, para subirlos en claude.ai → Ajustes de la organización →
+// Paquete de agentes para Claude en la web (cada persona con su Claude): npm run paquete-agentes
+// Crea dist/agentes-web/<agente>.zip, uno por agente, para subirlos en claude.ai → Ajustes → Capacidades →
 // Skills. Cada zip lleva el SKILL.md del agente (con una descripción corta y una nota para Claude en la web) y, en
 // repo/, los archivos del repositorio que citan los agentes, con la misma ruta. Pasos: contenido/agentes-web/README.md.
 import { execFileSync } from 'node:child_process';
@@ -21,6 +21,8 @@ const AGENTES = {
     'Escribe el guion de un vídeo o carrusel con la voz de una persona del equipo, el texto de cada red y la llamada a la acción. Úsala para cada pieza del Calendario de Notion.',
   'revisar-normas':
     'Comprueba que una pieza o un anuncio cumple las normas del equipo y de cada red. Úsala antes de pasar una pieza a «Para aprobar» o cuando pregunten si algo se puede publicar.',
+  resultados:
+    'Lee los números de las piezas publicadas en el Calendario de Notion, marca Ganadora, Normal o Floja con su siguiente paso y el gancho ganador. Úsala los domingos.',
   aprender:
     'Convierte cada opinión sobre una idea o una pieza, y cada versión final, en reglas para la ficha de voz y el equipo, y rehace lo pendiente. Úsala cuando alguien diga qué le gusta o no.',
 };
