@@ -27,7 +27,7 @@ Nombre: ______________________ Fecha de alta: ____________
 - [ ] `design.md` definido
 - [ ] Fotos seleccionadas y optimizadas en `assets/`
 - [ ] Colores de su `design.md` en `sitio/src/index.css`, `contenido.json` (colores y email → colores) y `index.html` (theme-color)
-- [ ] Fotos `foto.jpg` y `foto-email.jpg` en `sitio/public/`
+- [ ] Foto `foto.jpg` en `sitio/public/`
 - [ ] Textos en `contenido.json` (su nombre, su historia, «claro/clara»…) y su email e Instagram en `config.ts`
 - [ ] Datos legales (titular, NIF, domicilio) en su proyecto de Vercel: `VITE_LEGAL_TITULAR`, `VITE_LEGAL_NIF`, `VITE_LEGAL_DOMICILIO` (nunca en el repositorio)
 - [ ] Revisada con las normas de comunicación (y `webPublicada` en `App.tsx` para publicar su web principal)
@@ -39,7 +39,7 @@ Nombre: ______________________ Fecha de alta: ____________
 - [ ] Dominio / enlace en su bio de redes
 
 ## Embudo de Instagram (opcional)
-- [ ] Foto para la página de Instagram y la firma del email, y su WhatsApp
+- [ ] Foto para la página de Instagram, foto de perfil en su cuenta de Gmail (la que ve el lead) y su WhatsApp
 - [ ] Su entrada en `PERSONAS` del script (`compartido/apps-script/Embudo.gs`)
 - [ ] Hoja `Leads webinar <Nombre>` en su carpeta y script instalado, mejor desde su cuenta de Google
 - [ ] Proyecto de Vercel con `LEADS_WEBHOOK_URL` y `LEADS_WEBHOOK_SECRET` de su script

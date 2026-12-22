@@ -17,6 +17,9 @@ Primera videollamada → CRM: "Dar acceso al curso" → email con usuario y cont
   - envía el email del webinar desde el Gmail del dueño de la hoja (o desde otro email suyo: «Enviar desde otro email»);
   - avisa a la persona del equipo;
   - a las 24 h manda un recordatorio a quien no ha abierto el webinar (una sola vez).
+  - Los emails van como los de una persona para que lleguen a **Principal** y no a Promociones: texto, un enlace
+    (sin botón) y la firma con su nombre, sin imágenes (la foto que ve el lead es la de su cuenta de Gmail). Al lead
+    nunca se le habla en masculino ni en femenino.
 - **`/webinar?l=<id>`** apunta en la hoja cuándo lo abre, y el formulario del final marca "Quiere hablar".
 - **El curso privado** (`/curso`, guía en `estrategia/curso.md`): desde el CRM se da acceso; el script crea la
   contraseña, guarda solo su huella cifrada, envía el email y apunta las lecciones que ve (abajo, «Curso»).
@@ -92,7 +95,7 @@ Cada persona tiene **su propia hoja, su script y su CRM**; el código es el mism
    (por papel: fondo, superficie, líneas, texto, acento, estructura…), `email.colores`, `general.marca`, `fotos`,
    la firma del email y su nombre en los textos. Su WhatsApp y el vídeo del webinar van en `enlaces` (o desde su editor).
    No cambies las preguntas ni su `columna`: así todas las hojas tienen las mismas columnas.
-2. **Su entrada en `PERSONAS`** (arriba de `Embudo.gs`): nombre, web, foto de la firma y colores de su web (los de
+2. **Su entrada en `PERSONAS`** (arriba de `Embudo.gs`): nombre, web y colores de su web (los de
    `email.colores` de su `contenido.json`; solo se usan si la web no manda los suyos).
 3. **Su hoja**: `Leads webinar <Nombre>` en su carpeta de Drive. Sigue la instalación de arriba con estos cambios:
    - en el script, `const PERSONA = '<su clave>';` (p. ej. `'gemma'`);

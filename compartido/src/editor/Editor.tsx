@@ -96,7 +96,7 @@ function documentoEmail(c: Contenido, tipo: TipoEmail) {
   const t = c.email as TextosEmail | undefined;
   if (!t?.webinar) return '<p>Esta web no tiene emails.</p>';
   const acceso = tipo === 'curso' ? { usuario: 'laura@ejemplo.com', contrasena: 'kmp7-x9ra' } : undefined;
-  const { asunto, html } = htmlEmail(t, tipo, { nombre: NOMBRE_EJEMPLO, enlace: '#', foto: c.fotos?.email ?? '', acceso });
+  const { asunto, html } = htmlEmail(t, tipo, { nombre: NOMBRE_EJEMPLO, enlace: '#', acceso });
   const e = (s: string) => s.replace(/[&<>]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[x]!);
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
 body{margin:0;background:#fff;font-family:Helvetica,Arial,sans-serif;color:#222}

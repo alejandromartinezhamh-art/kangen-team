@@ -44,6 +44,7 @@ afirmación de salud (tampoco «me siento mejor desde…») y aprobado por Enagi
 ## Siempre
 
 - Hablar en primera persona y de experiencias propias.
+- Al lead, sin masculino ni femenino (no sabemos si es hombre o mujer): «míratelo cuando tengas un rato», no «búscate un rato tranquilo»; «es el momento», no «estoy listo/a». Nada de «o/a». Lo que la persona cuenta de sí misma, en su género. `npm run comprobar` lo revisa.
 - Dejar claro que es un proyecto de emprendimiento y que los resultados dependen de cada persona.
 - Llevar a la persona al formulario o a una conversación, nunca cerrar nada en el anuncio.
 - Páginas legales (privacidad, aviso legal, cookies) visibles en cada web.
