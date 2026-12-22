@@ -11,7 +11,7 @@ export function useEmbudo() {
   return {
     ...datos,
     pasos: contenido.cuestionario.pasos as Paso[],
-    /** Enlace del vídeo del webinar (YouTube, Vimeo o .mp4). Vacío = aviso de "muy pronto" */
+    /** Enlace del vídeo del webinar: Mux (Playback ID o stream.mux.com/ID.m3u8), YouTube, Vimeo o .mp4. Vacío = aviso de "muy pronto" */
     video: contenido.enlaces.webinar.trim(),
   };
 }

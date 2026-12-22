@@ -84,7 +84,6 @@ const NOMBRES: Record<string, string> = {
   textoAntes: 'Antes de ver el vídeo',
   textoWhatsapp: 'Después de verlo',
   textoSinWhatsapp: 'Después de verlo (sin WhatsApp)',
-  bloqueado: 'Botón bloqueado',
   webinar: 'Email del webinar',
   recordatorio: 'Recordatorio (24 h después)',
   curso: 'Email de acceso al curso',

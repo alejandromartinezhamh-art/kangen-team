@@ -73,7 +73,6 @@ export type ContenidoEmbudo = Contenido & {
     textoWhatsapp: string;
     textoSinWhatsapp: string;
     boton: string;
-    bloqueado: string;
     aviso: string;
     mensajeWhatsapp: string;
   };

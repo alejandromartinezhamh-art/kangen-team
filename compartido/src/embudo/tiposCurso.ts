@@ -17,7 +17,7 @@ export interface Leccion {
   titulo: string;
   /** Duración del vídeo, aproximada ("6 min") */
   duracion: string;
-  /** YouTube (oculto), Vimeo o .mp4. Vacío = "vídeo en preparación" y se lee el texto */
+  /** Mux, YouTube (oculto), Vimeo o .mp4. Vacío = "vídeo en preparación" y se lee el texto */
   video: string;
   texto: string[];
   bloques?: Bloque[];
