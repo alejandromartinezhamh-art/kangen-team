@@ -23,7 +23,7 @@ const PERSONAS = {
   alejandro: {
     nombre: 'Alejandro Martínez',
     web: 'https://alejandromartinez.vercel.app',
-    // Foto redonda de la firma de los emails (vacío = sin foto)
+    // Foto de la persona (ya no va en los emails: Gmail enseña la de su cuenta y una imagen los manda a «Promociones»)
     foto: 'https://alejandromartinez.vercel.app/foto.jpg',
     // Dónde llegan los avisos de leads. Vacío = el email de la cuenta que instala el script
     aviso: '',
@@ -113,7 +113,7 @@ const EMAIL_POR_DEFECTO = {
     antes: ['Ayer te envié el webinar y creo que aún no has podido verlo. Te lo dejo aquí otra vez, por si se te pasó:'],
     boton: 'Ver el webinar',
     despues: [
-      'Búscate un rato tranquilo: al terminarlo podrás escribirme directamente por WhatsApp. ' +
+      'Míratelo cuando tengas un rato. Si te gusta, al terminarlo te saldrá mi WhatsApp: escríbeme y lo hablamos con calma. ' +
         'Y si tienes cualquier duda antes, responde a este email.',
     ],
   },
@@ -291,12 +291,12 @@ function enviarPlantilla(p, t, e, nombre, email, enlace, acceso) {
   const parrafos = [rico(e.saludo, primer)]
     .concat(e.antes.map(function (x) { return rico(x, primer); }))
     .concat(acceso ? [cajaAcceso(estilo, acceso)] : [])
-    .concat([boton(estilo, enlace, e.boton)])
+    .concat([enlaceEmail(estilo, enlace, e.boton)])
     .concat(e.despues.map(function (x) { return rico(x, primer); }));
-  const html = '<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:' + estilo.texto + ';max-width:520px">' +
-    parrafos.map(function (x) { return '<p style="margin:0 0 18px">' + x + '</p>'; }).join('') +
-    firma(estilo, t.despedida, firmante, t.foto || p.foto) +
-    '<p style="margin:28px 0 0;font-size:12px;color:' + estilo.suave + '">' + escapar(t.pie) + '</p></div>';
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:' + estilo.texto + ';max-width:560px">' +
+    parrafos.map(function (x) { return '<p style="margin:0 0 16px">' + x + '</p>'; }).join('') +
+    firma(estilo, t.despedida, firmante) +
+    '<p style="margin:24px 0 0;font-size:12px;color:' + estilo.suave + '">' + escapar(t.pie) + '</p></div>';
   const texto = [plano(e.saludo, primer)]
     .concat(e.antes.map(function (x) { return plano(x, primer); }))
     .concat(acceso ? ['Usuario: ' + acceso.usuario + '\nContraseña: ' + acceso.contrasena] : [])
@@ -344,22 +344,18 @@ function cajaAcceso(estilo, acceso) {
     fila('Usuario', acceso.usuario) + '<br><br>' + fila('Contraseña', acceso.contrasena) + '</span>';
 }
 
-function boton(estilo, url, texto) {
-  return '<a href="' + escapar(url) + '" style="display:inline-block;background:' + estilo.boton + ';color:' + estilo.textoBoton + ';text-decoration:none;' +
-    (estilo.mayusculas ? 'font-weight:700;text-transform:uppercase;font-size:13px' : 'font-weight:500;font-size:14px') +
-    ';padding:16px 28px;border-radius:36px">' + escapar(texto) + ' →</a>';
+/**
+ * El enlace va como un enlace normal, no como un botón: los emails con botones, imágenes y mucho diseño Gmail los
+ * manda a «Promociones». Así parece (y es) un email de una persona y llega a «Principal».
+ */
+function enlaceEmail(estilo, url, texto) {
+  return '<a href="' + escapar(url) + '" style="color:' + estilo.boton + ';font-weight:700">' + escapar(texto) + ' →</a>';
 }
 
-/** Firma: la despedida y debajo la foto redonda con el nombre. */
-function firma(estilo, despedida, nombre, foto) {
+/** Firma: la despedida y el nombre. Sin foto: Gmail ya enseña la de su cuenta, y una imagen lo manda a «Promociones». */
+function firma(estilo, despedida, nombre) {
   const n = '<span style="font-weight:' + (estilo.mayusculas ? 700 : 500) + ';color:' + estilo.titulo + '">' + escapar(nombre) + '</span>';
-  if (!foto) return '<p style="margin:0 0 18px">' + escapar(despedida) + '<br>' + n + '</p>';
-  return '<p style="margin:0 0 10px">' + escapar(despedida) + '</p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr>' +
-    '<td style="padding:0 12px 0 0"><img src="' + escapar(foto) + '" width="56" height="56" alt="' + escapar(nombre) + '" ' +
-    'style="display:block;width:56px;height:56px;border-radius:50%;object-fit:cover"></td>' +
-    '<td style="font-family:Helvetica,Arial,sans-serif;font-size:16px">' + n + '</td>' +
-    '</tr></table>';
+  return '<p style="margin:0 0 16px">' + escapar(despedida) + '<br>' + n + '</p>';
 }
 
 function avisar(p, asunto, d, quiereHablar) {

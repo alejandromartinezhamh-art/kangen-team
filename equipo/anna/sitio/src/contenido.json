@@ -129,8 +129,8 @@
         ],
         "texto": "¿Cuánto te *comprometes* a hacer un cambio en tu vida en los próximos 3-6 meses?",
         "opciones": [
-          "Al 100 %: estoy listo/a para actuar con constancia",
-          "Me da curiosidad, pero aún no estoy listo/a para comprometerme"
+          "Al 100 %: quiero ponerme en marcha y ser constante",
+          "Me da curiosidad, pero aún no es el momento de comprometerme"
         ],
         "columna": "¿Cuánto te comprometes a hacer un cambio en tu vida en los próximos 3-6 meses?"
       },
@@ -169,7 +169,7 @@
         "opciones": [
           "Trabajo a jornada completa por cuenta ajena",
           "Trabajo a media jornada por cuenta ajena",
-          "Tengo mi propio negocio o soy autónomo/a",
+          "Tengo mi propio negocio o trabajo por mi cuenta",
           "Ahora mismo no estoy trabajando"
         ],
         "columna": "¿Qué describe mejor tu situación actual?"
@@ -182,8 +182,8 @@
         ],
         "texto": "Sabiendo esto, ¿podrías *invertir* en un negocio si la oportunidad encaja contigo?",
         "opciones": [
-          "Sí, estoy preparado/a y tengo los medios",
-          "Sí, me interesa, pero ahora mismo no tengo los medios y estaría abierto/a a buscar la forma",
+          "Sí, es el momento y tengo los medios",
+          "Sí, me interesa, pero ahora mismo no tengo los medios y me gustaría buscar la forma",
           "No, ahora mismo no puedo o no quiero invertir"
         ],
         "columna": "Sabiendo esto, ¿podrías invertir en un negocio si la oportunidad encaja contigo?"
@@ -260,7 +260,7 @@
       ],
       "boton": "Ver el webinar",
       "despues": [
-        "Búscate un rato tranquilo: al terminarlo podrás escribirme directamente por WhatsApp. Y si tienes cualquier duda antes, responde a este email."
+        "Míratelo cuando tengas un rato. Si te gusta, al terminarlo te saldrá mi WhatsApp: escríbeme y lo hablamos con calma. Y si tienes cualquier duda antes, responde a este email."
       ]
     },
     "curso": {

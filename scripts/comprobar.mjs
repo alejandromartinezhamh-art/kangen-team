@@ -1,6 +1,7 @@
 // Comprobaciones rápidas antes de publicar (también las pasa GitHub en cada cambio: .github/workflows/comprobar.yml).
 //   - Textos públicos (contenido.json, index.html y páginas comunes) sin nada de lo que prohíbe
 //     estrategia/normas-comunicacion.md: marcas, cifras de dinero, promesas, salud, empleo.
+//   - Textos para los leads (páginas y emails) sin masculino ni femenino al hablarles: no sabemos si es hombre o mujer.
 //   - El curso privado (compartido/curso/curso.json): puede nombrar la empresa y dar cifras oficiales, pero nunca
 //     salud, promesas ni empleo; lecciones bien formadas, y avisa de lo pendiente (vídeos, cifras sin confirmar).
 //   - El script de la hoja (compartido/apps-script/Embudo.gs) sin errores de sintaxis.
@@ -72,6 +73,27 @@ for (const f of archivos(join('compartido', 'src'), '.tsx')) {
   revisar(f, textos);
 }
 
+// ---------- Lenguaje neutro con el lead ----------
+// No sabemos si quien lee es hombre o mujer: nada de «estás tranquilo», «¡bienvenida!», «tú mismo», «listo/a»…
+// (estrategia/normas-comunicacion.md → Siempre). Lo que dice la persona de sí misma sí lleva su género.
+
+const ADJETIVOS = '(tranquil|list|preparad|segur|convencid|interesad|apuntad|inscrit|decidid|animad|perdid|agobiad|cansad|ocupad|atascad|estancad|frustrad|bloquead|motivad|emocionad|contenta|contento|harta|harto|sol)[oa]?s?';
+const GENERO = [
+  [new RegExp(`\\b(estás|estés|eres|seas|te sientes|te sientas|sentirte|te quedas|quedarte|te ves|verte|te notas|estarás|serás|vas a estar|búscate un rato)\\s+(muy |más |tan |algo |un poco |demasiado )?${ADJETIVOS}\\b`, 'i'), 'masculino o femenino al hablar al lead'],
+  [/¡\s*bienvenid[oa]s?\b|\bquerid[oa]s?\b|\b(tú|ti) mism[oa]s?\b/i, 'masculino o femenino al hablar al lead'],
+  [/\p{L}+[oa]\/[oa]s?(?!\p{L})|\p{L}\((a|o)\)/iu, '«o/a»: mejor una frase que valga para todos'],
+];
+
+for (const { dir } of webs) {
+  const ruta = join(dir, 'src', 'contenido.json');
+  if (existsSync(ruta)) revisar(ruta, textosDe(JSON.parse(readFileSync(ruta, 'utf8'))), GENERO);
+}
+{
+  const gsTextos = readFileSync(join('compartido', 'apps-script', 'Embudo.gs'), 'utf8');
+  const bloque = gsTextos.slice(gsTextos.indexOf('const EMAIL_POR_DEFECTO'), gsTextos.indexOf('// ---------- Entrada'));
+  revisar('compartido/apps-script/Embudo.gs → EMAIL_POR_DEFECTO', [['', bloque]], GENERO);
+}
+
 // ---------- Curso privado ----------
 // Lo ve el lead después de la primera llamada, con acceso. Puede hablar de la empresa, del producto (qué es y para
 // qué se usa) y de cifras oficiales; nunca de salud, promesas de ingresos ni empleo (estrategia/curso.md).
@@ -84,7 +106,7 @@ const PROHIBIDO_CURSO = [
 
 const rutaCurso = join('compartido', 'curso', 'curso.json');
 const curso = JSON.parse(readFileSync(rutaCurso, 'utf8'));
-revisar(rutaCurso, textosDe(curso), PROHIBIDO_CURSO);
+revisar(rutaCurso, textosDe(curso), [...PROHIBIDO_CURSO, ...GENERO]);
 {
   const lecciones = curso.modulos.flatMap((m) => m.lecciones);
   const ids = lecciones.map((l) => l.id);

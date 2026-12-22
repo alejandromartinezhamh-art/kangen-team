@@ -62,6 +62,11 @@ Formato de cada entrada: fecha · qué hemos visto · con qué datos o de quién
   ordenador: sin cabecera ni líneas entre secciones ni etiquetas numeradas («01 —— …»); cada frase del titular en su
   línea, con interlineado ~1; en el móvil, todo centrado (titulares, textos, botones, tarjetas, opiniones y el bloque final; los campos del formulario, no); pie mínimo: un solo párrafo en letra pequeña con el aviso y los enlaces legales dentro, sin fila de enlaces aparte; botones principales centrados y la flecha siempre pegada a la última palabra; poco espacio
   entre secciones (~60 px arriba y abajo); los puntos numerados, con el número en color y el texto en negrita.
+- 2026-12-22 · Email de recordatorio del webinar: «me parece top», pero no llega a Principal y habla en masculino
+  («búscate un rato tranquilo») · opinión de Alejandro · Reglas: al lead nunca se le habla en masculino ni en femenino
+  (ni «o/a»): frases que valgan para todos («míratelo cuando tengas un rato»); lo revisa `npm run comprobar` en webs,
+  cuestionario, curso y emails. Los emails, como los de una persona: texto, un enlace (sin botón), firma con su nombre
+  y sin imágenes, para que Gmail no los mande a Promociones.
 
 ## Hipótesis de partida (sin datos todavía)
 - Los vídeos de historia personal y de dudas frecuentes traerán más leads cualificados que los de estilo de vida.

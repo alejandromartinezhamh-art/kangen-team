@@ -28,7 +28,7 @@ export interface TextosEmail {
   firma: string;
   pie: string;
   colores: ColoresEmail;
-  /** Botón y nombre en mayúsculas y negrita (el estilo de Alejandro) */
+  /** Nombre de la firma en negrita (el estilo de Alejandro) */
   mayusculas?: boolean;
 }
 
@@ -40,13 +40,12 @@ const rico = (s: string, nombre: string) =>
     .replace(/\{nombre\}/g, escapar(nombre))
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 
-function boton(t: TextosEmail, url: string, texto: string) {
-  const c = t.colores;
-  return (
-    `<a href="${escapar(url)}" style="display:inline-block;background:${c.boton};color:${c.textoBoton};text-decoration:none;` +
-    (t.mayusculas ? 'font-weight:700;text-transform:uppercase;font-size:13px' : 'font-weight:500;font-size:14px') +
-    `;padding:16px 28px;border-radius:36px">${escapar(texto)} →</a>`
-  );
+/**
+ * El enlace va como un enlace normal, no como un botón: los emails con botones, imágenes y mucho diseño Gmail los
+ * manda a «Promociones». Así parece (y es) un email de una persona y llega a «Principal».
+ */
+function enlace(t: TextosEmail, url: string, texto: string) {
+  return `<a href="${escapar(url)}" style="color:${t.colores.boton};font-weight:700">${escapar(texto)} →</a>`;
 }
 
 /** Usuario y contraseña del curso, en una caja. */
@@ -60,37 +59,30 @@ function cajaAcceso(t: TextosEmail, acceso: { usuario: string; contrasena: strin
   );
 }
 
-function firma(t: TextosEmail, foto: string) {
+/** Firma: la despedida y el nombre. Sin foto: Gmail ya enseña la de su cuenta, y una imagen lo manda a «Promociones». */
+function firma(t: TextosEmail) {
   const nombre = `<span style="font-weight:${t.mayusculas ? 700 : 500};color:${t.colores.titulo}">${escapar(t.firma)}</span>`;
-  if (!foto) return `<p style="margin:0 0 18px">${escapar(t.despedida)}<br>${nombre}</p>`;
-  return (
-    `<p style="margin:0 0 10px">${escapar(t.despedida)}</p>` +
-    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr>' +
-    `<td style="padding:0 12px 0 0"><img src="${escapar(foto)}" width="56" height="56" alt="${escapar(t.firma)}" ` +
-    'style="display:block;width:56px;height:56px;border-radius:50%;object-fit:cover"></td>' +
-    `<td style="font-family:Helvetica,Arial,sans-serif;font-size:16px">${nombre}</td>` +
-    '</tr></table>'
-  );
+  return `<p style="margin:0 0 16px">${escapar(t.despedida)}<br>${nombre}</p>`;
 }
 
 /** Asunto y HTML de un email, como los envía Embudo.gs. */
 export function htmlEmail(
   t: TextosEmail,
   tipo: 'webinar' | 'recordatorio' | 'curso',
-  datos: { nombre: string; enlace: string; foto: string; acceso?: { usuario: string; contrasena: string } },
+  datos: { nombre: string; enlace: string; acceso?: { usuario: string; contrasena: string } },
 ) {
   const e = t[tipo] ?? t.webinar;
   const parrafos = [
     rico(e.saludo, datos.nombre),
     ...e.antes.map((p) => rico(p, datos.nombre)),
     ...(datos.acceso ? [cajaAcceso(t, datos.acceso)] : []),
-    boton(t, datos.enlace, e.boton),
+    enlace(t, datos.enlace, e.boton),
     ...e.despues.map((p) => rico(p, datos.nombre)),
   ];
   const html =
-    `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:${t.colores.texto};max-width:520px">` +
-    parrafos.map((p) => `<p style="margin:0 0 18px">${p}</p>`).join('') +
-    firma(t, datos.foto) +
-    `<p style="margin:28px 0 0;font-size:12px;color:${t.colores.suave}">${escapar(t.pie)}</p></div>`;
+    `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:${t.colores.texto};max-width:560px">` +
+    parrafos.map((p) => `<p style="margin:0 0 16px">${p}</p>`).join('') +
+    firma(t) +
+    `<p style="margin:24px 0 0;font-size:12px;color:${t.colores.suave}">${escapar(t.pie)}</p></div>`;
   return { asunto: e.asunto.replace(/\{nombre\}/g, datos.nombre), html };
 }
