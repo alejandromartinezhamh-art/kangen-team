@@ -49,21 +49,27 @@ Primera videollamada → CRM: "Dar acceso al curso" → email con usuario y cont
 **Si cambias el código del script:** Implementar → Gestionar implementaciones → editar (lápiz) → Versión: *Nueva versión*.
 Así la URL no cambia.
 
-## Emails personalizables desde el editor
+## Emails: los monta la web, el script solo los envía
 
-Los textos y colores del email del webinar y del recordatorio se cambian en el editor de la web (`/editar` → Emails),
-con vista previa igual a lo que llega. Cómo llegan a la hoja, sin que nada se rompa:
+Los tres emails del embudo (webinar, recordatorio de 24 h y acceso al curso) los monta la web: textos de su
+`contenido.json` → `email` (se cambian en el editor, `/editar` → Emails, con vista previa igual a lo que llega) y diseño
+de `compartido/src/email.ts`. **Para cambiar un email no hace falta volver a pegar el script**: se cambia la web y,
+en cuanto se publica, la hoja envía el nuevo.
 
-- `/api/lead` lee `/contenido.json` de la web y manda sus textos con cada lead (`textosEmail`).
-- El script los usa para ese email y los guarda (propiedad `EMAIL_<persona>`) para el recordatorio de 24 h.
-- Si no llegan (web sin editor, fallo al leerlos), usa los últimos que recibió; si nunca recibió ninguno, los de
-  `EMAIL_POR_DEFECTO`. Si llega algo mal formado, cada texto que falte sale de los de por defecto.
+- `GET <web>/api/emails` (`compartido/api/emails.ts`) da los tres ya montados (asunto, HTML y texto sin formato) con
+  huecos: `{{nombre}}`, `{{enlace}}` y, en el del curso, `{{usuario}}` y `{{contrasena}}`. Solo lleva lo que reciben
+  los leads.
+- El script los pide cada vez que envía uno (`plantillasWeb`), rellena los huecos (escapados en el HTML) y guarda una
+  copia (propiedad `PLANTILLAS_<web>`). Si la web no contesta, usa esa copia; si no tiene ninguna, su diseño de reserva
+  (`enviarPlantilla`, con los textos que manda `/api/lead` o los de `EMAIL_POR_DEFECTO`).
 - En los textos: `{nombre}` = el nombre de la persona, `**texto**` = negrita. Todo se escapa: no se puede meter HTML.
-- El HTML es el mismo que pinta la vista previa del editor (`compartido/src/email.ts`): si cambias uno, cambia el otro.
+- Volver a pegar el script solo hace falta cuando cambia lo que hace la hoja (columnas, CRM, recordatorios…), no los
+  emails.
 
-**Para activarlo en una hoja que ya funciona:** pega el `Embudo.gs` nuevo, guarda, ejecuta **probar** (no pide permisos
-nuevos) y publica una versión nueva (Implementar → Gestionar implementaciones → lápiz → Nueva versión). Hasta entonces,
-la hoja sigue enviando sus emails de siempre.
+**Para activarlo en una hoja que ya funciona** (una sola vez): pega el `Embudo.gs` nuevo, guarda y ejecuta **probar**.
+Google pide un permiso nuevo («Conectarse a un servicio externo», para leer los emails de la web): Permitir. Después
+publica una versión nueva (Implementar → Gestionar implementaciones → lápiz → Nueva versión). Hasta entonces, la hoja
+sigue enviando sus emails de siempre.
 
 ## Curso privado
 
