@@ -67,6 +67,9 @@ Antes de escribir cualquier texto público (webs, landings, anuncios, contenido)
 Las páginas del embudo (Instagram, cuestionario, webinar y web) son las mismas para todo el equipo y viven en
 `compartido/src/embudo`. Cada `equipo/<persona>/sitio` solo tiene sus datos (`config.ts`, `contenido.json`, `index.css`,
 fotos). No copies páginas a una persona: cualquier cambio de diseño o de estructura se hace en `compartido` y llega a todas.
+Los emails del embudo los monta la web (textos en `contenido.json` → `email`, diseño en `compartido/src/email.ts`) y la
+hoja de Google los pide a `/api/emails` al enviarlos: para cambiar un email se cambia la web (y `npm run generar-api`),
+nunca se pide a nadie que vuelva a pegar el script por eso. El script solo se vuelve a pegar si cambia lo que hace la hoja.
 El curso privado (`/curso`, después de la primera llamada) es común: lecciones en `compartido/curso/curso.json`, guía y
 normas en `estrategia/curso.md`. Tras cambiarlo, `npm run generar-api`.
 

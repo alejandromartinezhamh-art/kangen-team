@@ -84,5 +84,40 @@ export function htmlEmail(
     parrafos.map((p) => `<p style="margin:0 0 16px">${p}</p>`).join('') +
     firma(t) +
     `<p style="margin:24px 0 0;font-size:12px;color:${t.colores.suave}">${escapar(t.pie)}</p></div>`;
-  return { asunto: e.asunto.replace(/\{nombre\}/g, datos.nombre), html };
+  return { asunto: e.asunto.replace(/\{nombre\}/g, datos.nombre), html, texto: textoEmail(t, e, datos) };
+}
+
+const plano = (s: string, nombre: string) => String(s).replace(/\{nombre\}/g, nombre).replace(/\*\*([^*]+)\*\*/g, '$1');
+
+/** La versión sin formato del email (la que ven los programas que no enseñan HTML). */
+function textoEmail(
+  t: TextosEmail,
+  e: PlantillaEmail,
+  datos: { nombre: string; enlace: string; acceso?: { usuario: string; contrasena: string } },
+) {
+  return [
+    plano(e.saludo, datos.nombre),
+    ...e.antes.map((p) => plano(p, datos.nombre)),
+    ...(datos.acceso ? [`Usuario: ${datos.acceso.usuario}\nContraseña: ${datos.acceso.contrasena}`] : []),
+    datos.enlace,
+    ...e.despues.map((p) => plano(p, datos.nombre)),
+    `${t.despedida}\n${t.firma}`,
+    t.pie,
+  ].join('\n\n');
+}
+
+/**
+ * Los tres emails listos para enviar, con huecos que rellena la hoja de Google al enviarlos: {{nombre}}, {{enlace}}
+ * y, en el del curso, {{usuario}} y {{contrasena}}. Los sirve /api/emails: así un cambio de textos o de diseño llega
+ * a la hoja en cuanto se publica la web, sin tocar el script.
+ */
+export function plantillasEmail(t: TextosEmail) {
+  const huecos = { nombre: '{{nombre}}', enlace: '{{enlace}}' };
+  return {
+    version: 1,
+    firma: t.firma,
+    webinar: htmlEmail(t, 'webinar', huecos),
+    recordatorio: htmlEmail(t, 'recordatorio', huecos),
+    curso: htmlEmail(t, 'curso', { ...huecos, acceso: { usuario: '{{usuario}}', contrasena: '{{contrasena}}' } }),
+  };
 }

@@ -10,8 +10,9 @@
  * la contraseña y apunta qué lecciones ve (porcentaje y por cuál va). Al terminarlo, pasa a "Segunda llamada".
  * Contenido del curso: compartido/curso/curso.json; estructura: estrategia/curso.md.
  *
- * Los textos y colores de los emails se cambian desde el editor de la web (/editar → Emails): la web los
- * manda con cada lead y aquí se guardan para el recordatorio. Si no llegan, se usan los de EMAIL_POR_DEFECTO.
+ * Los emails (textos y diseño) los monta la web: este script los pide a <web>/api/emails cada vez que envía uno.
+ * Se cambian desde el editor de la web (/editar → Emails) o en compartido/src/email.ts, sin volver a pegar el script.
+ * Si la web no contesta, usa la última copia guardada y, si no hay, EMAIL_POR_DEFECTO con el diseño de aquí.
  *
  * Instalación: compartido/apps-script/README.md
  * Normas de los textos: estrategia/normas-comunicacion.md (sin cifras, sin promesas, sin producto).
@@ -261,11 +262,56 @@ function enlaceWebinar(p, id) {
 }
 
 function emailWebinar(p, t, nombre, email, id) {
-  enviarPlantilla(p, t, t.webinar, nombre, email, enlaceWebinar(p, id));
+  enviarEmailLead(p, t, 'webinar', nombre, email, enlaceWebinar(p, id));
 }
 
 function emailRecordatorio(p, t, nombre, email, id) {
-  enviarPlantilla(p, t, t.recordatorio, nombre, email, enlaceWebinar(p, id));
+  enviarEmailLead(p, t, 'recordatorio', nombre, email, enlaceWebinar(p, id));
+}
+
+/**
+ * Envía uno de los emails del embudo (tipo = webinar, recordatorio o curso) tal como lo monta la web en /api/emails:
+ * textos y diseño salen de la web, así que para cambiarlos no hace falta volver a pegar este script. Si la web no
+ * contesta, usa la última copia que guardó y, si no tiene ninguna, el diseño de aquí (enviarPlantilla).
+ */
+function enviarEmailLead(p, t, tipo, nombre, email, enlace, acceso) {
+  const w = plantillasWeb(p);
+  const e = w && w[tipo];
+  if (!e || !e.html || !e.asunto) {
+    console.warn('Email «' + tipo + '» con el diseño de reserva del script (la web no dio los suyos).');
+    return enviarPlantilla(p, t, t[tipo], nombre, email, enlace, acceso);
+  }
+  const valores = {
+    nombre: String(nombre).split(' ')[0], enlace: enlace,
+    usuario: acceso ? acceso.usuario : '', contrasena: acceso ? acceso.contrasena : '',
+  };
+  const rellenar = function (s, html) {
+    return String(s).replace(/\{\{(nombre|enlace|usuario|contrasena)\}\}/g, function (_, k) {
+      return html ? escapar(valores[k]) : valores[k];
+    });
+  };
+  enviarEmail(p, email, rellenar(e.asunto, false), rellenar(e.texto || '', false),
+    { htmlBody: rellenar(e.html, true), name: w.firma || t.firma || p.nombre });
+}
+
+/** Los emails de la web de esta persona (/api/emails), con la última copia buena guardada por si la web falla. */
+function plantillasWeb(p) {
+  const props = PropertiesService.getScriptProperties();
+  const clave = 'PLANTILLAS_' + p.web;
+  try {
+    const r = UrlFetchApp.fetch(p.web.replace(/\/$/, '') + '/api/emails', { muteHttpExceptions: true });
+    if (r.getResponseCode() === 200) {
+      const w = JSON.parse(r.getContentText());
+      if (w && w.webinar && w.webinar.html) {
+        try { props.setProperty(clave, JSON.stringify(w)); } catch (err) { console.warn('No se guardó la copia de los emails', err); }
+        return w;
+      }
+    }
+    console.warn('La web no dio los emails (' + r.getResponseCode() + '): uso la última copia.');
+  } catch (err) {
+    console.warn('No se pudo leer ' + p.web + '/api/emails: uso la última copia.', err);
+  }
+  try { return JSON.parse(props.getProperty(clave) || 'null'); } catch (err) { return null; }
 }
 
 function escapar(s) {
@@ -282,8 +328,8 @@ function plano(s, nombre) {
   return String(s).replace(/\{nombre\}/g, nombre).replace(/\*\*([^*]+)\*\*/g, '$1');
 }
 
-// El HTML de los emails es el mismo que pinta la vista previa del editor (compartido/src/email.ts).
-// Si cambias uno, cambia el otro. acceso = { usuario, contrasena } (email del curso), va antes del botón.
+// Diseño de reserva, solo si la web no da los suyos (/api/emails) y no hay copia guardada. Es el mismo que pinta
+// compartido/src/email.ts: si cambias uno, cambia el otro. acceso = { usuario, contrasena } (email del curso), va antes del botón.
 function enviarPlantilla(p, t, e, nombre, email, enlace, acceso) {
   const primer = String(nombre).split(' ')[0];
   const estilo = estiloEmail(p, t);
@@ -667,7 +713,7 @@ function crmDarCurso(k, id) {
     const contrasena = nuevaContrasena();
     const t = textosEmail(persona, null);
     const enlace = p.web.replace(/\/$/, '') + '/curso';
-    enviarPlantilla(p, t, t.curso, leer(hoja, fila, cab, 'Nombre'), email, enlace, { usuario: email, contrasena: contrasena });
+    enviarEmailLead(p, t, 'curso', leer(hoja, fila, cab, 'Nombre'), email, enlace, { usuario: email, contrasena: contrasena });
     // Solo si el email ha salido: así nunca se queda una contraseña que nadie ha recibido.
     poner(hoja, fila, cab, 'Curso clave', contrasenaGuardada(contrasena));
     poner(hoja, fila, cab, 'Curso alta', ahora());
